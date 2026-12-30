@@ -14,7 +14,7 @@ import glob
 import os
 import sys
 
-os.environ["PYOPENGL_PLATFORM"] = "osmesa"
+os.environ.setdefault("PYOPENGL_PLATFORM", "osmesa")
 
 import pymol  # pytype: disable=import-error
 

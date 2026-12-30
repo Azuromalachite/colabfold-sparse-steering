@@ -109,6 +109,8 @@ In addition to our earlier custom Stage 2–4 screen (`posebusters_validity.json
 | **`3K8S` Honest Boundary** (`both150_r16`) | `14.65 Å` | `13.90 Å` | `14.65 Å` | `13.90 Å` | `10.38 Å` |
 
 ### C. Exact Two-Sided Fisher's Exact `p`-Values & 95% Wilson CIs (`steering/results/stats_fisher_wilson.json`)
+Sample totals differ by arm. Site C compares 1/60 with 41/45 (14/15 plus 27/30). The 3K8S comparison uses 30 per arm. Repeated samples may share seeds.
+
 | System & Hidden State | Unsteered (`95% Wilson CI`) | Steered (`95% Wilson CI`) | Two-Sided Fisher `p` |
 | :--- | :---: | :---: | :---: |
 | **`1PZO` Cryptic H11–H12** (`< 5 Å`, Blind `Mode 2`) | `3/60` (`5.0% [1.7, 13.7]`) | **`56/60` (`93.3% [84.1, 97.4]`)** | **`3.53e-25`** |
@@ -138,6 +140,8 @@ Across three rigid single-pocket 2024 FoldBench complexes (`9bt4-assembly1` `TPP
 | `8rcw-assembly1` (`2024-04-10`) | `0.41 Å` | `0.44 Å` | `0.45 Å` | `90 / 90` (`100%`) | `0 / 90` |
 | `8u8k-assembly1` (`2024-03-27`) | `0.62 Å` | `0.79 Å` | `0.75 Å` | `90 / 90` (`100%`) | `0 / 90` |
 
+For 9BT4 the arm-wide clash rates were 0%, 0% and 20% in table order. These rates describe all samples in each arm, independently of the Top-1 columns.
+
 **Result**: Under **Mode 2** on OpenBind-0, `270 / 270` (`100.0%`) remained `< 2.0 Å` inside the true crystal pocket, `9 / 9` unmodified `ConfidenceHead` Top-1 picks selected the true binding site, and **`0 / 270`** hallucinated off-pocket decoys (note: `9BT4` `clash_rate_2A_pct` rises `0% → 20.0%` at aggressive `m2_temp400_b145`; aggressive `Mode 1-Auto` stress-testing on rigid single-site controls is queued).
 
 ### 7.3 Pre-Sept-2021 PDB Homolog & Morgan Tanimoto Ligand-Novelty Audit ([`postcutoff_homolog_tanimoto_audit.json`](../steering/results/postcutoff_homolog_tanimoto_audit.json))
@@ -163,7 +167,7 @@ Tested on three crystal complexes released 3.0–4.5 years after OpenBind-0/AF3'
 
 1. **Human VHR (DUSP3) Phosphatase + `I2X` (`PDB 8TK3`, released `2024-08-14`, two disjoint allosteric sites `16.57 Å` apart)**:
    - Unsteered inference locked `30/30` in `siteB_allo2` (`min 1.23 Å`) and `0/30` in `siteA_allo1` (`min 15.24 Å`).
-   - Zero-prior blind **`Mode 1-Auto` (`m1auto_both145_r20`)** unlocked the brand-new 2024 second allosteric pocket `siteA_allo1` at **`1.06 Å` clean** (`0/30 -> 13/30` clean = `43.3%`, `22/30` = `73.3%` `< 5 Å`, blind `Top-5 = 1.24 Å`, `Top-1 = 3.00 Å`, exact two-sided Fisher `p = 2.9e-5`), proving training-free steering generalizes beyond pre-cutoff training structures.
+   - Zero-prior blind **`Mode 1-Auto` (`m1auto_both145_r20`)** unlocked the brand-new 2024 second allosteric pocket `siteA_allo1` at **`1.06 Å` clean** (`0/30 -> 13/30` clean = `43.3%`, `22/30` = `73.3%` `< 5 Å`, blind `Top-5 = 1.24 Å`, `Top-1 = 3.00 Å`, exact two-sided Fisher `p = 4.64e-5`). This comparison describes one target and treats each sample as independent.
 2. ***E. coli* DsbA + `A1CJH` (`PDB 9PRE`, released `2026-03-25`, cryptic flap `6.40 Å` shift + canonical groove)**:
    - Unsteered `30/30` in `siteB_groove` (`min 2.37 Å`), `0/30` in `siteA_cryptic` (`min 11.65 Å`). Trunk-only `Mode 1-Auto` refined `siteB_groove` (`2.37 -> 1.80 Å`, `1/30` clean), and `m1auto_both145_r20` shifted `2/30` into `< 5 Å` of `siteA_cryptic` (`min 5.62 Å`) — candidly bounded by the `6.40 Å` cryptic-flap rearrangement without coupled backbone opening.
 3. **Human p38α Kinase + `6GI` (`PDB 8YD9`, released `2025-02-26`, novel ATP-independent allosteric cleft)**:

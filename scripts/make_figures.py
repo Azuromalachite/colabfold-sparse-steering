@@ -428,12 +428,12 @@ def make_fig3():
 
 
 def make_fig4():
-    """Fig 3 (fig4_steering_benchmark_summary.png): Before vs After Locked Disjoint-Seed Holdout.
-    Every bar label reports metrics strictly from the EXACT SAME arm & sample count (ZERO cross-arm stitching!)."""
+    """Fig 4 (fig4_steering_benchmark_summary.png): Before vs After Locked Disjoint-Seed Holdout.
+    Report baseline and steered sample counts separately where they differ."""
     rows = [
         ("1PZO  TEM-1 + CBT\n(Cryptic <5 Å, N=60)", 5.0, 93.3, "Mode 2 Blind", "best 1.72 Å · 1/60 clean · 0% clash", True),
         ("1PZO  TEM-1 + CBT\n(Cryptic clean <2 Å, N=60)", 0.0, 16.7, "diff150_r12", "best 1.04 Å · 10/60 clean · 20–27% clash", True),
-        ("2BXE  HSA + 1FL\n(Sudlow I <5 Å, N=45)", 1.7, 91.1, "trunk_r20", "41/45 · best 0.69 Å · 23% holdout clash", True),
+        ("2BXE  HSA + 1FL\n(Sudlow I <5 Å, N=60 vs 45)", 1.7, 91.1, "trunk_r20", "41/45 · best 0.69 Å · 23% holdout clash", True),
         ("3PXQ  CDK2 + ANS\n(Allosteric B2 <5 Å, N=60)", 3.3, 45.0, "m3_sh16_both80", "best 1.53 Å · 0/30 holdout clean · 43% clash", True),
         ("1VRT  HIV-1 RT + NVP\n(Cryptic NNRTI <5 Å, N=60)", 11.7, 33.3, "Mode 2 Blind", "best 1.61 Å · 0/60 clean · 63% holdout clash", True),
         ("2BXG  HSA + IBP\n(Site FA6 <5 Å, N=60)", 0.0, 30.0, "Mode 1-Auto R3", "best 0.80 Å · 7/60 clean · 3–7% clash", True),
