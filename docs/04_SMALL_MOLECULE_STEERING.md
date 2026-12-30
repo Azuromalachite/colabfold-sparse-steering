@@ -206,3 +206,7 @@ To overcome the `6.4 Å` cryptic flap (`9PRE`, Mar 2026) and `17.1 Å` inter-lob
 ### 10.2 Honest Negative & Mechanistic Insight on `PPARγ + T2384` (`PDB 3K8S`)
 
 Across all Stage 8B blind and surgical Ω-loop arms on `3K8S` (`stage8_backbone_steering.json`), single-ligand steering remained **`0/30` on `siteB_omega`** (`min 8.09–9.71 Å`, while `siteA_u_pose` remained `0.89–1.05 Å` with `11–26/30 < 2 Å`). Inspection of the `3K8S` Chain B crystal structure explains why: `3K8S` Chain B is a **cooperative two-ligand stacked pocket** where `siteA_s_flip` and `siteB_omega` occupy the cavity simultaneously and stabilize each other's geometry. Modeling a single copy of `Z27` lacks the cooperative partner needed to hold the Ω-loop open — directly motivating **multi-ligand stoichiometric steering** as the natural next step.
+
+![Figure S3: Before-and-after pocket coordinate gallery across steering modes](../figures/fig3_before_after_pocket_discovery.png)
+
+*Figure S3. Detailed before-and-after pocket coordinate gallery comparing unsteered lock-in against training-free steered discovery across core benchmark systems.*

@@ -58,3 +58,7 @@ To answer this cleanly on a **single `C358` binary** (`AF3_FL_SP_SEL=0x13`, refr
    - Across the entire `(FLOOR, THR)` sweep, `SERCA` (`1SU4` E1 vs `3B9B` E2) shifts monotonically from E1 toward E2 in **both** `8a2` (`14:1 -> 11:4 -> 7:8 -> 5:10 -> 3:12 -> 2:13 -> 1:14`, `minB = 5.54 Å`) and `16a2` (`15:0 -> 10:5 -> 5:10 -> 1:14 -> 0:15`, `minB = 4.77 Å`), providing a sensitive structural barometer of long-range co-evolutionary contact attenuation.
 
 Raw machine-readable data for both sweeps is provided in [`../altpose_bench/results/sparse_limit_map.json`](../altpose_bench/results/sparse_limit_map.json).
+
+![Figure S2: Sparse attention speed-vs-accuracy limit map](../figures/fig2_sparse_limit_map.png)
+
+*Figure S2. Pairformer sparse attention speed-vs-accuracy limit map and SERCA E1→E2 conformational dial across 8-bit (`8a2`) and 16-bit (`16a2`) precision.*

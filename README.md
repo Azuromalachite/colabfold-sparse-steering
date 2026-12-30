@@ -20,7 +20,9 @@ Moderate softmax-mass sparsity keeps the strong local contacts that hold a prote
 
 On the **SERCA Ca²⁺ pump**, tightening Pairformer sparsity acts as a smooth dial — shifting sampling from the open E1 state into the hidden closed E2 state without degrading fold quality or adding clashes. Random tile dropout at the exact same keep ratio destroys the fold completely, proving this switch is selective weak-contact attenuation rather than noise.
 
-![SERCA open E1 to closed E2 conformational steering](figures/fig_pymol_serca.png)
+![Figure 1: SERCA open E1 to closed E2 conformational steering](figures/fig_pymol_serca.png)
+
+*Figure 1. Sparse attention shifts the SERCA Ca²⁺ pump smoothly from the open E1 state into the hidden closed E2 state across both 8-bit and 16-bit Pairformer precision.*
 
 ---
 
@@ -32,9 +34,13 @@ Extending this idea directly to protein–ligand attention — and restoring unm
 - **Iterative pocket blocking (mask and re-run)**: Run normal folding, automatically mask the protein residues touching the first found pose, and re-run. On **Human Serum Albumin**, repeating this loop walks Diflunisal sequentially across all three of its crystal pockets (1st run: Sudlow II → 2nd run: Sudlow I → 3rd run: Site FA6).
 - **Coupled protein + ligand steering**: Soften both intra-protein co-evolutionary lock-in and protein–ligand attention together so a rigid protein can rearrange to open a deep cryptic pocket (**HIV-1 RT + Nevirapine**, **CDK2**, **T4 Lysozyme + *n*-butylbenzene**).
 
-![PyMOL 3D before-and-after pocket discovery across steering strategies](figures/fig_pymol_pockets.png)
+![Figure 2: PyMOL 3D before-and-after pocket discovery across steering strategies](figures/fig_pymol_pockets.png)
 
-![Before and after locked holdout discovery rates across all 8 systems](figures/fig4_steering_benchmark_summary.png)
+*Figure 2. Before-and-after 3D pocket discovery across the three training-free steering strategies (TEM-1 + CBT, HSA + Diflunisal, T4 Lysozyme + 1,2-DCB, and HIV-1 RT + Nevirapine).*
+
+![Figure 3: Before and after locked holdout discovery rates across all 8 systems](figures/fig4_steering_benchmark_summary.png)
+
+*Figure 3. Locked holdout pocket and cryptic-site discovery rates before and after steering across all 8 core benchmark systems.*
 
 ---
 
@@ -44,7 +50,9 @@ A fair skepticism of any training-free steering method is that it might simply s
 
 Testing on crystal structures released years after OpenBind-0's training cutoff closes both concerns. Across rigid single-pocket complexes from 2024, blind steering stayed inside the true crystal site every single time with zero off-pocket false positives. On three unseen 2024–2025 multi-pocket complexes — VHR phosphatase (8TK3, Aug 2024), Human TRF1 (9HFH, Nov 2025), and PKA (9RED, Dec 2025) — steering unlocked the hidden second binding site cleanly on top of the crystal pose.
 
-![Post-cutoff 2024-2025 generalization on 8TK3, 9HFH, and 9RED with zero false positives on rigid controls](figures/fig_pymol_postcutoff.png)
+![Figure 4: Post-cutoff 2024-2025 generalization on 8TK3, 9HFH, and 9RED with zero false positives on rigid controls](figures/fig_pymol_postcutoff.png)
+
+*Figure 4. Post-cutoff 2024–2025 generalization on three unseen multi-pocket complexes (VHR 8TK3, TRF1 9HFH, PKA 9RED) alongside 100% specificity and zero false positives on rigid 2024 single-site controls.*
 
 ### Cracking 2026 Large Backbone-Rearrangement Boundaries
 
@@ -53,7 +61,9 @@ When a hidden binding site is sealed behind a large cryptic flap or a domain hin
 - **E. coli DsbA + A1CJH (9PRE, Mar 2026 — 6.4 Å cryptic flap)**: Completely blind long-range backbone softening (zero flap labels, full MSA) opens the cryptic flap toward the holo state and places the model's own **Top-1 ranked prediction** right on top of the crystal pose at **1.12 Å** with **0 clashes** (unsteered: 0/30, 11.65 Å away).
 - **Human WRN helicase + A1BL1 (9MJU, Jan 2026 — 17.1 Å domain hinge)**: Sparse attention alone cannot swing a 17 Å domain hinge, but softening only the inter-lobe boundary — keeping both domains rigidly intact and ligand attention untouched — swings the C-lobe ~12–13 Å into the open holo cleft and docks A1BL1 at **0.97 Å** with **0 clashes** across all 30 folds.
 
-![PyMOL 3D 2026 backbone steering breakthroughs on DsbA 9PRE cryptic flap and WRN helicase 9MJU domain hinge](figures/fig_pymol_backbone_2026.png)
+![Figure 5: PyMOL 3D 2026 backbone steering breakthroughs on DsbA 9PRE cryptic flap and WRN helicase 9MJU domain hinge](figures/fig_pymol_backbone_2026.png)
+
+*Figure 5. Long-range backbone and ligand steering cracks two 2026 large-rearrangement boundaries (DsbA 9PRE cryptic flap and WRN helicase 9MJU inter-lobe hinge) with zero ligand clashes.*
 
 ---
 
@@ -61,7 +71,9 @@ When a hidden binding site is sealed behind a large cryptic flap or a domain hin
 
 This behavior is not an OpenBind-0 quirk. Running the exact same compiled attention-steering hooks with zero code changes on **Boltz-2** reproduces both the full three-pocket walk on Human Serum Albumin (Sudlow II → Sudlow I → Site FA6 with zero clashes) and clean cryptic-core docking on TEM-1 β-lactamase — showing that training-free cross-entity steering is a general property of AlphaFold 3-class co-folding architectures.
 
-![Zero-code-change cross-model transfer from OpenBind-0 to Boltz-2](figures/fig_boltz2_transfer.png)
+![Figure 6: Zero-code-change cross-model transfer from OpenBind-0 to Boltz-2](figures/fig_boltz2_transfer.png)
+
+*Figure 6. Zero-code-change transfer of the same compiled steering hooks from OpenBind-0 to Boltz-2 across the HSA three-pocket walk and TEM-1 cryptic pocket.*
 
 ---
 
@@ -70,9 +82,9 @@ This behavior is not an OpenBind-0 quirk. Running the exact same compiled attent
 All full benchmark tables, statistical controls, PoseBusters chemistry checks, blind ranking analyses, post-cutoff validations, speed-vs-accuracy limit maps, CUDA patches, and showcase structures live in separate documents:
 
 - **Multi-state benchmark & distogram analysis**: [`docs/01_ALTPOS_BENCHMARK.md`](docs/01_ALTPOS_BENCHMARK.md) · [`altpose_bench/`](altpose_bench/)
-- **SERCA mechanism, GENIE random-mask & KITE omitted-mass controls**: [`docs/02_SERCA_MECHANISM_AND_CONTROLS.md`](docs/02_SERCA_MECHANISM_AND_CONTROLS.md) · [`fig1`](figures/fig1_serca_dial_and_controls.png)
-- **Sparse attention speed-vs-accuracy limit map**: [`docs/03_SPARSE_ATTENTION_LIMIT_MAP.md`](docs/03_SPARSE_ATTENTION_LIMIT_MAP.md) · [`fig2`](figures/fig2_sparse_limit_map.png)
-- **Small-molecule steering methods, holdout tables, PoseBusters, specificity & post-cutoff tests**: [`docs/04_SMALL_MOLECULE_STEERING.md`](docs/04_SMALL_MOLECULE_STEERING.md) · [`steering/results/`](steering/results/)
-- **SI — Steering vs. brute-force sampling (N=100), MSA subsampling & high diffusion noise**: [`docs/05_BASELINES_SI.md`](docs/05_BASELINES_SI.md) · [`SI figure`](figures/fig_si_baselines.png)
+- **SERCA mechanism, GENIE random-mask & KITE omitted-mass controls**: [`docs/02_SERCA_MECHANISM_AND_CONTROLS.md`](docs/02_SERCA_MECHANISM_AND_CONTROLS.md) · [`Figure S1`](figures/fig1_serca_dial_and_controls.png)
+- **Sparse attention speed-vs-accuracy limit map**: [`docs/03_SPARSE_ATTENTION_LIMIT_MAP.md`](docs/03_SPARSE_ATTENTION_LIMIT_MAP.md) · [`Figure S2`](figures/fig2_sparse_limit_map.png)
+- **Small-molecule steering methods, holdout tables, PoseBusters, specificity & post-cutoff tests**: [`docs/04_SMALL_MOLECULE_STEERING.md`](docs/04_SMALL_MOLECULE_STEERING.md) · [`Figure S3`](figures/fig3_before_after_pocket_discovery.png) · [`steering/results/`](steering/results/)
+- **SI — Steering vs. brute-force sampling (N=100), MSA subsampling & high diffusion noise**: [`docs/05_BASELINES_SI.md`](docs/05_BASELINES_SI.md) · [`Figure S4`](figures/fig_si_baselines.png)
 - **CUDA patch, PyMOL & plotting scripts, and showcase `.cif` structures**: [`steering/patch/`](steering/patch/) · [`steering/scripts/`](steering/scripts/) · [`scripts/`](scripts/) · [`steering/showcase_structures/`](steering/showcase_structures/)
 - **Full credits, challenge contributors, team & PDB citations**: [`docs/CREDITS.md`](docs/CREDITS.md)

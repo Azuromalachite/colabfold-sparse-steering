@@ -61,3 +61,7 @@ On **`2BXG` (Human Serum Albumin + Ibuprofen `IBP`, `22.12 Å` separation betwee
 - In `s50..s55` homodimer runs (`2` proteins + `2` ligands), `2/60` ligand copies approached within `4.88 Å` of Site FA6 under `c354_sparse`.
 - Testing **disjoint seeds `s56..s61`** (and strict **`1:1` monomer + `1` ligand** stoichiometry across all 12 seeds `s50..s61`) yielded **`0/60` (`0/120` in `1:1`) `< 10 Å` to Site FA6 across every trunk-sparsity arm** (`100%` locked into Sudlow Site II at `~0.8–1.0 Å`). We immediately retracted the `2BXG` trunk-sparsity hypothesis.
 - **Root Cause in CUDA Source (`flash90.cuh:123–129` & `fp8pair.cu:566`)**: Short-chain protection (`#1245`, `AF3_FL_SP_SHORT=128, LVL=2`) sets `SP_SHORT_TILES` on every chain `< 128` tokens, forcing **100% dense key and query evaluation** for all small-molecule ligand tiles. Default Pairformer sparsity *never* attenuates `protein ↔ ligand` interactions — leading directly to the cross-entity steering architecture in [`04_SMALL_MOLECULE_STEERING.md`](04_SMALL_MOLECULE_STEERING.md).
+
+![Figure S1: SERCA sparsity dial, GENIE random-mask control, and KITE omitted-mass audit](../figures/fig1_serca_dial_and_controls.png)
+
+*Figure S1. SERCA Ca²⁺-ATPase sparsity dial across disjoint seeds alongside the matched-popcount random-mask control (GENIE) and 554M-query omitted-mass audit (KITE).*

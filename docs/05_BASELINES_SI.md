@@ -9,4 +9,6 @@ We tested all three non-steering baselines directly against our training-free st
 3. **Elevated Diffusion Noise (`--step-scale=1.0` and `0.75` vs default `1.5`, `N=30`)**: Achieves `0/30` clean across all three targets while causing severe steric clash explosions (`50%–93%` clashes at `step-scale=0.75`).
 4. **Training-Free Cross-Entity Steering (`N=30`)**: Unlocks every secondary and cryptic site at `0.54–1.04 Å` clean accuracy (`13–20×` higher clean discovery on `1PZO`, `0.0%–6.7%` clashes).
 
-![Comparison of Training-Free Steering Against Brute-Force N=100, MSA Subsampling, and High Diffusion Noise](../figures/fig_si_baselines.png)
+![Figure S4: Comparison of Training-Free Steering Against Brute-Force N=100, MSA Subsampling, and High Diffusion Noise](../figures/fig_si_baselines.png)
+
+*Figure S4. Clean pocket discovery rates and clash rates comparing training-free steering (N=30) against brute-force unsteered sampling (N=100), MSA subsampling (shallow-16), and elevated diffusion noise (--step-scale 1.0 and 0.75).*
