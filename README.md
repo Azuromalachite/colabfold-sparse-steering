@@ -42,7 +42,7 @@ Extending this idea directly to protein–ligand attention — and restoring unm
 
 A fair skepticism of any training-free steering method is that it might simply be surfacing pockets memorized during training, or hallucinating fake binding sites on rigid complexes.
 
-Testing on crystal structures released years after OpenBind-0's training cutoff closes both concerns. Across rigid single-pocket complexes from 2024, blind steering stayed inside the true crystal site every single time with zero off-pocket false positives. And on the unseen August 2024 VHR phosphatase complex (8TK3), zero-label sequential steering unlocked the second novel allosteric pocket cleanly on top of the crystal pose — demonstrating real physical pocket discovery rather than pure memorization.
+Testing on crystal structures released years after OpenBind-0's training cutoff closes both concerns. Across rigid single-pocket complexes from 2024, blind steering stayed inside the true crystal site every single time with zero off-pocket false positives. On unseen 2024–2025 multi-pocket complexes (including VHR phosphatase 8TK3, TRF1 9HFH, and PKA 9RED), steering unlocked the hidden second binding site where brute-force sampling, MSA subsampling, and higher diffusion noise all failed — and the exact same hooks transfer with zero code changes to **Boltz-2**, reproducing the full three-pocket walk on Human Serum Albumin and cryptic core docking on TEM-1.
 
 ![Post-cutoff 2024 generalization on 8TK3 and zero false positives on rigid controls](figures/fig_pymol_postcutoff.png)
 

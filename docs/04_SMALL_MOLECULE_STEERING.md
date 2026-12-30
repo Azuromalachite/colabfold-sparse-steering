@@ -142,3 +142,42 @@ Tested on three crystal complexes released 3.0–4.5 years after OpenBind-0/AF3'
    - Unsteered `30/30` in `siteB_groove` (`min 2.37 Å`), `0/30` in `siteA_cryptic` (`min 11.65 Å`). Trunk-only `Mode 1-Auto` refined `siteB_groove` (`2.37 -> 1.80 Å`, `1/30` clean), and `m1auto_both145_r20` shifted `2/30` into `< 5 Å` of `siteA_cryptic` (`min 5.62 Å`) — candidly bounded by the `6.40 Å` cryptic-flap rearrangement without coupled backbone opening.
 3. **Human p38α Kinase + `6GI` (`PDB 8YD9`, released `2025-02-26`, novel ATP-independent allosteric cleft)**:
    - Honest negative boundary (`0/30` in `site_allo_8yd9`, `min 13.96 Å`), showing where an unfamiliar deep allosteric cavity remains unreachable to single-round cross-entity bias steering alone.
+
+---
+
+## 8. Related Work and Mechanistic Positioning
+
+Training-free steering of biomolecular structure predictors has progressed rapidly alongside AF3-class co-folding models (full citations in [`CREDITS.md`](CREDITS.md)):
+- **Global Pair Representation Scaling (`Suzuki & Amagasa, 2026`)**: Uniformly rescales the entire Pairformer pair matrix $z := (1 + \beta)z$ ($\beta < 0$) to relax global constraints and sample alternative protein conformations. By contrast, our approach (1) leaves strong local folding contacts at full strength — either via softmax-mass sparse tile pruning (which also accelerates Pairformer inference by ~12%) or by isolating *only* cross-entity `protein <-> ligand` attention biases while keeping `protein <-> protein` folding unperturbed; (2) supports **directed multi-pocket enumeration** via iterative pocket blocking (`2BXE` 3-pocket walk, unseen Aug 2024 `8TK3`); and (3) **anneals cleanly back to 100% unmodified weights at $\sigma \approx 0.25\text{ Å}$ (`step 145/200`)**, preserving native low-noise geometry, zero-clash chemistry, unbiased `ConfidenceHead` ranking, and `270/270` zero-false-positive specificity on rigid single-pocket controls.
+- **Attention Interpretability (`CAAT`, Clore & Porter 2025/2026)**, **Feynman–Kac / Physics Diffusion Guidance (`FKSFold`, Shen et al. 2025; `Boltz-1x/2`)**, and **Input-Level MSA Perturbations (`Del Alamo 2022`, `SPEACH_AF`, `AF-Cluster`, `AFsample/2`, `AF2RAVE`)**: Complementary approaches focusing respectively on mutational gating analysis, reward/potential-guided diffusion resampling, and input-MSA subsampling. Our coupled protein + ligand strategy combines naturally with MSA subsampling (`shallow-16`) when large backbone rearrangements are required (`1VRT`, `3PXQ`, `4W57`).
+
+---
+
+## 9. Cross-Model Generalization (Boltz-2), Brute-Force Baselines, and Expanded Post-Cutoff Panel
+
+All three paper-grade generalization and baseline controls are saved under [`steering/results/`](../steering/results/):
+
+### 9.1 Zero-Code-Change Cross-Model Transfer to **Boltz-2** (`stage7_boltz2_generalization.json`)
+
+Running the exact same steering hooks without code modification on **Boltz-2** (`--model=boltz2`, `30` folds/arm):
+- **HSA + Diflunisal (`2BXE`) — Full 3-Pocket Ladder Reproduced Zero-Prior**:
+  - Unsteered Boltz-2: `siteA_sudlow2` `0.57 Å` (`17/30` clean), `siteB_fa6` `21.24 Å` (`0/30`), `siteC_sudlow1` `1/30 < 5 Å`.
+  - Iterative Blocking Run 2 (`both145`, `3.3%` clash): **`siteC_sudlow1` `1.09 Å`** (`9/30 < 2 Å`, `24/30 < 5 Å`, `lDDT-PLI 0.837`).
+  - Iterative Blocking Run 3 (`both145`, **`0.0%` clash**, `pLDDT 93.5`): **`siteB_fa6` `1.16 Å` clean** (`21.24 -> 1.16 Å`, `lDDT-PLI 0.810`).
+  - Single-run Attention Softening (`m2_temp250_b80`, `0.0%` clash): keeps `siteA` (`0.81 Å` clean) and boosts `siteC` (`1/30 -> 4/30 < 2 Å`, `1.67 Å` clean).
+- **TEM-1 + CBT (`1PZO` Cryptic Core)**: Unsteered `2.35 Å` (`0/30 < 2 Å`) -> Attention Softening **`1.78 Å` clean (`0.0%` clash, `lDDT-PLI 0.864`)** and Iterative Blocking **`1.14 Å` clean (`8/30 < 2 Å`)**.
+- **VHR + `I2X` (`8TK3`, Aug 2024 — Mechanistic Contrast)**: Unsteered Boltz-2 initially docks in VHR's canonical catalytic PTP loop (`res 122-129`, `siteA 14.71 Å`, `siteB 24.05 Å`), where a `6 Å` Run-1 auto-mask overlaps `siteA` (`res 24`).
+
+### 9.2 Head-to-Head vs "Just Sample More", MSA Subsampling, and High Diffusion Noise (`stage7_baseline_comparison.json`)
+
+| System & Hidden Site | Unsteered `N=100` (`3.3x` compute) | MSA Subsampling (`shallow-16`, `N=30`) | Higher Diffusion Noise (`step-scale 1.0 / 0.75`, `N=30`) | **Our Steering (`N=30`)** |
+| :--- | :--- | :--- | :--- | :--- |
+| **`2BXG` HSA + IBP (`Site FA6`)** | `0/100` (`20.29 Å`) | `0/30` (`22.04 Å`) | `0/30` (`21.89 / 19.75 Å`, `90%` clash at `0.75`) | **`0.80–1.18 Å` clean (`7–11/30 < 5 Å`, `3.3–6.7%` clash)** |
+| **`2BXE` HSA + 1FL (`Site B / C`)** | B: `0/100` (`19.02 Å`); C: `0/100` clean (`6/100 < 5 Å`) | B: `0/30`; C: `0/30` clean | B: `0/30`; C: `0/30` (`93.3%` clash at `0.75`) | **C: `0.54–0.69 Å` clean (`27/30 < 5 Å`); B: `0.75 Å` clean (`3.3%` clash)** |
+| **`1PZO` TEM-1 + CBT (Cryptic)** | `1/100` (`1.0%`) clean (`18/100 < 5 Å`) | `2/30` (`6.7%`) clean | `0/30` clean (`50%` clash at `0.75`) | **`13.3–20.0%` clean (`1.04 Å`, `13–20x` `N=100`); `96.7% < 5 Å` at `0%` clash** |
+
+### 9.3 Expanded Post-Cutoff (`2024–2026`) Panel (`stage7_postcutoff_expanded.json`)
+
+- **`PDB 9HFH` (Human TRF1 TRFH + `A1ITZ`, released `2025-11-26`, 2 copies `16.65 Å` apart)**: Unsteered `29/30` Site A, `0/30` Site B (`17.23 Å`). Attention Softening (`m2_temp400_b145`) hits **`1.40 Å` clean** (`7/30 < 5 Å`); Iterative Blocking hits **`0.83 Å` clean (`4/30` clean, `13/30 = 43.3% < 5 Å`, `pLDDT 91.4`)**!
+- **`PDB 9RED` (PKA + `A1JEV`, released `2025-12-31`, 2 copies `29.82 Å` apart)**: Unsteered `22/30` Site B, `0/30` Site A (`12.41 Å`). All four steered arms discover Site A (`12.41 -> 3.59–3.72 Å`, `2–4/30 < 5 Å`, `3.3%` clash).
+- **Large Flap / Hinge Boundaries (`9PRE` `2026-03-25` & `9MJU` `2026-01-14`)**: On `9PRE`, coupled `shallow-16 + sparse + attention softening` rescues canonical `siteB_groove` to **`1.54 Å` clean (`0.0%` clash)** vs `0/30` full-MSA unsteered, while `9PRE`'s `6.4 Å` cryptic flap and `9MJU`'s `17.1 Å` inter-lobe domain hinge stay in their apo backbone states across all arms — cleanly demarcating the boundary where dedicated backbone conformational steering is needed.

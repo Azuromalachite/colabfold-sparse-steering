@@ -47,13 +47,21 @@ Our metrics, physical hypotheses, and benchmark panels build directly upon the f
 1. **AlphaFold3 & ColabFold**:
    - Abramson, J. et al. (2024). *Accurate structure prediction of biomolecular interactions with AlphaFold 3.* **Nature**, 630, 493–500.
    - Mirdita, M. et al. (2022). *ColabFold: making protein folding accessible to all.* **Nature Methods**, 19, 679–682.
-2. **Pairformer Latent Control & Pre-Diffusion Distograms**:
+2. **Pairformer Latent Control, Attention Interpretability & Inference-Time Diffusion Steering**:
    - Lee, J., Kalicki, C., Jeon, M., Qabel, M., Fadini, A., & AlQuraishi, M. (2026). *ConforNets: Latents-Based Conformational Control in OpenFold3.* **arXiv:2604.18559**. (Established that global multi-state selection resides in the Pairformer pair representation $\mathbf{z}$ and formalized state-discriminating Distogram CDF MSE $\mathcal{L}_{\text{dist}}$.)
+   - Suzuki, S., & Amagasa, T. (2026). *Biasing Conformational Sampling in AlphaFold 3 and Boltz-2 via Pair Representation Scaling* (originally *Steering Conformational Sampling in Boltz-2 via Pair Representation Scaling*). **bioRxiv** `10.64898/2026.01.23.701250` / **J. Chem. Inf. Model.** `10.1021/acs.jcim.6c02094`. (Uniform global scaling $z := (1 + \beta)z$ of the Pairformer pair representation to relax constraints and sample alternative protein conformations without retraining.)
+   - Clore, M. F., Thole, J. F., Dontha, S., Sharma, P., Greenberg, N., Strub, M.-P., Starich, M., Jensen, D., Volkman, B. F., Coudron, M., & Porter, L. L. (2025/2026). *Explaining how mutations affect AlphaFold predictions (`CAAT`).* **bioRxiv** `10.64898/2025.12.30.697132`. (Conformational Attention Analysis Tool identifying sparse attention patterns and gating residues controlling fold selection.)
+   - Shen, J., Zhou, S., & Che, X. (2025). *FKSFold: Improving AlphaFold3-Type Predictions of Molecular Glue–Induced Ternary Complexes with Feynman–Kac–Steered Diffusion.* **bioRxiv** `10.1101/2025.05.03.651455`. (Inference-time Feynman–Kac particle steering using external `ipTM` rewards during reverse diffusion.)
+   - Wohlwend, J., Corso, G., Passaro, S., et al. (2024/2025). *Boltz-1 / Boltz-2: Democratizing Biomolecular Interaction Modeling & Physics-Guided Inference Steering.* **bioRxiv**.
 3. **Ensemble Precision–Recall–Diversity & Two-State Coverage**:
    - Jing, B., Berger, B., & Jaakkola, T. (2024). *AlphaFold Meets Flow Matching for Generating Protein Ensembles (`AlphaFlow`).* **ICML 2024** (`arXiv:2402.04845`). (Introduced the `lDDT_Cα` Precision–Recall–Diversity triad and RMSF Pearson $r$ to separate true multi-state recall from off-manifold approximation drift.)
    - Jing, B., Erives, E., Pao-Huang, P., Corso, G., Berger, B., & Jaakkola, T. (2023). *EigenFold: Generative Protein Structure Prediction with Diffusion Models.* **arXiv:2304.02198**. (Defined canonical two-state `TM_ens`.)
    - Lewis, S. et al. (2025). *Scalable emulation of protein equilibrium ensembles with generative deep learning (`BioEmu`).* **Science** (`bioRxiv:2024.12.05.626885`); and Gastegger, M., Foster, A. et al. (2026), *BioEmu2*, **arXiv:2611.27924**. (Defined state coverage and log-population free-energy asymmetry.)
-4. **MSA Subsampling / Dropout & Canonical Two-State Benchmarks**:
+4. **MSA Subsampling / Clustering, Dropout & Enhanced-Sampling Baselines**:
+   - Del Alamo, D., Sala, D., Mchaourab, H. S., & Meiler, J. (2022). *Sampling alternative conformational states of transporters and receptors with AlphaFold2.* **eLife**, 11, e75751.
+   - Stein, R. A., & Mchaourab, H. S. (2022). *SPEACH_AF: Sampling protein ensembles and conformational heterogeneity with Alphafold2.* **PLOS Comput. Biol.**, 18(8), e1010483.
+   - Wayment-Steele, H. K. et al. (2024). *Predicting multiple conformations via sequence clustering and AlphaFold2 (`AF-Cluster`).* **Nature**, 625, 832–839.
+   - Vani, B. P., Aranganathan, A., Wang, D., & Tiwary, P. (2023). *AlphaFold2-RAVE: From Sequence to Boltzmann Ranking.* **J. Chem. Theory Comput.**, 19(14), 4351–4354.
    - Wallner, B. (2023). *AFsample: improving multimer prediction with AlphaFold using massive sampling.* **Bioinformatics**, 39(9), btad573.
    - Kalakoti, Y. & Wallner, B. (2025). *AFsample2: predicting multiple conformations and ensembles with AlphaFold2 (`OC23`).* **Communications Biology**, 8 (`bioRxiv:2024.05.28.596195`).
    - Dube, N. et al. (2025). *Modeling Alternative Conformational States in CASP16.* **bioRxiv:2025.09.02.673835**.

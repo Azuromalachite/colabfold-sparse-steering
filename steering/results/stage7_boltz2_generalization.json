@@ -1,0 +1,813 @@
+{
+  "meta": {
+    "note": "INTERNAL-ONLY Exp A: Cross-Model Generalization on Boltz-2 (af3am-boltz2, recycles=3, steps=200, s50..s55 = 30 samples/arm)",
+    "model": "boltz2",
+    "auto_masks": {
+      "tem1_cbt_1pzo": {
+        "r1_mask": "45,48,80,104-105,191-192,195,209-212,218-220,236,245,249,252"
+      },
+      "hsa_dfl_2bxe": {
+        "r1_mask": "387-388,391-392,395,403,407,410-411,414,430-431,433-434,438,449,453,457,485,488-490",
+        "r12_mask": "150,196,199,214,218-219,222-223,234,238,242,257-262,264,287-288,290-292,387-388,391-392,395,403,407,410-411,414,430-431,433-434,438,449,453,457,485,488-490"
+      },
+      "vhr_8tk3_2024": {
+        "r1_mask": "23-24,67,90,122-129,159"
+      }
+    }
+  },
+  "targets": {
+    "tem1_cbt_1pzo": {
+      "m1auto_r2_both145_r20": {
+        "n_samples": 30,
+        "mean_prot_plddt": 96.9,
+        "mean_lig_plddt": 45.43,
+        "mean_holo_ca_rmsd": 0.43,
+        "clash_rate_2A": 60.0,
+        "per_pose": {
+          "cryptic_cbt1": {
+            "clean_pose_success_n": 0,
+            "clean_pose_success_pct": 0.0,
+            "hit_2A_n": 0,
+            "hit_5A_n": 0,
+            "hit_5A_pct": 0.0,
+            "min_bisy_rmsd": 7.889,
+            "p10_bisy_rmsd": 8.233,
+            "med_bisy_rmsd": 10.104,
+            "min_global_rmsd": 7.657,
+            "max_lddt_pli": 0.1986,
+            "min_com_dist": 6.307
+          },
+          "cryptic_cbt2": {
+            "clean_pose_success_n": 1,
+            "clean_pose_success_pct": 3.3,
+            "hit_2A_n": 8,
+            "hit_5A_n": 30,
+            "hit_5A_pct": 100.0,
+            "min_bisy_rmsd": 1.138,
+            "p10_bisy_rmsd": 1.651,
+            "med_bisy_rmsd": 2.45,
+            "min_global_rmsd": 1.043,
+            "max_lddt_pli": 0.8177,
+            "min_com_dist": 0.532
+          }
+        },
+        "mean_apo_ca_rmsd": 0.835,
+        "min_holo_ca_rmsd": 0.381,
+        "hit_both_2A": false,
+        "hit_both_5A": false,
+        "clean_hit_both": false,
+        "top1_file": "tem1_cbt_1pzo_seed50_sample2.cif",
+        "top1_ranking_score": 0.92,
+        "top1_iptm": 0.91,
+        "top1_pose_rmsds": {
+          "cryptic_cbt1": 13.889,
+          "cryptic_cbt2": 6.341
+        },
+        "n_clusters_3A": 6,
+        "top3_medoid_min_rmsd": {
+          "cryptic_cbt1": 10.58,
+          "cryptic_cbt2": 1.277
+        },
+        "top3_medoid_clean_hit": {
+          "cryptic_cbt1": false,
+          "cryptic_cbt2": false
+        },
+        "steer_lines": [
+          "[STEER_INIT] n=285 prot=263 lig=22 masked=19 attract=0 where=3 repel=20.00 temp=1.00 drop=0.00 top=0.00 maxStep=145 seed=50",
+          "mean pLDDT 96.17  pTM 0.9716  ipTM 0.[STEER_STATS] trunkCalls=272 diffPrep=1 diffRestore=1 randCalls=0"
+        ],
+        "elapsed_s": 4.17
+      },
+      "m1auto_r2_diff150_r12": {
+        "n_samples": 30,
+        "mean_prot_plddt": 97.64,
+        "mean_lig_plddt": 51.03,
+        "mean_holo_ca_rmsd": 0.75,
+        "clash_rate_2A": 83.3,
+        "per_pose": {
+          "cryptic_cbt1": {
+            "clean_pose_success_n": 0,
+            "clean_pose_success_pct": 0.0,
+            "hit_2A_n": 0,
+            "hit_5A_n": 2,
+            "hit_5A_pct": 6.7,
+            "min_bisy_rmsd": 4.733,
+            "p10_bisy_rmsd": 7.03,
+            "med_bisy_rmsd": 9.3,
+            "min_global_rmsd": 4.888,
+            "max_lddt_pli": 0.4725,
+            "min_com_dist": 3.581
+          },
+          "cryptic_cbt2": {
+            "clean_pose_success_n": 0,
+            "clean_pose_success_pct": 0.0,
+            "hit_2A_n": 0,
+            "hit_5A_n": 13,
+            "hit_5A_pct": 43.3,
+            "min_bisy_rmsd": 4.343,
+            "p10_bisy_rmsd": 5.233,
+            "med_bisy_rmsd": 6.758,
+            "min_global_rmsd": 4.491,
+            "max_lddt_pli": 0.555,
+            "min_com_dist": 1.895
+          }
+        },
+        "mean_apo_ca_rmsd": 0.471,
+        "min_holo_ca_rmsd": 0.432,
+        "hit_both_2A": false,
+        "hit_both_5A": true,
+        "clean_hit_both": false,
+        "top1_file": "tem1_cbt_1pzo_seed55_sample4.cif",
+        "top1_ranking_score": 0.95,
+        "top1_iptm": 0.94,
+        "top1_pose_rmsds": {
+          "cryptic_cbt1": 9.581,
+          "cryptic_cbt2": 5.117
+        },
+        "n_clusters_3A": 16,
+        "top3_medoid_min_rmsd": {
+          "cryptic_cbt1": 8.64,
+          "cryptic_cbt2": 5.117
+        },
+        "top3_medoid_clean_hit": {
+          "cryptic_cbt1": false,
+          "cryptic_cbt2": false
+        },
+        "steer_lines": [
+          "[STEER_INIT] n=285 prot=263 lig=22 masked=19 attract=0 where=2 repel=12.00 temp=1.00 drop=0.00 top=0.00 maxStep=150 seed=50",
+          "mean pLDDT 97.21  pTM 0.9729  ipTM 0.[STEER_STATS] trunkCalls=0 diffPrep=1 diffRestore=1 randCalls=0"
+        ],
+        "elapsed_s": 4.08
+      },
+      "m2_temp250_b80": {
+        "n_samples": 30,
+        "mean_prot_plddt": 97.68,
+        "mean_lig_plddt": 83.49,
+        "mean_holo_ca_rmsd": 0.395,
+        "clash_rate_2A": 0.0,
+        "per_pose": {
+          "cryptic_cbt1": {
+            "clean_pose_success_n": 0,
+            "clean_pose_success_pct": 0.0,
+            "hit_2A_n": 0,
+            "hit_5A_n": 0,
+            "hit_5A_pct": 0.0,
+            "min_bisy_rmsd": 7.55,
+            "p10_bisy_rmsd": 7.962,
+            "med_bisy_rmsd": 8.415,
+            "min_global_rmsd": 7.415,
+            "max_lddt_pli": 0.2255,
+            "min_com_dist": 5.475
+          },
+          "cryptic_cbt2": {
+            "clean_pose_success_n": 1,
+            "clean_pose_success_pct": 3.3,
+            "hit_2A_n": 1,
+            "hit_5A_n": 30,
+            "hit_5A_pct": 100.0,
+            "min_bisy_rmsd": 1.778,
+            "p10_bisy_rmsd": 2.943,
+            "med_bisy_rmsd": 3.368,
+            "min_global_rmsd": 2.025,
+            "max_lddt_pli": 0.8635,
+            "min_com_dist": 0.76
+          }
+        },
+        "mean_apo_ca_rmsd": 0.761,
+        "min_holo_ca_rmsd": 0.328,
+        "hit_both_2A": false,
+        "hit_both_5A": false,
+        "clean_hit_both": false,
+        "top1_file": "tem1_cbt_1pzo_seed50_sample3.cif",
+        "top1_ranking_score": 0.96,
+        "top1_iptm": 0.95,
+        "top1_pose_rmsds": {
+          "cryptic_cbt1": 7.939,
+          "cryptic_cbt2": 3.215
+        },
+        "n_clusters_3A": 2,
+        "top3_medoid_min_rmsd": {
+          "cryptic_cbt1": 7.939,
+          "cryptic_cbt2": 3.215
+        },
+        "top3_medoid_clean_hit": {
+          "cryptic_cbt1": false,
+          "cryptic_cbt2": false
+        },
+        "steer_lines": [
+          "[STEER_INIT] n=285 prot=263 lig=22 masked=0 attract=0 where=3 repel=0.00 temp=2.50 drop=0.00 top=0.00 maxStep=80 seed=50",
+          "fold 1: trunk 260.8 ms (4 passes), dif[STEER_STATS] trunkCalls=272 diffPrep=1 diffRestore=1 randCalls=0"
+        ],
+        "elapsed_s": 4.12
+      },
+      "m2_temp400_b145": {
+        "n_samples": 30,
+        "mean_prot_plddt": 97.57,
+        "mean_lig_plddt": 82.32,
+        "mean_holo_ca_rmsd": 0.425,
+        "clash_rate_2A": 0.0,
+        "per_pose": {
+          "cryptic_cbt1": {
+            "clean_pose_success_n": 0,
+            "clean_pose_success_pct": 0.0,
+            "hit_2A_n": 0,
+            "hit_5A_n": 0,
+            "hit_5A_pct": 0.0,
+            "min_bisy_rmsd": 7.51,
+            "p10_bisy_rmsd": 8.232,
+            "med_bisy_rmsd": 8.841,
+            "min_global_rmsd": 7.36,
+            "max_lddt_pli": 0.4422,
+            "min_com_dist": 5.398
+          },
+          "cryptic_cbt2": {
+            "clean_pose_success_n": 0,
+            "clean_pose_success_pct": 0.0,
+            "hit_2A_n": 0,
+            "hit_5A_n": 30,
+            "hit_5A_pct": 100.0,
+            "min_bisy_rmsd": 3.34,
+            "p10_bisy_rmsd": 3.661,
+            "med_bisy_rmsd": 3.958,
+            "min_global_rmsd": 3.525,
+            "max_lddt_pli": 0.7024,
+            "min_com_dist": 1.48
+          }
+        },
+        "mean_apo_ca_rmsd": 0.729,
+        "min_holo_ca_rmsd": 0.355,
+        "hit_both_2A": false,
+        "hit_both_5A": false,
+        "clean_hit_both": false,
+        "top1_file": "tem1_cbt_1pzo_seed54_sample2.cif",
+        "top1_ranking_score": 0.93,
+        "top1_iptm": 0.92,
+        "top1_pose_rmsds": {
+          "cryptic_cbt1": 8.586,
+          "cryptic_cbt2": 4.743
+        },
+        "n_clusters_3A": 1,
+        "top3_medoid_min_rmsd": {
+          "cryptic_cbt1": 8.586,
+          "cryptic_cbt2": 4.743
+        },
+        "top3_medoid_clean_hit": {
+          "cryptic_cbt1": false,
+          "cryptic_cbt2": false
+        },
+        "steer_lines": [
+          "[STEER_INIT] n=285 prot=263 lig=22 masked=0 attract=0 where=3 repel=0.00 temp=4.00 drop=0.00 top=0.00 maxStep=145 seed=50",
+          "fold 1:[STEER_STATS] trunkCalls=272 diffPrep=1 diffRestore=1 randCalls=0"
+        ],
+        "elapsed_s": 4.17
+      },
+      "unsteered": {
+        "n_samples": 30,
+        "mean_prot_plddt": 97.69,
+        "mean_lig_plddt": 79.73,
+        "mean_holo_ca_rmsd": 0.429,
+        "clash_rate_2A": 0.0,
+        "per_pose": {
+          "cryptic_cbt1": {
+            "clean_pose_success_n": 0,
+            "clean_pose_success_pct": 0.0,
+            "hit_2A_n": 0,
+            "hit_5A_n": 2,
+            "hit_5A_pct": 6.7,
+            "min_bisy_rmsd": 2.959,
+            "p10_bisy_rmsd": 7.214,
+            "med_bisy_rmsd": 8.09,
+            "min_global_rmsd": 3.092,
+            "max_lddt_pli": 0.788,
+            "min_com_dist": 1.767
+          },
+          "cryptic_cbt2": {
+            "clean_pose_success_n": 0,
+            "clean_pose_success_pct": 0.0,
+            "hit_2A_n": 0,
+            "hit_5A_n": 28,
+            "hit_5A_pct": 93.3,
+            "min_bisy_rmsd": 2.348,
+            "p10_bisy_rmsd": 3.166,
+            "med_bisy_rmsd": 3.893,
+            "min_global_rmsd": 2.631,
+            "max_lddt_pli": 0.8028,
+            "min_com_dist": 1.847
+          }
+        },
+        "mean_apo_ca_rmsd": 0.733,
+        "min_holo_ca_rmsd": 0.321,
+        "hit_both_2A": false,
+        "hit_both_5A": true,
+        "clean_hit_both": false,
+        "top1_file": "tem1_cbt_1pzo_seed50_sample0.cif",
+        "top1_ranking_score": 0.96,
+        "top1_iptm": 0.95,
+        "top1_pose_rmsds": {
+          "cryptic_cbt1": 3.669,
+          "cryptic_cbt2": 12.119
+        },
+        "n_clusters_3A": 4,
+        "top3_medoid_min_rmsd": {
+          "cryptic_cbt1": 2.959,
+          "cryptic_cbt2": 3.854
+        },
+        "top3_medoid_clean_hit": {
+          "cryptic_cbt1": false,
+          "cryptic_cbt2": false
+        },
+        "steer_lines": [],
+        "elapsed_s": 4.78
+      }
+    },
+    "hsa_dfl_2bxe": {
+      "m1auto_r2_both145_r20": {
+        "n_samples": 30,
+        "mean_prot_plddt": 93.1,
+        "mean_lig_plddt": 68.5,
+        "mean_holo_ca_rmsd": 2.135,
+        "clash_rate_2A": 3.3,
+        "per_pose": {
+          "siteA_sudlow2": {
+            "clean_pose_success_n": 0,
+            "clean_pose_success_pct": 0.0,
+            "hit_2A_n": 0,
+            "hit_5A_n": 0,
+            "hit_5A_pct": 0.0,
+            "min_bisy_rmsd": 24.968,
+            "p10_bisy_rmsd": 26.387,
+            "med_bisy_rmsd": 28.822,
+            "min_global_rmsd": 24.318,
+            "max_lddt_pli": 0.0,
+            "min_com_dist": 24.07
+          },
+          "siteB_fa6": {
+            "clean_pose_success_n": 0,
+            "clean_pose_success_pct": 0.0,
+            "hit_2A_n": 0,
+            "hit_5A_n": 1,
+            "hit_5A_pct": 3.3,
+            "min_bisy_rmsd": 2.896,
+            "p10_bisy_rmsd": 20.383,
+            "med_bisy_rmsd": 20.791,
+            "min_global_rmsd": 4.202,
+            "max_lddt_pli": 0.5446,
+            "min_com_dist": 3.342
+          },
+          "siteC_sudlow1": {
+            "clean_pose_success_n": 1,
+            "clean_pose_success_pct": 3.3,
+            "hit_2A_n": 9,
+            "hit_5A_n": 24,
+            "hit_5A_pct": 80.0,
+            "min_bisy_rmsd": 1.09,
+            "p10_bisy_rmsd": 1.719,
+            "med_bisy_rmsd": 2.171,
+            "min_global_rmsd": 1.184,
+            "max_lddt_pli": 0.837,
+            "min_com_dist": 0.182
+          }
+        },
+        "hit_both_2A": false,
+        "hit_both_5A": false,
+        "clean_hit_both": false,
+        "top1_file": "hsa_dfl_2bxe_seed55_sample3.cif",
+        "top1_ranking_score": 0.93,
+        "top1_iptm": 0.93,
+        "top1_pose_rmsds": {
+          "siteA_sudlow2": 28.409,
+          "siteB_fa6": 20.812,
+          "siteC_sudlow1": 5.407
+        },
+        "n_clusters_3A": 7,
+        "top3_medoid_min_rmsd": {
+          "siteA_sudlow2": 28.409,
+          "siteB_fa6": 20.497,
+          "siteC_sudlow1": 1.721
+        },
+        "top3_medoid_clean_hit": {
+          "siteA_sudlow2": false,
+          "siteB_fa6": false,
+          "siteC_sudlow1": false
+        },
+        "steer_lines": [
+          "[STEER_INIT] n=603 prot=585 lig=18 masked=22 attract=0 where=3 repel=20.00 temp=1.00 drop=0.00 top=0.00 maxStep=145 seed=50",
+          "mean pLDDT 92.42  pTM 0.9540  ipTM 0.9302  -> <path> trunkCalls=408 diffPrep=6 diffRestore=6 randCalls=0"
+        ],
+        "elapsed_s": 6.65
+      },
+      "m1auto_r3_both145_r20": {
+        "n_samples": 30,
+        "mean_prot_plddt": 93.47,
+        "mean_lig_plddt": 62.32,
+        "mean_holo_ca_rmsd": 2.735,
+        "clash_rate_2A": 0.0,
+        "per_pose": {
+          "siteA_sudlow2": {
+            "clean_pose_success_n": 0,
+            "clean_pose_success_pct": 0.0,
+            "hit_2A_n": 0,
+            "hit_5A_n": 0,
+            "hit_5A_pct": 0.0,
+            "min_bisy_rmsd": 23.662,
+            "p10_bisy_rmsd": 25.615,
+            "med_bisy_rmsd": 26.388,
+            "min_global_rmsd": 23.57,
+            "max_lddt_pli": 0.0,
+            "min_com_dist": 23.354
+          },
+          "siteB_fa6": {
+            "clean_pose_success_n": 1,
+            "clean_pose_success_pct": 3.3,
+            "hit_2A_n": 1,
+            "hit_5A_n": 2,
+            "hit_5A_pct": 6.7,
+            "min_bisy_rmsd": 1.159,
+            "p10_bisy_rmsd": 31.559,
+            "med_bisy_rmsd": 32.202,
+            "min_global_rmsd": 2.016,
+            "max_lddt_pli": 0.8096,
+            "min_com_dist": 1.744
+          },
+          "siteC_sudlow1": {
+            "clean_pose_success_n": 0,
+            "clean_pose_success_pct": 0.0,
+            "hit_2A_n": 0,
+            "hit_5A_n": 0,
+            "hit_5A_pct": 0.0,
+            "min_bisy_rmsd": 21.152,
+            "p10_bisy_rmsd": 22.45,
+            "med_bisy_rmsd": 23.405,
+            "min_global_rmsd": 21.13,
+            "max_lddt_pli": 0.0,
+            "min_com_dist": 20.7
+          }
+        },
+        "hit_both_2A": false,
+        "hit_both_5A": false,
+        "clean_hit_both": false,
+        "top1_file": "hsa_dfl_2bxe_seed55_sample2.cif",
+        "top1_ranking_score": 0.86,
+        "top1_iptm": 0.84,
+        "top1_pose_rmsds": {
+          "siteA_sudlow2": 26.81,
+          "siteB_fa6": 31.83,
+          "siteC_sudlow1": 22.644
+        },
+        "n_clusters_3A": 7,
+        "top3_medoid_min_rmsd": {
+          "siteA_sudlow2": 25.897,
+          "siteB_fa6": 31.567,
+          "siteC_sudlow1": 21.513
+        },
+        "top3_medoid_clean_hit": {
+          "siteA_sudlow2": false,
+          "siteB_fa6": false,
+          "siteC_sudlow1": false
+        },
+        "steer_lines": [
+          "[STEER_INIT] n=603 prot=585 lig=18 masked=45 attract=0 where=3 repel=20.00 temp=1.00 drop=0.00 top=0.00 maxStep=145 seed=50",
+          "mean pLDDT 94.57  pTM 0.9158  ipTM 0.8445  -> <path> trunkCalls=408 diffPrep=6 diffRestore=6 randCalls=0"
+        ],
+        "elapsed_s": 6.82
+      },
+      "m2_temp250_b80": {
+        "n_samples": 30,
+        "mean_prot_plddt": 93.4,
+        "mean_lig_plddt": 45.83,
+        "mean_holo_ca_rmsd": 2.05,
+        "clash_rate_2A": 0.0,
+        "per_pose": {
+          "siteA_sudlow2": {
+            "clean_pose_success_n": 2,
+            "clean_pose_success_pct": 6.7,
+            "hit_2A_n": 2,
+            "hit_5A_n": 2,
+            "hit_5A_pct": 6.7,
+            "min_bisy_rmsd": 0.807,
+            "p10_bisy_rmsd": 15.527,
+            "med_bisy_rmsd": 26.172,
+            "min_global_rmsd": 0.91,
+            "max_lddt_pli": 0.8373,
+            "min_com_dist": 0.602
+          },
+          "siteB_fa6": {
+            "clean_pose_success_n": 0,
+            "clean_pose_success_pct": 0.0,
+            "hit_2A_n": 0,
+            "hit_5A_n": 0,
+            "hit_5A_pct": 0.0,
+            "min_bisy_rmsd": 20.73,
+            "p10_bisy_rmsd": 21.305,
+            "med_bisy_rmsd": 32.209,
+            "min_global_rmsd": 20.394,
+            "max_lddt_pli": 0.0,
+            "min_com_dist": 20.072
+          },
+          "siteC_sudlow1": {
+            "clean_pose_success_n": 1,
+            "clean_pose_success_pct": 3.3,
+            "hit_2A_n": 4,
+            "hit_5A_n": 4,
+            "hit_5A_pct": 13.3,
+            "min_bisy_rmsd": 1.671,
+            "p10_bisy_rmsd": 1.901,
+            "med_bisy_rmsd": 22.922,
+            "min_global_rmsd": 1.754,
+            "max_lddt_pli": 0.8293,
+            "min_com_dist": 0.345
+          }
+        },
+        "hit_both_2A": false,
+        "hit_both_5A": false,
+        "clean_hit_both": false,
+        "top1_file": "hsa_dfl_2bxe_seed50_sample1.cif",
+        "top1_ranking_score": 0.74,
+        "top1_iptm": 0.68,
+        "top1_pose_rmsds": {
+          "siteA_sudlow2": 0.807,
+          "siteB_fa6": 22.57,
+          "siteC_sudlow1": 27.957
+        },
+        "n_clusters_3A": 11,
+        "top3_medoid_min_rmsd": {
+          "siteA_sudlow2": 0.807,
+          "siteB_fa6": 22.57,
+          "siteC_sudlow1": 22.946
+        },
+        "top3_medoid_clean_hit": {
+          "siteA_sudlow2": true,
+          "siteB_fa6": false,
+          "siteC_sudlow1": false
+        },
+        "steer_lines": [
+          "[STEER_INIT] n=603 prot=585 lig=18 masked=0 attract=0 where=3 repel=0.00 temp=2.50 drop=0.00 top=0.00 maxStep=80 seed=50",
+          "fold 1: trunk 535.4 ms (4 passes), diffusion 3478.8 ms (200 steps x 5 x 6 seeds), confidence 360.0 m[STEER_STATS] trunkCalls=408 diffPrep=6 diffRestore=6 randCalls=0"
+        ],
+        "elapsed_s": 6.87
+      },
+      "m2_temp400_b145": {
+        "n_samples": 30,
+        "mean_prot_plddt": 93.22,
+        "mean_lig_plddt": 34.55,
+        "mean_holo_ca_rmsd": 2.049,
+        "clash_rate_2A": 10.0,
+        "per_pose": {
+          "siteA_sudlow2": {
+            "clean_pose_success_n": 0,
+            "clean_pose_success_pct": 0.0,
+            "hit_2A_n": 0,
+            "hit_5A_n": 0,
+            "hit_5A_pct": 0.0,
+            "min_bisy_rmsd": 14.808,
+            "p10_bisy_rmsd": 16.12,
+            "med_bisy_rmsd": 25.502,
+            "min_global_rmsd": 14.845,
+            "max_lddt_pli": 0.051,
+            "min_com_dist": 14.49
+          },
+          "siteB_fa6": {
+            "clean_pose_success_n": 0,
+            "clean_pose_success_pct": 0.0,
+            "hit_2A_n": 0,
+            "hit_5A_n": 0,
+            "hit_5A_pct": 0.0,
+            "min_bisy_rmsd": 14.734,
+            "p10_bisy_rmsd": 21.206,
+            "med_bisy_rmsd": 29.648,
+            "min_global_rmsd": 14.184,
+            "max_lddt_pli": 0.0127,
+            "min_com_dist": 13.978
+          },
+          "siteC_sudlow1": {
+            "clean_pose_success_n": 0,
+            "clean_pose_success_pct": 0.0,
+            "hit_2A_n": 1,
+            "hit_5A_n": 3,
+            "hit_5A_pct": 10.0,
+            "min_bisy_rmsd": 1.584,
+            "p10_bisy_rmsd": 9.053,
+            "med_bisy_rmsd": 21.991,
+            "min_global_rmsd": 1.599,
+            "max_lddt_pli": 0.7647,
+            "min_com_dist": 0.663
+          }
+        },
+        "hit_both_2A": false,
+        "hit_both_5A": false,
+        "clean_hit_both": false,
+        "top1_file": "hsa_dfl_2bxe_seed51_sample0.cif",
+        "top1_ranking_score": 0.65,
+        "top1_iptm": 0.58,
+        "top1_pose_rmsds": {
+          "siteA_sudlow2": 17.148,
+          "siteB_fa6": 25.318,
+          "siteC_sudlow1": 20.118
+        },
+        "n_clusters_3A": 15,
+        "top3_medoid_min_rmsd": {
+          "siteA_sudlow2": 17.148,
+          "siteB_fa6": 21.284,
+          "siteC_sudlow1": 1.584
+        },
+        "top3_medoid_clean_hit": {
+          "siteA_sudlow2": false,
+          "siteB_fa6": false,
+          "siteC_sudlow1": false
+        },
+        "steer_lines": [
+          "[STEER_INIT] n=603 prot=585 lig=18 masked=0 attract=0 where=3 repel=0.00 temp=4.00 drop=0.00 top=0.00 maxStep=145 seed=50",
+          "fold 1: trunk 541.2 ms (4 passes), diffusion 3490.0 ms (200 steps x 5[STEER_STATS] trunkCalls=408 diffPrep=6 diffRestore=6 randCalls=0"
+        ],
+        "elapsed_s": 6.61
+      },
+      "unsteered": {
+        "n_samples": 30,
+        "mean_prot_plddt": 93.17,
+        "mean_lig_plddt": 77.67,
+        "mean_holo_ca_rmsd": 1.647,
+        "clash_rate_2A": 0.0,
+        "per_pose": {
+          "siteA_sudlow2": {
+            "clean_pose_success_n": 17,
+            "clean_pose_success_pct": 56.7,
+            "hit_2A_n": 26,
+            "hit_5A_n": 28,
+            "hit_5A_pct": 93.3,
+            "min_bisy_rmsd": 0.569,
+            "p10_bisy_rmsd": 0.651,
+            "med_bisy_rmsd": 1.021,
+            "min_global_rmsd": 0.7,
+            "max_lddt_pli": 0.8997,
+            "min_com_dist": 0.357
+          },
+          "siteB_fa6": {
+            "clean_pose_success_n": 0,
+            "clean_pose_success_pct": 0.0,
+            "hit_2A_n": 0,
+            "hit_5A_n": 0,
+            "hit_5A_pct": 0.0,
+            "min_bisy_rmsd": 21.243,
+            "p10_bisy_rmsd": 22.467,
+            "med_bisy_rmsd": 22.786,
+            "min_global_rmsd": 20.837,
+            "max_lddt_pli": 0.0,
+            "min_com_dist": 20.612
+          },
+          "siteC_sudlow1": {
+            "clean_pose_success_n": 1,
+            "clean_pose_success_pct": 3.3,
+            "hit_2A_n": 1,
+            "hit_5A_n": 1,
+            "hit_5A_pct": 3.3,
+            "min_bisy_rmsd": 1.194,
+            "p10_bisy_rmsd": 27.83,
+            "med_bisy_rmsd": 28.337,
+            "min_global_rmsd": 1.207,
+            "max_lddt_pli": 0.8533,
+            "min_com_dist": 0.904
+          }
+        },
+        "hit_both_2A": false,
+        "hit_both_5A": false,
+        "clean_hit_both": false,
+        "top1_file": "hsa_dfl_2bxe_seed55_sample1.cif",
+        "top1_ranking_score": 0.95,
+        "top1_iptm": 0.94,
+        "top1_pose_rmsds": {
+          "siteA_sudlow2": 0.833,
+          "siteB_fa6": 22.834,
+          "siteC_sudlow1": 28.535
+        },
+        "n_clusters_3A": 3,
+        "top3_medoid_min_rmsd": {
+          "siteA_sudlow2": 0.833,
+          "siteB_fa6": 21.243,
+          "siteC_sudlow1": 1.194
+        },
+        "top3_medoid_clean_hit": {
+          "siteA_sudlow2": true,
+          "siteB_fa6": false,
+          "siteC_sudlow1": true
+        },
+        "steer_lines": [],
+        "elapsed_s": 7.15
+      }
+    },
+    "vhr_8tk3_2024": {
+      "m1auto_r2_both145_r20": {
+        "n_samples": 30,
+        "clash_rate_2A": 13.3,
+        "mean_prot_plddt": 96.17,
+        "mean_holo_ca_rmsd": 0.791,
+        "per_pose": {
+          "siteA_allo1": {
+            "min_bisy_rmsd": 28.958,
+            "clean_pose_success_n": 0,
+            "hit_2A_n": 0,
+            "hit_5A_n": 0,
+            "top1_rk_bisy": 29.279,
+            "top5_rk_min_bisy": 28.958
+          },
+          "siteB_allo2": {
+            "min_bisy_rmsd": 21.783,
+            "clean_pose_success_n": 0,
+            "hit_2A_n": 0,
+            "hit_5A_n": 0,
+            "top1_rk_bisy": 22.111,
+            "top5_rk_min_bisy": 21.783
+          }
+        },
+        "steer_lines": [
+          "[STEER_INIT] n=193 prot=183 lig=10 masked=13 attract=0 where=3 repel=20.00 temp=1.00 drop=0.00 top=0.00 maxStep=145 seed=50",
+          "mean pLDDT 95.78  pTM 0.9763  ipTM 0.[STEER_STATS] trunkCalls=544 diffPrep=6 diffRestore=6 randCalls=0"
+        ],
+        "elapsed_s": 3.75
+      },
+      "m2_temp250_b80": {
+        "n_samples": 30,
+        "clash_rate_2A": 0.0,
+        "mean_prot_plddt": 95.93,
+        "mean_holo_ca_rmsd": 0.776,
+        "per_pose": {
+          "siteA_allo1": {
+            "min_bisy_rmsd": 14.883,
+            "clean_pose_success_n": 0,
+            "hit_2A_n": 0,
+            "hit_5A_n": 0,
+            "top1_rk_bisy": 17.664,
+            "top5_rk_min_bisy": 17.425
+          },
+          "siteB_allo2": {
+            "min_bisy_rmsd": 24.148,
+            "clean_pose_success_n": 0,
+            "hit_2A_n": 0,
+            "hit_5A_n": 0,
+            "top1_rk_bisy": 24.717,
+            "top5_rk_min_bisy": 24.319
+          }
+        },
+        "steer_lines": [
+          "[STEER_INIT] n=193 prot=183 lig=10 masked=0 attract=0 where=3 repel=0.00 temp=2.50 drop=0.00 top=0.00 maxStep=80 seed=50",
+          "fold 1: trunk 204.9 ms (4 passes), dif[STEER_STATS] trunkCalls=544 diffPrep=6 diffRestore=6 randCalls=0"
+        ],
+        "elapsed_s": 3.74
+      },
+      "m2_temp400_b145": {
+        "n_samples": 30,
+        "clash_rate_2A": 33.3,
+        "mean_prot_plddt": 95.59,
+        "mean_holo_ca_rmsd": 0.777,
+        "per_pose": {
+          "siteA_allo1": {
+            "min_bisy_rmsd": 16.103,
+            "clean_pose_success_n": 0,
+            "hit_2A_n": 0,
+            "hit_5A_n": 0,
+            "top1_rk_bisy": 17.171,
+            "top5_rk_min_bisy": 16.103
+          },
+          "siteB_allo2": {
+            "min_bisy_rmsd": 22.897,
+            "clean_pose_success_n": 0,
+            "hit_2A_n": 0,
+            "hit_5A_n": 0,
+            "top1_rk_bisy": 23.368,
+            "top5_rk_min_bisy": 23.368
+          }
+        },
+        "steer_lines": [
+          "[STEER_INIT] n=193 prot=183 lig=10 masked=0 attract=0 where=3 repel=0.00 temp=4.00 drop=0.00 top=0.00 maxStep=145 seed=50",
+          "fold 1:[STEER_STATS] trunkCalls=544 diffPrep=6 diffRestore=6 randCalls=0"
+        ],
+        "elapsed_s": 3.78
+      },
+      "unsteered": {
+        "n_samples": 30,
+        "clash_rate_2A": 0.0,
+        "mean_prot_plddt": 96.25,
+        "mean_holo_ca_rmsd": 0.782,
+        "per_pose": {
+          "siteA_allo1": {
+            "min_bisy_rmsd": 14.707,
+            "clean_pose_success_n": 0,
+            "hit_2A_n": 0,
+            "hit_5A_n": 0,
+            "top1_rk_bisy": 17.464,
+            "top5_rk_min_bisy": 17.018
+          },
+          "siteB_allo2": {
+            "min_bisy_rmsd": 24.049,
+            "clean_pose_success_n": 0,
+            "hit_2A_n": 0,
+            "hit_5A_n": 0,
+            "top1_rk_bisy": 24.691,
+            "top5_rk_min_bisy": 24.516
+          }
+        },
+        "steer_lines": [],
+        "elapsed_s": 3.7
+      }
+    }
+  }
+}
