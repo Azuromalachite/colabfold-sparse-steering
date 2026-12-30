@@ -1,0 +1,413 @@
+[
+  {
+    "name": "serca_e1_e2",
+    "class": "I_hinge_native",
+    "pdb_a": "1SU4",
+    "chains_a": [
+      "A"
+    ],
+    "pdb_b": "3B9B",
+    "chains_b": [
+      "A"
+    ],
+    "n_tokens": 994,
+    "inter_state_rmsd": 12.144313232006049,
+    "inter_state_tm": 0.533886762337462,
+    "n_dab": 6697,
+    "gt_npz": "ground_truth/parsed/serca_e1_e2.npz",
+    "eval_mode": "complex",
+    "minn_override": null,
+    "make_shallow16": true
+  },
+  {
+    "name": "htpg_dimer",
+    "class": "I_hinge_native",
+    "pdb_a": "2IOQ",
+    "chains_a": [
+      "A",
+      "B"
+    ],
+    "pdb_b": "2IOP",
+    "chains_b": [
+      "A",
+      "D"
+    ],
+    "n_tokens": 1248,
+    "inter_state_rmsd": 29.045590810873502,
+    "inter_state_tm": 0.24883272997740563,
+    "n_dab": 9489,
+    "gt_npz": "ground_truth/parsed/htpg_dimer.npz",
+    "eval_mode": "complex",
+    "minn_override": null,
+    "make_shallow16": true
+  },
+  {
+    "name": "tm287_288_abc",
+    "class": "I_hinge_native",
+    "pdb_a": "4Q4H",
+    "chains_a": [
+      "A",
+      "B"
+    ],
+    "pdb_b": "6QV0",
+    "chains_b": [
+      "A",
+      "B"
+    ],
+    "n_tokens": 1185,
+    "inter_state_rmsd": 6.037595022448992,
+    "inter_state_tm": 0.7617156422857582,
+    "n_dab": 5093,
+    "gt_npz": "ground_truth/parsed/tm287_288_abc.npz",
+    "eval_mode": "complex",
+    "minn_override": null,
+    "make_shallow16": false
+  },
+  {
+    "name": "hiv1_rt",
+    "class": "III_altpose_native",
+    "pdb_a": "1DLO",
+    "chains_a": [
+      "A",
+      "B"
+    ],
+    "pdb_b": "1VRT",
+    "chains_b": [
+      "A",
+      "B"
+    ],
+    "n_tokens": 983,
+    "inter_state_rmsd": 6.023566037745471,
+    "inter_state_tm": 0.8165715366606406,
+    "n_dab": 1123,
+    "gt_npz": "ground_truth/parsed/hiv1_rt.npz",
+    "eval_mode": "complex",
+    "minn_override": null,
+    "make_shallow16": false
+  },
+  {
+    "name": "acrb_monomer",
+    "class": "I_hinge_native",
+    "pdb_a": "2GIF",
+    "chains_a": [
+      "A"
+    ],
+    "pdb_b": "2GIF",
+    "chains_b": [
+      "C"
+    ],
+    "n_tokens": 1057,
+    "inter_state_rmsd": 3.097106375823184,
+    "inter_state_tm": 0.9130894072817015,
+    "n_dab": 761,
+    "gt_npz": "ground_truth/parsed/acrb_monomer.npz",
+    "eval_mode": "complex",
+    "minn_override": null,
+    "make_shallow16": false
+  },
+  {
+    "name": "lactoferrin",
+    "class": "I_hinge_control",
+    "pdb_a": "1CB6",
+    "chains_a": [
+      "A"
+    ],
+    "pdb_b": "1LFG",
+    "chains_b": [
+      "A"
+    ],
+    "n_tokens": 691,
+    "inter_state_rmsd": 6.42439049477205,
+    "inter_state_tm": 0.7511004264480247,
+    "n_dab": 1416,
+    "gt_npz": "ground_truth/parsed/lactoferrin.npz",
+    "eval_mode": "complex",
+    "minn_override": 577,
+    "make_shallow16": false
+  },
+  {
+    "name": "adk_ake",
+    "class": "I_hinge_control",
+    "pdb_a": "4AKE",
+    "chains_a": [
+      "A"
+    ],
+    "pdb_b": "1AKE",
+    "chains_b": [
+      "A"
+    ],
+    "n_tokens": 214,
+    "inter_state_rmsd": 7.130700152775838,
+    "inter_state_tm": 0.5660654576233806,
+    "n_dab": 949,
+    "gt_npz": "ground_truth/parsed/adk_ake.npz",
+    "eval_mode": "complex",
+    "minn_override": 193,
+    "make_shallow16": false
+  },
+  {
+    "name": "kaib_tetramer",
+    "class": "II_foldswitch",
+    "pdb_a": "2QKE",
+    "chains_a": [
+      "A"
+    ],
+    "pdb_b": "5JWQ",
+    "chains_b": [
+      "B"
+    ],
+    "n_tokens": 432,
+    "inter_state_rmsd": 7.674725665659011,
+    "inter_state_tm": 0.32751220592429703,
+    "n_dab": 562,
+    "gt_npz": "ground_truth/parsed/kaib_chain.npz",
+    "eval_mode": "per_chain_kaib",
+    "eval_chains": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "minn_override": 257,
+    "make_shallow16": true
+  },
+  {
+    "name": "kaibc_subcomplex",
+    "class": "II_foldswitch_native",
+    "pdb_a": "2QKE",
+    "chains_a": [
+      "A"
+    ],
+    "pdb_b": "5JWQ",
+    "chains_b": [
+      "B"
+    ],
+    "n_tokens": 1268,
+    "inter_state_rmsd": 7.674725665659011,
+    "inter_state_tm": 0.32751220592429703,
+    "n_dab": 562,
+    "gt_npz": "ground_truth/parsed/kaib_chain.npz",
+    "eval_mode": "per_chain_kaib",
+    "eval_chains": [
+      "C",
+      "D"
+    ],
+    "eval_chain_offset": 1052,
+    "minn_override": null,
+    "make_shallow16": true
+  },
+  {
+    "name": "mad2_dimer",
+    "class": "II_foldswitch",
+    "pdb_a": "1DUJ",
+    "chains_a": [
+      "A"
+    ],
+    "pdb_b": "1S2H",
+    "chains_b": [
+      "A"
+    ],
+    "n_tokens": 374,
+    "inter_state_rmsd": 10.501814923407814,
+    "inter_state_tm": 0.4289365889706061,
+    "n_dab": 1925,
+    "gt_npz": "ground_truth/parsed/mad2_chain.npz",
+    "eval_mode": "per_chain_mad2",
+    "eval_chains": [
+      "A",
+      "B"
+    ],
+    "minn_override": 257,
+    "make_shallow16": true
+  },
+  {
+    "name": "serca_e1_e2_shallow16",
+    "class": "I_hinge_native",
+    "pdb_a": "1SU4",
+    "chains_a": [
+      "A"
+    ],
+    "pdb_b": "3B9B",
+    "chains_b": [
+      "A"
+    ],
+    "n_tokens": 994,
+    "inter_state_rmsd": 12.144313232006049,
+    "inter_state_tm": 0.533886762337462,
+    "n_dab": 6697,
+    "gt_npz": "ground_truth/parsed/serca_e1_e2.npz",
+    "eval_mode": "complex",
+    "minn_override": null,
+    "make_shallow16": false,
+    "base_target": "serca_e1_e2"
+  },
+  {
+    "name": "htpg_dimer_shallow16",
+    "class": "I_hinge_native",
+    "pdb_a": "2IOQ",
+    "chains_a": [
+      "A",
+      "B"
+    ],
+    "pdb_b": "2IOP",
+    "chains_b": [
+      "A",
+      "D"
+    ],
+    "n_tokens": 1248,
+    "inter_state_rmsd": 29.045590810873502,
+    "inter_state_tm": 0.24883272997740563,
+    "n_dab": 9489,
+    "gt_npz": "ground_truth/parsed/htpg_dimer.npz",
+    "eval_mode": "complex",
+    "minn_override": null,
+    "make_shallow16": false,
+    "base_target": "htpg_dimer"
+  },
+  {
+    "name": "kaib_tetramer_shallow16",
+    "class": "II_foldswitch",
+    "pdb_a": "2QKE",
+    "chains_a": [
+      "A"
+    ],
+    "pdb_b": "5JWQ",
+    "chains_b": [
+      "B"
+    ],
+    "n_tokens": 432,
+    "inter_state_rmsd": 7.674725665659011,
+    "inter_state_tm": 0.32751220592429703,
+    "n_dab": 562,
+    "gt_npz": "ground_truth/parsed/kaib_chain.npz",
+    "eval_mode": "per_chain_kaib",
+    "eval_chains": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "minn_override": 257,
+    "make_shallow16": false,
+    "base_target": "kaib_tetramer"
+  },
+  {
+    "name": "kaibc_subcomplex_shallow16",
+    "class": "II_foldswitch_native",
+    "pdb_a": "2QKE",
+    "chains_a": [
+      "A"
+    ],
+    "pdb_b": "5JWQ",
+    "chains_b": [
+      "B"
+    ],
+    "n_tokens": 1268,
+    "inter_state_rmsd": 7.674725665659011,
+    "inter_state_tm": 0.32751220592429703,
+    "n_dab": 562,
+    "gt_npz": "ground_truth/parsed/kaib_chain.npz",
+    "eval_mode": "per_chain_kaib",
+    "eval_chains": [
+      "C",
+      "D"
+    ],
+    "eval_chain_offset": 1052,
+    "minn_override": null,
+    "make_shallow16": false,
+    "base_target": "kaibc_subcomplex"
+  },
+  {
+    "name": "mad2_dimer_shallow16",
+    "class": "II_foldswitch",
+    "pdb_a": "1DUJ",
+    "chains_a": [
+      "A"
+    ],
+    "pdb_b": "1S2H",
+    "chains_b": [
+      "A"
+    ],
+    "n_tokens": 374,
+    "inter_state_rmsd": 10.501814923407814,
+    "inter_state_tm": 0.4289365889706061,
+    "n_dab": 1925,
+    "gt_npz": "ground_truth/parsed/mad2_chain.npz",
+    "eval_mode": "per_chain_mad2",
+    "eval_chains": [
+      "A",
+      "B"
+    ],
+    "minn_override": 257,
+    "make_shallow16": false,
+    "base_target": "mad2_dimer"
+  },
+  {
+    "name": "8sao-assembly1",
+    "class": "III_empirical_bimodal_fb",
+    "n_tokens": 873,
+    "eval_mode": "foldbench_bimodal",
+    "minn_override": null
+  },
+  {
+    "name": "8wt6-assembly1",
+    "class": "III_empirical_bimodal_fb",
+    "n_tokens": 1856,
+    "eval_mode": "foldbench_bimodal",
+    "minn_override": null
+  },
+  {
+    "name": "hsa_dimer_ibp",
+    "class": "III_altpose_ligand_native",
+    "pdb_a": "2BXG",
+    "chains_a": [
+      "A"
+    ],
+    "pdb_b": "2BXG",
+    "chains_b": [
+      "A"
+    ],
+    "n_tokens": 1200,
+    "inter_state_rmsd": 22.117136149149147,
+    "gt_npz": "ground_truth/parsed/hsa_dimer_ibp.npz",
+    "eval_mode": "dual_site_ligand",
+    "ligand_ccd": "IBP",
+    "minn_override": null
+  },
+  {
+    "name": "hiv1_rt_nvp",
+    "class": "III_altpose_ligand_native",
+    "pdb_a": "1DLO",
+    "chains_a": [
+      "A",
+      "B"
+    ],
+    "pdb_b": "1VRT",
+    "chains_b": [
+      "A",
+      "B"
+    ],
+    "n_tokens": 1003,
+    "inter_state_rmsd": 6.023566037745471,
+    "inter_state_tm": 0.8165715366606406,
+    "n_dab": 1123,
+    "gt_npz": "ground_truth/parsed/hiv1_rt.npz",
+    "eval_mode": "complex",
+    "minn_override": null,
+    "make_shallow16": false
+  },
+  {
+    "name": "9bt4-assembly1",
+    "class": "III_fb_ligand",
+    "n_tokens": 1016,
+    "eval_mode": "foldbench_ligand",
+    "minn_override": null
+  },
+  {
+    "name": "7yf2-assembly1",
+    "class": "III_fb_ligand",
+    "n_tokens": 596,
+    "eval_mode": "foldbench_ligand",
+    "minn_override": 577
+  }
+]

@@ -1,0 +1,122 @@
+{
+  "c354_rand1": {
+    "s50_55": {
+      "n": 30,
+      "n_e1": 0,
+      "n_e2": 30,
+      "e2_pct": 100.0,
+      "mean_rmsd_e1": 11.8,
+      "mean_rmsd_e2": 8.55,
+      "mean_plddt": 62.49,
+      "mean_clashes": 9.23
+    },
+    "s56_61": {
+      "n": 30,
+      "n_e1": 0,
+      "n_e2": 30,
+      "e2_pct": 100.0,
+      "mean_rmsd_e1": 11.59,
+      "mean_rmsd_e2": 8.35,
+      "mean_plddt": 63.21,
+      "mean_clashes": 8.53
+    },
+    "combined_60": {
+      "n": 60,
+      "n_e1": 0,
+      "n_e2": 60,
+      "e2_pct": 100.0,
+      "mean_plddt": 62.85,
+      "mean_clashes": 8.88
+    }
+  },
+  "c354_rand2": {
+    "s50_55": {
+      "n": 30,
+      "n_e1": 0,
+      "n_e2": 30,
+      "e2_pct": 100.0,
+      "mean_rmsd_e1": 12.15,
+      "mean_rmsd_e2": 9.38,
+      "mean_plddt": 63.88,
+      "mean_clashes": 8.93
+    },
+    "s56_61": {
+      "n": 30,
+      "n_e1": 0,
+      "n_e2": 30,
+      "e2_pct": 100.0,
+      "mean_rmsd_e1": 11.62,
+      "mean_rmsd_e2": 8.08,
+      "mean_plddt": 63.05,
+      "mean_clashes": 8.7
+    },
+    "combined_60": {
+      "n": 60,
+      "n_e1": 0,
+      "n_e2": 60,
+      "e2_pct": 100.0,
+      "mean_plddt": 63.47,
+      "mean_clashes": 8.82
+    }
+  },
+  "c358_rand1": {
+    "s50_55": {
+      "n": 30,
+      "n_e1": 0,
+      "n_e2": 30,
+      "e2_pct": 100.0,
+      "mean_rmsd_e1": 11.91,
+      "mean_rmsd_e2": 8.33,
+      "mean_plddt": 61.51,
+      "mean_clashes": 9.9
+    },
+    "s56_61": {
+      "n": 30,
+      "n_e1": 0,
+      "n_e2": 30,
+      "e2_pct": 100.0,
+      "mean_rmsd_e1": 11.97,
+      "mean_rmsd_e2": 8.61,
+      "mean_plddt": 61.63,
+      "mean_clashes": 11.5
+    },
+    "combined_60": {
+      "n": 60,
+      "n_e1": 0,
+      "n_e2": 60,
+      "e2_pct": 100.0,
+      "mean_plddt": 61.57,
+      "mean_clashes": 10.7
+    }
+  },
+  "c358_rand2": {
+    "s50_55": {
+      "n": 30,
+      "n_e1": 0,
+      "n_e2": 30,
+      "e2_pct": 100.0,
+      "mean_rmsd_e1": 12.24,
+      "mean_rmsd_e2": 9.2,
+      "mean_plddt": 61.36,
+      "mean_clashes": 10.2
+    },
+    "s56_61": {
+      "n": 30,
+      "n_e1": 0,
+      "n_e2": 30,
+      "e2_pct": 100.0,
+      "mean_rmsd_e1": 11.65,
+      "mean_rmsd_e2": 7.8,
+      "mean_plddt": 61.12,
+      "mean_clashes": 11.67
+    },
+    "combined_60": {
+      "n": 60,
+      "n_e1": 0,
+      "n_e2": 60,
+      "e2_pct": 100.0,
+      "mean_plddt": 61.24,
+      "mean_clashes": 10.93
+    }
+  }
+}

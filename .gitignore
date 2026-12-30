@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+*$py.class
+*.o
+*.so
+*.a
+.DS_Store
+.pytest_cache/
+*.tmp
+*.bak

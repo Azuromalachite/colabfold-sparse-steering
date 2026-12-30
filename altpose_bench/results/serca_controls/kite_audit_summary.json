@@ -1,0 +1,42 @@
+{
+  "c354_sparse": {
+    "elapsed_s": 77.56,
+    "lines": [
+      "[FL_SP_MASK] n=994 hdr=2,0,16,4,0 lm=0 rg=249 avgKeep=8.45/16 skip=99.3% h0q0=0000800f h0qL=0000f83b",
+      "[SP_AUDIT] bucket=FRESH queries=103201056 avgKeepFrac=0.46554 mean_eps=0.09569 p50_eps=0.03 p95_eps=0.39 p99_eps=0.75 max_eps=1.00000 gt30=8.227% gt50=3.146% gt90=0.412% r0_mean=0.08221 r123_mean=0.10028",
+      "[SP_AUDIT] bucket=REUSED queries=450878400 avgKeepFrac=0.45985 mean_eps=0.10013 p50_eps=0.04 p95_eps=0.40 p99_eps=0.74 max_eps=1.00000 gt30=8.650% gt50=3.147% gt90=0.383% r0_mean=0.08920 r123_mean=0.10385"
+    ]
+  },
+  "c354_perqt": {
+    "elapsed_s": 77.66,
+    "lines": [
+      "[FL_SP_MASK] n=994 hdr=2,0,16,4,0 lm=0 rg=249 avgKeep=7.32/16 skip=100.0% h0q0=0000800f h0qL=0000f83b",
+      "[SP_AUDIT] bucket=FRESH queries=153298656 avgKeepFrac=0.39319 mean_eps=0.14713 p50_eps=0.08 p95_eps=0.52 p99_eps=0.83 max_eps=1.00000 gt30=16.019% gt50=5.553% gt90=0.607% r0_mean=0.13092 r123_mean=0.15264",
+      "[SP_AUDIT] bucket=REUSED queries=400780800 avgKeepFrac=0.38930 mean_eps=0.14969 p50_eps=0.08 p95_eps=0.52 p99_eps=0.82 max_eps=1.00000 gt30=16.441% gt50=5.547% gt90=0.562% r0_mean=0.13598 r123_mean=0.15435"
+    ]
+  },
+  "c358_live": {
+    "elapsed_s": 77.56,
+    "lines": [
+      "[FL_SP_MASK] n=994 hdr=2,0,16,4,0 lm=0 rg=249 avgKeep=7.32/16 skip=100.0% h0q0=0000800f h0qL=0000f83b",
+      "[SP_AUDIT] bucket=FRESH queries=153298656 avgKeepFrac=0.39319 mean_eps=0.14713 p50_eps=0.08 p95_eps=0.52 p99_eps=0.83 max_eps=1.00000 gt30=16.019% gt50=5.553% gt90=0.607% r0_mean=0.13092 r123_mean=0.15264",
+      "[SP_AUDIT] bucket=REUSED queries=400780800 avgKeepFrac=0.38930 mean_eps=0.14969 p50_eps=0.08 p95_eps=0.52 p99_eps=0.82 max_eps=1.00000 gt30=16.441% gt50=5.547% gt90=0.562% r0_mean=0.13598 r123_mean=0.15435"
+    ]
+  },
+  "c358_0x7ff": {
+    "elapsed_s": 77.69,
+    "lines": [
+      "[FL_SP_MASK] n=994 hdr=2,0,16,4,0 lm=0 rg=249 avgKeep=7.32/16 skip=100.0% h0q0=0000800f h0qL=0000f81b",
+      "[SP_AUDIT] bucket=FRESH queries=554079456 avgKeepFrac=0.39039 mean_eps=0.14744 p50_eps=0.08 p95_eps=0.51 p99_eps=0.82 max_eps=1.00000 gt30=16.010% gt50=5.422% gt90=0.563% r0_mean=0.13182 r123_mean=0.15276",
+      "[SP_AUDIT] bucket=REUSED queries=0"
+    ]
+  },
+  "c358_rand1": {
+    "elapsed_s": 77.33,
+    "lines": [
+      "[FL_SP_MASK] n=994 hdr=2,0,16,4,0 lm=0 rg=249 avgKeep=7.49/16 skip=99.9% h0q0=00008416 h0qL=0000cdb0",
+      "[SP_AUDIT] bucket=FRESH queries=153298656 avgKeepFrac=0.38402 mean_eps=0.62847 p50_eps=0.70 p95_eps=1.00 p99_eps=1.00 max_eps=1.00000 gt30=77.007% gt50=62.950% gt90=35.870% r0_mean=0.62836 r123_mean=0.62851",
+      "[SP_AUDIT] bucket=REUSED queries=400780800 avgKeepFrac=0.37899 mean_eps=0.63815 p50_eps=0.71 p95_eps=1.00 p99_eps=1.00 max_eps=1.00000 gt30=78.386% gt50=64.141% gt90=36.328% r0_mean=0.63787 r123_mean=0.63824"
+    ]
+  }
+}
