@@ -36,11 +36,13 @@ os.makedirs(OUT_PSE, exist_ok=True)
 # Exact palette matching the uploaded Nature/Science reference (panels c & d)
 COLORS = {
     "ice_cartoon": [0.69, 0.78, 0.87],      # soft translucent slate-blue scaffold
-    "slate_closed": [0.52, 0.59, 0.68],     # closed/baseline cartoon & conserved sticks
-    "teal_open": [0.18, 0.55, 0.52],        # opened helix / key pocket residues / R2
+    "slate_closed": [0.46, 0.54, 0.64],     # closed/baseline cartoon & unsteered ligand
+    "teal_open": [0.15, 0.55, 0.52],        # opened helix / key pocket residues / R2
+    "mint_cav": [0.48, 0.84, 0.78],         # translucent mint-teal cryptic pocket cavity
     "terra_steer": [0.85, 0.42, 0.22],      # terracotta-orange steered ligand
-    "steel_base": [0.30, 0.48, 0.68],       # steel-blue baseline / crystal reference
-    "gold_cryst": [0.86, 0.68, 0.22],       # warm gold crystal overlay accent
+    "steel_base": [0.30, 0.48, 0.68],       # steel-blue baseline / site 1
+    "purple_cryst": [0.545, 0.243, 0.659],  # royal purple (#8B3EA8) crystal reference
+    "char_side": [0.30, 0.35, 0.42],        # charcoal pocket sidechains
     "dash_dark": [0.20, 0.24, 0.30],        # dark charcoal measurement dashes
 }
 
@@ -100,7 +102,7 @@ def color_sticks_cpk(sel, carbon_color):
 
 
 def render_1pzo():
-    """Panel A: TEM-1 beta-lactamase + CBT (1PZO) — closed-core cryptic H11-H12 opening."""
+    """Panel A: TEM-1 beta-lactamase + CBT (1PZO) — unambiguous H11–H12 cryptic wedge opening."""
     setup_scene()
     base_cif = os.path.join(
         ROOT, "altpose_bench/ligand_steering/stage2_localize/tem1_cbt_1pzo/unsteered/tem1_cbt_1pzo_seed50_sample0.cif"
@@ -112,59 +114,250 @@ def render_1pzo():
     load_checked(steer_cif, "steer")
     load_checked(cryst_cif, "cryst")
 
-    # Align on conserved core (excluding H11-H12 res 215-263)
-    cmd.align("base and polymer and name CA and resi 25-210", "steer and polymer and name CA and resi 25-210")
-    cmd.align("cryst and chain A and polymer and name CA and resi 25-210", "steer and polymer and name CA and resi 25-210")
+    # Align strictly on conserved core (resi 1-180) so H11 (191-201) & H12 (245-262) opening is exact!
+    r_b = cmd.align("base and polymer and name CA and resi 1-180", "steer and polymer and name CA and resi 1-180")
+    r_c = cmd.align("cryst and chain A and polymer and name CA and resi 1-180", "steer and polymer and name CA and resi 1-180")
+    print(f"[1PZO] core(1-180) align RMSD: base={r_b[0]:.2f} A, cryst={r_c[0]:.2f} A", flush=True)
 
     cmd.hide("everything")
-    # Background scaffold cartoon (steered core translucent ice-blue)
+    # Translucent ice-blue conserved scaffold (steered)
     cmd.show("cartoon", "steer and polymer")
     cmd.color("ice_cartoon", "steer and polymer")
-    cmd.set("cartoon_transparency", 0.58, "steer and polymer")
+    cmd.set("cartoon_transparency", 0.62, "steer and polymer")
 
-    # Highlight H11-H12 opened helices (steered = rich teal opaque) vs closed apo (base = slate gray)
-    cmd.color("teal_open", "steer and polymer and resi 215-263")
-    cmd.set("cartoon_transparency", 0.08, "steer and polymer and resi 215-263")
+    # Opened H11 (190-202) and H12 (245-262) in rich opaque teal
+    cmd.select("h11_open", "steer and polymer and resi 190-202")
+    cmd.select("h12_open", "steer and polymer and resi 245-262")
+    cmd.color("teal_open", "h11_open or h12_open")
+    cmd.set("cartoon_transparency", 0.04, "h11_open or h12_open")
 
-    cmd.show("cartoon", "base and polymer and resi 215-263")
-    cmd.color("slate_closed", "base and polymer and resi 215-263")
-    cmd.set("cartoon_transparency", 0.35, "base and polymer and resi 215-263")
+    # Closed apo H11 (190-202) in bold opaque dark-slate — sits directly across/blocking the CBT pocket (0.7 A clash!)
+    cmd.select("h11_closed", "base and polymer and resi 190-202")
+    cmd.show("cartoon", "h11_closed")
+    cmd.color("char_side", "h11_closed")
+    cmd.set("cartoon_transparency", 0.0, "h11_closed")
 
-    # Key cryptic pocket lining sidechains on steered structure (teal sticks)
-    cmd.select("pock_res", "steer and polymer and (byres (steer and resn CBT around 4.2)) and not name C+O+N")
-    cmd.show("sticks", "pock_res")
-    cmd.set("stick_radius", 0.14, "pock_res")
-    color_sticks_cpk("pock_res", "teal_open")
+    # Translucent mint-teal cryptic pocket cavity surface (excluding H11 so closed/opened H11 ribbons stay razor-sharp!)
+    cmd.create("pock_cav", "steer and polymer and (byres (steer and resn CBT around 5.0)) and not resi 190-202")
+    cmd.hide("everything", "pock_cav")
+    cmd.show("surface", "pock_cav")
+    cmd.color("mint_cav", "pock_cav")
+    cmd.set("transparency", 0.72, "pock_cav")
+    cmd.set("surface_quality", 1, "pock_cav")
+
+    # Key clashing/gating H11 sidechains (Leu195, Leu196, Pro194) in closed dark-slate vs opened teal
+    cmd.select("gate_closed", "base and polymer and resi 194+195+196 and not name C+O+N")
+    cmd.show("sticks", "gate_closed")
+    cmd.set("stick_radius", 0.16, "gate_closed")
+    color_sticks_cpk("gate_closed", "char_side")
+
+    cmd.select("gate_open", "steer and polymer and resi 194+195+196 and not name C+O+N")
+    cmd.show("sticks", "gate_open")
+    cmd.set("stick_radius", 0.15, "gate_open")
+    color_sticks_cpk("gate_open", "teal_open")
 
     # Steered CBT (terracotta-orange bold sticks)
     cmd.select("lig_steer", "steer and resn CBT")
     cmd.show("sticks", "lig_steer")
-    cmd.set("stick_radius", 0.24, "lig_steer")
+    cmd.set("stick_radius", 0.25, "lig_steer")
     color_sticks_cpk("lig_steer", "terra_steer")
 
-    # Crystal 1PZO CBT reference (thin steel-blue sticks overlaid right on steered CBT!)
-    cmd.select("lig_cryst", "cryst and chain A and resn CBT and (byres (cryst and chain A and resn CBT within 5 of lig_steer))")
+    # Crystal 1PZO CBT reference — ONLY the single copy matching lig_steer (within 1.8 A, royal purple!)
+    cmd.select("lig_cryst", "cryst and chain A and resn CBT and (byres (cryst and chain A and resn CBT within 1.8 of lig_steer))")
     if cmd.count_atoms("lig_cryst") == 0:
-        cmd.select("lig_cryst", "cryst and resn CBT")
+        cmd.select("lig_cryst", "cryst and chain A and resn CBT and (byres (cryst and chain A and resn CBT within 3.0 of lig_steer))")
     cmd.show("sticks", "lig_cryst")
-    cmd.set("stick_radius", 0.15, "lig_cryst")
-    color_sticks_cpk("lig_cryst", "steel_base")
+    cmd.set("stick_radius", 0.17, "lig_cryst")
+    cmd.color("purple_cryst", "lig_cryst")
 
-    # Unsteered baseline CBT (slate-gray sticks stuck outside!)
+    # Unsteered baseline CBT (slate sticks stuck outside on surface)
     cmd.select("lig_base", "base and resn CBT")
     cmd.show("sticks", "lig_base")
-    cmd.set("stick_radius", 0.19, "lig_base")
+    cmd.set("stick_radius", 0.20, "lig_base")
     color_sticks_cpk("lig_base", "slate_closed")
 
-    # Zoom cleanly onto H11-H12 cryptic core + both ligands
-    cmd.orient("lig_steer or (steer and resi 215-263)")
-    cmd.turn("y", 25)
-    cmd.turn("x", -15)
-    cmd.zoom("lig_steer or lig_base or (steer and resi 215-263)", buffer=3.5)
+    # Dashed distance line between closed Pro194 CA and opened Pro194 CA (8.3 A outward opening)
+    cmd.distance("h11_shift", "base and polymer and resi 194 and name CA", "steer and polymer and resi 194 and name CA")
+    cmd.hide("labels", "h11_shift")
+    cmd.color("teal_open", "h11_shift")
+    cmd.set("dash_radius", 0.12, "h11_shift")
+    cmd.set("dash_gap", 0.30, "h11_shift")
+
+    # Orient looking directly into the wedge between H11 (190-202) and H12 (245-262)
+    cmd.orient("h11_closed or h11_open or h12_open or lig_steer")
+    cmd.turn("x", 18)
+    cmd.turn("y", -10)
+    cmd.turn("z", 12)
+    cmd.zoom("h11_closed or h11_open or h12_open or lig_steer or lig_base", buffer=4.0)
 
     cmd.png(os.path.join(OUT_RAW, "panel_1pzo.png"), width=1400, height=1100, dpi=300, ray=1)
     cmd.save(os.path.join(OUT_PSE, "panel_1pzo.pse"))
     print("OK panel_1pzo", flush=True)
+
+
+def render_3pxq():
+    """Panel E: CDK2 + Allosteric ANS (3PXQ) — coupled steering unlocking allosteric Pocket B2."""
+    setup_scene()
+    base_cif = os.path.join(
+        ROOT, "altpose_bench/ligand_steering/stage2_localize/cdk2_ans_3pxq/unsteered/cdk2_ans_3pxq_seed50_sample0.cif"
+    )
+    steer_cif = os.path.join(SHOW, "3pxq_m3_alloB2.cif")
+    cryst_cif = os.path.join(GT_LIG, "3PXQ.cif")
+
+    load_checked(base_cif, "base")
+    load_checked(steer_cif, "steer")
+    load_checked(cryst_cif, "cryst")
+
+    r_b = cmd.align("base and polymer and name CA", "steer and polymer and name CA")
+    r_c = cmd.align("cryst and chain A and polymer and name CA", "steer and polymer and name CA")
+    print(f"[3PXQ] align RMSD: base={r_b[0]:.2f} A, cryst={r_c[0]:.2f} A", flush=True)
+
+    cmd.hide("everything")
+    # Translucent ice-blue scaffold
+    cmd.show("cartoon", "steer and polymer")
+    cmd.color("ice_cartoon", "steer and polymer")
+    cmd.set("cartoon_transparency", 0.58, "steer and polymer")
+
+    # Highlight C-helix (45-58) and shifted activation/DFG pocket wall (144-162) in teal vs closed slate
+    cmd.select("chelix", "steer and polymer and resi 45-58")
+    cmd.select("aloop_open", "steer and polymer and resi 144-162")
+    cmd.color("teal_open", "chelix or aloop_open")
+    cmd.set("cartoon_transparency", 0.08, "chelix or aloop_open")
+
+    cmd.select("aloop_closed", "base and polymer and resi 144-162")
+    cmd.show("cartoon", "aloop_closed")
+    cmd.color("slate_closed", "aloop_closed")
+    cmd.set("cartoon_transparency", 0.30, "aloop_closed")
+
+    # Translucent mint-teal cavity surface around allosteric Pocket B2
+    cmd.create("b2_cav", "steer and polymer and (byres (steer and resn 2AN around 4.8))")
+    cmd.hide("everything", "b2_cav")
+    cmd.show("surface", "b2_cav")
+    cmd.color("mint_cav", "b2_cav")
+    cmd.set("transparency", 0.68, "b2_cav")
+    cmd.set("surface_quality", 1, "b2_cav")
+
+    # Key Pocket B2 sidechains (charcoal sticks, matching 1VRT)
+    cmd.select("pock_res", "steer and polymer and (byres (steer and resn 2AN around 4.2)) and not name C+O+N")
+    cmd.show("sticks", "pock_res")
+    cmd.set("stick_radius", 0.13, "pock_res")
+    color_sticks_cpk("pock_res", "char_side")
+
+    # Steered ANS in allosteric Pocket B2 (terracotta-orange bold sticks)
+    cmd.select("lig_steer", "steer and resn 2AN")
+    cmd.show("sticks", "lig_steer")
+    cmd.set("stick_radius", 0.26, "lig_steer")
+    color_sticks_cpk("lig_steer", "terra_steer")
+
+    # Crystal 3PXQ allosteric Pocket B2 ANS (resi 302, royal purple)
+    cmd.select("lig_cryst", "cryst and chain A and resn 2AN and resi 302")
+    cmd.show("sticks", "lig_cryst")
+    cmd.set("stick_radius", 0.18, "lig_cryst")
+    cmd.color("purple_cryst", "lig_cryst")
+
+    # Unsteered baseline ANS stuck in ATP cleft (slate sticks)
+    cmd.select("lig_base", "base and resn 2AN")
+    cmd.show("sticks", "lig_base")
+    cmd.set("stick_radius", 0.24, "lig_base")
+    color_sticks_cpk("lig_base", "slate_closed")
+
+    cmd.orient("lig_steer or lig_base or chelix or aloop_open")
+    cmd.turn("y", -24)
+    cmd.turn("x", 16)
+    cmd.zoom("lig_steer or lig_base or chelix or aloop_open", buffer=3.5)
+
+    cmd.png(os.path.join(OUT_RAW, "panel_3pxq.png"), width=1400, height=1100, dpi=300, ray=1)
+    cmd.save(os.path.join(OUT_PSE, "panel_3pxq.pse"))
+    print("OK panel_3pxq", flush=True)
+
+
+def render_4w57():
+    """Panel F: T4 Lysozyme L99A + n-butylbenzene (4W57) — coupled steering opening F-helix cavity."""
+    setup_scene()
+    base_cif = os.path.join(
+        ROOT, "altpose_bench/ligand_steering/stage3_blind/t4l_nbb_4w57/baseline/t4l_nbb_4w57_seed50_sample0.cif"
+    )
+    steer_cif = os.path.join(SHOW, "4w57_m3_altA.cif")
+    cryst_cif = os.path.join(GT_LIG, "4W57.cif")
+
+    load_checked(base_cif, "base")
+    load_checked(steer_cif, "steer")
+    load_checked(cryst_cif, "cryst")
+
+    # Align on conserved core (1-104) so F-helix (108-115) opening is exact!
+    r_b = cmd.align("base and polymer and name CA and resi 1-104", "steer and polymer and name CA and resi 1-104")
+    r_c = cmd.align("cryst and chain A and polymer and name CA and resi 1-104 and (alt ''+A)", "steer and polymer and name CA and resi 1-104")
+    print(f"[4W57] core(1-104) align RMSD: base={r_b[0]:.2f} A, cryst={r_c[0]:.2f} A", flush=True)
+
+    cmd.hide("everything")
+    # Translucent ice-blue scaffold
+    cmd.show("cartoon", "steer and polymer")
+    cmd.color("ice_cartoon", "steer and polymer")
+    cmd.set("cartoon_transparency", 0.58, "steer and polymer")
+
+    # Opened F-helix (107-116) in rich teal vs closed unsteered F-helix in slate
+    cmd.select("fhelix_open", "steer and polymer and resi 107-116")
+    cmd.color("teal_open", "fhelix_open")
+    cmd.set("cartoon_transparency", 0.05, "fhelix_open")
+
+    cmd.select("fhelix_closed", "base and polymer and resi 107-116")
+    cmd.show("cartoon", "fhelix_closed")
+    cmd.color("slate_closed", "fhelix_closed")
+    cmd.set("cartoon_transparency", 0.22, "fhelix_closed")
+
+    # Translucent mint-teal cavity surface around n-butylbenzene (excluding F-helix so F-helix shift stays razor-sharp!)
+    cmd.create("nbb_cav", "steer and polymer and (byres (steer and resn N4B around 4.6)) and not resi 107-116")
+    cmd.hide("everything", "nbb_cav")
+    cmd.show("surface", "nbb_cav")
+    cmd.color("mint_cav", "nbb_cav")
+    cmd.set("transparency", 0.76, "nbb_cav")
+    cmd.set("surface_quality", 1, "nbb_cav")
+
+    # Key F-helix / Val111 gating sidechains in opened teal vs closed slate
+    cmd.select("val_open", "steer and polymer and resi 109+111+112+114 and not name C+O+N")
+    cmd.show("sticks", "val_open")
+    cmd.set("stick_radius", 0.16, "val_open")
+    color_sticks_cpk("val_open", "teal_open")
+
+    cmd.select("val_closed", "base and polymer and resi 109+111+112+114 and not name C+O+N")
+    cmd.show("sticks", "val_closed")
+    cmd.set("stick_radius", 0.15, "val_closed")
+    color_sticks_cpk("val_closed", "char_side")
+
+    # Steered n-butylbenzene (terracotta-orange bold sticks)
+    cmd.select("lig_steer", "steer and resn N4B")
+    cmd.show("sticks", "lig_steer")
+    cmd.set("stick_radius", 0.26, "lig_steer")
+    color_sticks_cpk("lig_steer", "terra_steer")
+
+    # Crystal 4W57 n-butylbenzene alt A (royal purple sticks right on steered N4B!)
+    cmd.select("lig_cryst", "cryst and chain A and resn N4B and alt 'A'")
+    cmd.show("sticks", "lig_cryst")
+    cmd.set("stick_radius", 0.18, "lig_cryst")
+    cmd.color("purple_cryst", "lig_cryst")
+
+    # Unsteered baseline n-butylbenzene (slate sticks in closed F-helix state)
+    cmd.select("lig_base", "base and resn N4B")
+    cmd.show("sticks", "lig_base")
+    cmd.set("stick_radius", 0.20, "lig_base")
+    color_sticks_cpk("lig_base", "slate_closed")
+
+    # Dashed shift indicator on Ala112 CA (2.55 A F-helix shift)
+    cmd.distance("fhelix_shift", "base and polymer and resi 112 and name CA", "steer and polymer and resi 112 and name CA")
+    cmd.hide("labels", "fhelix_shift")
+    cmd.color("teal_open", "fhelix_shift")
+    cmd.set("dash_radius", 0.10, "fhelix_shift")
+    cmd.set("dash_gap", 0.28, "fhelix_shift")
+
+    cmd.orient("fhelix_open or fhelix_closed or lig_steer")
+    cmd.turn("x", 15)
+    cmd.turn("y", -28)
+    cmd.zoom("fhelix_open or fhelix_closed or lig_steer", buffer=5.8)
+    cmd.clip("slab", 45)
+
+    cmd.png(os.path.join(OUT_RAW, "panel_4w57.png"), width=1400, height=1100, dpi=300, ray=1)
+    cmd.save(os.path.join(OUT_PSE, "panel_4w57.pse"))
+    print("OK panel_4w57", flush=True)
 
 
 def render_2bxe():
@@ -356,9 +549,16 @@ def render_serca():
 
 
 if __name__ == "__main__":
-    render_1pzo()
-    render_2bxe()
-    render_2oty()
-    render_1vrt()
-    render_serca()
+    funcs = {
+        "1pzo": render_1pzo,
+        "2bxe": render_2bxe,
+        "2oty": render_2oty,
+        "1vrt": render_1vrt,
+        "3pxq": render_3pxq,
+        "4w57": render_4w57,
+        "serca": render_serca,
+    }
+    targets = sys.argv[1:] if len(sys.argv) > 1 else ["1pzo", "2bxe", "2oty", "1vrt", "3pxq", "4w57", "serca"]
+    for t in targets:
+        funcs[t]()
     cmd.quit()

@@ -131,19 +131,20 @@ def main():
     ax_a = fig.add_axes([0.022, 0.115, 0.465, 0.745])
     ax_b = fig.add_axes([0.513, 0.115, 0.465, 0.745])
 
-    # Panel a: 9PRE (Mar 2026, E. coli DsbA + A1CJH)
+    # Panel a: 9PRE (Mar 2026, E. coli DsbA + A1CJH — zoomed right into cryptic flap & pocket!)
     style_card(
         ax_a,
         os.path.join(RAW, "panel_9pre_2026.png"),
         letter="a",
         title="DsbA + A1CJH (9PRE, Mar 2026 — 6.4 Å cryptic flap)",
-        subtitle="100% blind backbone softening opens flap & hits Top-1 crystal pose (1.12 Å, 0 clashes)",
+        subtitle="Zoomed into cryptic flap (res 24–38, 160–178) · blind Top-1 pose (1.12 Å, 0 clashes)",
         callouts=[
-            ((0.52, 0.46), (0.24, 0.87), "Blind Top-1 steered\n(1.12 Å, 0 clashes)", C_TERRA, "center"),
-            ((0.61, 0.48), (0.79, 0.87), "Crystal pose (9PRE)", C_PURPLE, "center"),
-            ((0.75, 0.34), (0.84, 0.64), "Opened holo flap", C_TEAL, "center"),
-            ((0.68, 0.25), (0.84, 0.15), "Closed apo flap", C_SLATE, "center"),
-            ((0.62, 0.31), (0.23, 0.15), "Unsteered baseline\n(stuck 11.7 Å away)", C_SLATE, "center"),
+            ((0.33, 0.68), (0.77, 0.87), "Blind Top-1 steered\n(1.12 Å, 0 clashes)", C_TERRA, "center"),
+            ((0.29, 0.78), (0.22, 0.89), "Crystal pose (9PRE)", C_PURPLE, "center"),
+            ((0.38, 0.59), (0.79, 0.68), "Gating Phe36 / Glu24\n(swings open)", C_TEAL, "center"),
+            ((0.62, 0.28), (0.81, 0.14), "Opened holo flap\n(~3.0 Å Ser169 shift)", C_TEAL, "center"),
+            ((0.67, 0.41), (0.82, 0.48), "Closed apo flap\n(1FVK)", C_SLATE, "center"),
+            ((0.44, 0.43), (0.23, 0.14), "Unsteered baseline\n(stuck 11.7 Å away)", C_SLATE, "center"),
         ],
         legend_items=[
             (C_TERRA, "Steered ligand"),
@@ -151,9 +152,10 @@ def main():
             (C_TEAL, "Opened flap"),
             (C_SLATE, "Closed apo / unsteered"),
         ],
+        curved_arrow=((0.67, 0.37), (0.64, 0.27), -0.22, C_TEAL),
     )
 
-    # Panel b: 9MJU (Jan 2026, Human WRN helicase + A1BL1)
+    # Panel b: 9MJU (Jan 2026, Human WRN helicase + A1BL1 — now with Unsteered A1BL1 in closed trap!)
     style_card(
         ax_b,
         os.path.join(RAW, "panel_9mju_2026.png"),
@@ -161,17 +163,18 @@ def main():
         title="WRN helicase + A1BL1 (9MJU, Jan 2026 — 17.1 Å hinge)",
         subtitle="Inter-lobe softening swings C-lobe ~12 Å with both lobes intact (0.97 Å, 0 clashes)",
         callouts=[
-            ((0.60, 0.72), (0.79, 0.88), "Anchored N-lobe\n(rigid, 1.0 Å)", C_ICE, "center"),
+            ((0.60, 0.72), (0.80, 0.88), "Anchored N-lobe\n(rigid, 1.0 Å)", C_ICE, "center"),
             ((0.26, 0.56), (0.18, 0.87), "Swung holo C-lobe\n(intact, 1.5 Å)", C_TEAL, "center"),
-            ((0.66, 0.26), (0.81, 0.14), "Closed apo C-lobe\n(6YHR)", C_SLATE, "center"),
-            ((0.44, 0.49), (0.20, 0.15), "Steered A1BL1\n(0.97 Å, 0 clashes)", C_TERRA, "center"),
-            ((0.46, 0.47), (0.50, 0.88), "Crystal pose (9MJU)", C_PURPLE, "center"),
+            ((0.66, 0.24), (0.81, 0.13), "Closed apo C-lobe\n(6YHR)", C_SLATE, "center"),
+            ((0.52, 0.44), (0.80, 0.48), "Unsteered A1BL1\n(closed trap, 5.27 Å)", C_SLATE, "center"),
+            ((0.44, 0.49), (0.20, 0.14), "Steered A1BL1\n(0.97 Å, 0 clashes)", C_TERRA, "center"),
+            ((0.45, 0.51), (0.50, 0.88), "Crystal pose (9MJU)", C_PURPLE, "center"),
         ],
         legend_items=[
-            (C_TERRA, "Steered ligand"),
-            (C_PURPLE, "Crystal pose"),
+            (C_TERRA, "Steered A1BL1"),
+            (C_PURPLE, "Crystal 9MJU"),
             (C_TEAL, "Swung C-lobe"),
-            (C_SLATE, "Closed apo C-lobe"),
+            (C_SLATE, "Closed apo / unsteered"),
         ],
         curved_arrow=((0.49, 0.24), (0.31, 0.30), -0.25, C_TEAL),
     )

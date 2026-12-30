@@ -36,7 +36,7 @@ Extending this idea directly to protein–ligand attention — and restoring unm
 
 ![Figure 2: PyMOL 3D before-and-after pocket discovery across steering strategies](figures/fig_pymol_pockets.png)
 
-*Figure 2. Before-and-after 3D pocket discovery across the three training-free steering strategies (TEM-1 + CBT, HSA + Diflunisal, T4 Lysozyme + 1,2-DCB, and HIV-1 RT + Nevirapine).*
+*Figure 2. Before-and-after 3D pocket discovery across the three training-free steering strategies: (**a**) TEM-1 + CBT (1PZO, cryptic H11–H12 opening), (**b**) HSA + Diflunisal (2BXE, 3-pocket walk), (**c**) T4 Lysozyme + 1,2-DCB (2OTY, same-cavity Cl dipole flip), (**d**) HIV-1 RT + Nevirapine (1VRT, coupled cryptic NNRTI cavity), (**e**) CDK2 + Allosteric ANS (3PXQ, coupled steering unlocking allosteric Pocket B2), and (**f**) T4 Lysozyme L99A + n-butylbenzene (4W57, coupled F-helix and Val111 cavity opening).*
 
 ![Figure 3: Before and after locked holdout discovery rates across all 8 systems](figures/fig4_steering_benchmark_summary.png)
 

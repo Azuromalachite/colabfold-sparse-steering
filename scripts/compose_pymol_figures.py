@@ -59,7 +59,7 @@ def add_callout(ax, xy_frac, text_frac, label, color, ha="center"):
     )
 
 
-def style_card(ax, img_path, letter, title, subtitle, callouts, legend_items):
+def style_card(ax, img_path, letter, title, subtitle, callouts, legend_items, curved_arrow=None):
     img = np.asarray(Image.open(img_path).convert("RGB"))
     ax.imshow(img, interpolation="lanczos")
     ax.set_xticks([])
@@ -94,32 +94,44 @@ def style_card(ax, img_path, letter, title, subtitle, callouts, legend_items):
         color=C_SUB, ha="left", va="bottom",
     )
 
+    if curved_arrow is not None:
+        p0, p1, rad, col = curved_arrow
+        arr = patches.FancyArrowPatch(
+            p0, p1,
+            connectionstyle=f"arc3,rad={rad}",
+            arrowstyle="-|>,head_length=5.5,head_width=3.8",
+            transform=ax.transAxes,
+            color=col, lw=1.8, alpha=0.92, zorder=7,
+        )
+        ax.add_patch(arr)
+
     for xy, txt_xy, label, col, ha in callouts:
         add_callout(ax, xy, txt_xy, label, col, ha=ha)
 
     # Bottom clean color-swatch legend
     if legend_items:
         n = len(legend_items)
-        xs = np.linspace(0.04, 0.72, n) if n > 1 else [0.04]
+        xs = np.linspace(0.02, 0.76, n) if n == 4 else (np.linspace(0.04, 0.72, n) if n > 1 else [0.04])
+        fs_leg = 8.3 if n == 4 else 8.8
         for x0, (col, txt) in zip(xs, legend_items):
             sw = patches.FancyBboxPatch(
-                (x0, -0.088), 0.042, 0.036,
+                (x0, -0.088), 0.038, 0.036,
                 boxstyle="round,pad=0.0,rounding_size=0.008",
                 transform=ax.transAxes,
                 facecolor=col, edgecolor="none", clip_on=False,
             )
             ax.add_patch(sw)
             ax.text(
-                x0 + 0.055, -0.070, txt,
-                transform=ax.transAxes, fontsize=8.8, color="#334155",
+                x0 + 0.048, -0.070, txt,
+                transform=ax.transAxes, fontsize=fs_leg, color="#334155",
                 ha="left", va="center", clip_on=False,
             )
 
 
-def make_pockets_2x2():
-    fig, axes = plt.subplots(2, 2, figsize=(13.6, 11.4), dpi=300)
+def make_pockets_3x2():
+    fig, axes = plt.subplots(3, 2, figsize=(13.6, 16.8), dpi=300)
     fig.patch.set_facecolor("white")
-    plt.subplots_adjust(left=0.03, right=0.97, top=0.92, bottom=0.07, wspace=0.08, hspace=0.26)
+    plt.subplots_adjust(left=0.03, right=0.97, top=0.945, bottom=0.045, wspace=0.08, hspace=0.27)
 
     # Panel a: 1PZO Cryptic Pocket Opening (Attention Softening — single run, no masks)
     style_card(
@@ -127,19 +139,21 @@ def make_pockets_2x2():
         os.path.join(RAW, "panel_1pzo.png"),
         letter="a",
         title="TEM-1 + CBT (cryptic pocket opening)",
-        subtitle="Attention softening (single run, no masks) · closed core pries open",
+        subtitle="Attention softening (single run, no masks) · H11 pries open ~8 Å from closed core",
         callouts=[
-            ((0.46, 0.73), (0.22, 0.88), "Closed apo H11–H12", C_SLATE, "center"),
-            ((0.64, 0.65), (0.79, 0.88), "Opened H11–H12", C_TEAL, "center"),
-            ((0.52, 0.54), (0.80, 0.42), "Steered CBT", C_TERRA, "center"),
-            ((0.46, 0.56), (0.20, 0.55), "Crystal pose", C_PURPLE, "center"),
-            ((0.28, 0.32), (0.23, 0.14), "Unsteered (outside)", C_SLATE, "center"),
+            ((0.52, 0.45), (0.80, 0.87), "Closed apo H11\n(blocks pocket)", C_CHAR, "center"),
+            ((0.56, 0.35), (0.80, 0.14), "Opened H11\n(~8.3 Å outward)", C_TEAL, "center"),
+            ((0.49, 0.55), (0.20, 0.87), "Steered CBT", C_TERRA, "center"),
+            ((0.43, 0.55), (0.19, 0.65), "Crystal 1PZO", C_PURPLE, "center"),
+            ((0.23, 0.40), (0.22, 0.14), "Unsteered (outside)", C_SLATE, "center"),
         ],
         legend_items=[
-            (C_TERRA, "Steered ligand"),
-            (C_PURPLE, "Crystal pose"),
-            (C_TEAL, "Opened helix"),
+            (C_TERRA, "Steered CBT"),
+            (C_PURPLE, "Crystal 1PZO"),
+            (C_TEAL, "Opened H11"),
+            (C_CHAR, "Closed H11"),
         ],
+        curved_arrow=((0.45, 0.47), (0.49, 0.31), 0.18, C_TEAL),
     )
 
     # Panel b: 2BXE 3-Pocket Walk (Iterative Pocket Blocking)
@@ -200,6 +214,51 @@ def make_pockets_2x2():
             (C_TEAL, "Cryptic cavity"),
             (C_CHAR, "Sidechains"),
         ],
+    )
+
+    # Panel e: 3PXQ CDK2 + Allosteric ANS (Coupled Protein + Ligand Steering)
+    style_card(
+        axes[2, 0],
+        os.path.join(RAW, "panel_3pxq.png"),
+        letter="e",
+        title="CDK2 + Allosteric ANS (3PXQ)",
+        subtitle="Coupled protein + ligand steering · unlocks allosteric Pocket B2",
+        callouts=[
+            ((0.46, 0.79), (0.22, 0.87), "Unsteered ANS\n(stuck in ATP cleft)", C_SLATE, "center"),
+            ((0.56, 0.61), (0.80, 0.86), "Steered ANS\n(allosteric Pocket B2)", C_TERRA, "center"),
+            ((0.57, 0.50), (0.82, 0.52), "Crystal 3PXQ\n(Pocket B2)", C_PURPLE, "center"),
+            ((0.61, 0.31), (0.80, 0.14), "C-helix / pocket wall", C_TEAL, "center"),
+            ((0.28, 0.52), (0.19, 0.20), "Shifted DFG / A-loop", C_TEAL, "center"),
+        ],
+        legend_items=[
+            (C_TERRA, "Steered ANS"),
+            (C_PURPLE, "Crystal 3PXQ"),
+            (C_SLATE, "Unsteered"),
+            (C_TEAL, "Pocket B2"),
+        ],
+    )
+
+    # Panel f: 4W57 T4 Lysozyme L99A + n-butylbenzene (Coupled Protein + Ligand Steering)
+    style_card(
+        axes[2, 1],
+        os.path.join(RAW, "panel_4w57.png"),
+        letter="f",
+        title="T4 Lysozyme L99A + n-butylbenzene (4W57)",
+        subtitle="Coupled protein + ligand steering · opens F-helix & Val111 cavity (2.6 Å shift)",
+        callouts=[
+            ((0.48, 0.68), (0.78, 0.87), "Steered n-butylbenzene\n(opened alt A)", C_TERRA, "center"),
+            ((0.46, 0.72), (0.22, 0.87), "Crystal 4W57 (alt A)", C_PURPLE, "center"),
+            ((0.41, 0.65), (0.20, 0.52), "Unsteered (closed)", C_SLATE, "center"),
+            ((0.54, 0.55), (0.82, 0.52), "Val111 shift", C_TEAL, "center"),
+            ((0.59, 0.40), (0.78, 0.14), "Opened F-helix\n(2.6 Å shift)", C_TEAL, "center"),
+        ],
+        legend_items=[
+            (C_TERRA, "Steered ligand"),
+            (C_PURPLE, "Crystal 4W57"),
+            (C_TEAL, "Opened F-helix"),
+            (C_SLATE, "Unsteered"),
+        ],
+        curved_arrow=((0.53, 0.52), (0.54, 0.42), 0.15, C_TEAL),
     )
 
     out_path = os.path.join(OUT, "fig_pymol_pockets.png")
@@ -268,5 +327,5 @@ def make_serca_panel():
 
 
 if __name__ == "__main__":
-    make_pockets_2x2()
+    make_pockets_3x2()
     make_serca_panel()
