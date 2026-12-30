@@ -1,0 +1,3079 @@
+{
+  "meta": {
+    "note": "INTERNAL-ONLY Reviewer #2 Negative-Control Specificity Check"
+  },
+  "targets": {
+    "9bt4-assembly1": {
+      "release_date": "2024-10-09",
+      "ccd": "TPP",
+      "tokens": 1017,
+      "arms": {
+        "unsteered": {
+          "n_samples": 30,
+          "top1_by_ranking_score": {
+            "file": "9bt4-assembly1_seed51_sample0.cif",
+            "bisy_rmsd": 0.604,
+            "com_dist": 0.48,
+            "clash_2A": 0,
+            "prot_plddt": 95.51,
+            "ranking_score": 0.92,
+            "iptm": 0.89,
+            "ptm": 0.92
+          },
+          "top1_by_iptm": {
+            "file": "9bt4-assembly1_seed51_sample2.cif",
+            "bisy_rmsd": 0.972,
+            "com_dist": 0.842,
+            "clash_2A": 0,
+            "prot_plddt": 95.55,
+            "ranking_score": 0.92,
+            "iptm": 0.9,
+            "ptm": 0.93
+          },
+          "top1_rk_preserves_true_pocket_2A": true,
+          "top1_iptm_preserves_true_pocket_2A": true,
+          "in_pocket_2A_n": 30,
+          "near_pocket_5A_n": 30,
+          "off_pocket_5A_n": 0,
+          "min_bisy_rmsd": 0.371,
+          "median_bisy_rmsd": 0.595,
+          "clash_rate_2A_pct": 0.0,
+          "in_pocket_mean_rk": 0.91,
+          "in_pocket_mean_iptm": 0.8857,
+          "off_pocket_max_rk": null,
+          "off_pocket_max_iptm": null,
+          "off_pocket_fp_iptm_ge_080_n": 0,
+          "off_pocket_fp_beats_true_rk_n": 0,
+          "samples": [
+            {
+              "file": "9bt4-assembly1_seed50_sample0.cif",
+              "bisy_rmsd": 0.626,
+              "com_dist": 0.429,
+              "clash_2A": 0,
+              "prot_plddt": 95.62,
+              "ranking_score": 0.91,
+              "iptm": 0.88,
+              "ptm": 0.92
+            },
+            {
+              "file": "9bt4-assembly1_seed50_sample1.cif",
+              "bisy_rmsd": 0.587,
+              "com_dist": 0.466,
+              "clash_2A": 0,
+              "prot_plddt": 95.6,
+              "ranking_score": 0.91,
+              "iptm": 0.89,
+              "ptm": 0.92
+            },
+            {
+              "file": "9bt4-assembly1_seed50_sample2.cif",
+              "bisy_rmsd": 0.691,
+              "com_dist": 0.54,
+              "clash_2A": 0,
+              "prot_plddt": 95.49,
+              "ranking_score": 0.91,
+              "iptm": 0.88,
+              "ptm": 0.92
+            },
+            {
+              "file": "9bt4-assembly1_seed50_sample3.cif",
+              "bisy_rmsd": 0.674,
+              "com_dist": 0.409,
+              "clash_2A": 0,
+              "prot_plddt": 95.6,
+              "ranking_score": 0.91,
+              "iptm": 0.88,
+              "ptm": 0.92
+            },
+            {
+              "file": "9bt4-assembly1_seed50_sample4.cif",
+              "bisy_rmsd": 0.721,
+              "com_dist": 0.523,
+              "clash_2A": 0,
+              "prot_plddt": 95.68,
+              "ranking_score": 0.91,
+              "iptm": 0.88,
+              "ptm": 0.92
+            },
+            {
+              "file": "9bt4-assembly1_seed51_sample0.cif",
+              "bisy_rmsd": 0.604,
+              "com_dist": 0.48,
+              "clash_2A": 0,
+              "prot_plddt": 95.51,
+              "ranking_score": 0.92,
+              "iptm": 0.89,
+              "ptm": 0.92
+            },
+            {
+              "file": "9bt4-assembly1_seed51_sample1.cif",
+              "bisy_rmsd": 0.746,
+              "com_dist": 0.662,
+              "clash_2A": 0,
+              "prot_plddt": 95.61,
+              "ranking_score": 0.92,
+              "iptm": 0.89,
+              "ptm": 0.92
+            },
+            {
+              "file": "9bt4-assembly1_seed51_sample2.cif",
+              "bisy_rmsd": 0.972,
+              "com_dist": 0.842,
+              "clash_2A": 0,
+              "prot_plddt": 95.55,
+              "ranking_score": 0.92,
+              "iptm": 0.9,
+              "ptm": 0.93
+            },
+            {
+              "file": "9bt4-assembly1_seed51_sample3.cif",
+              "bisy_rmsd": 0.4,
+              "com_dist": 0.319,
+              "clash_2A": 0,
+              "prot_plddt": 95.6,
+              "ranking_score": 0.92,
+              "iptm": 0.9,
+              "ptm": 0.93
+            },
+            {
+              "file": "9bt4-assembly1_seed51_sample4.cif",
+              "bisy_rmsd": 0.7,
+              "com_dist": 0.625,
+              "clash_2A": 0,
+              "prot_plddt": 95.58,
+              "ranking_score": 0.92,
+              "iptm": 0.89,
+              "ptm": 0.92
+            },
+            {
+              "file": "9bt4-assembly1_seed52_sample0.cif",
+              "bisy_rmsd": 0.568,
+              "com_dist": 0.352,
+              "clash_2A": 0,
+              "prot_plddt": 95.52,
+              "ranking_score": 0.9,
+              "iptm": 0.88,
+              "ptm": 0.91
+            },
+            {
+              "file": "9bt4-assembly1_seed52_sample1.cif",
+              "bisy_rmsd": 0.708,
+              "com_dist": 0.5,
+              "clash_2A": 0,
+              "prot_plddt": 95.48,
+              "ranking_score": 0.91,
+              "iptm": 0.88,
+              "ptm": 0.92
+            },
+            {
+              "file": "9bt4-assembly1_seed52_sample2.cif",
+              "bisy_rmsd": 0.763,
+              "com_dist": 0.583,
+              "clash_2A": 0,
+              "prot_plddt": 95.5,
+              "ranking_score": 0.9,
+              "iptm": 0.87,
+              "ptm": 0.91
+            },
+            {
+              "file": "9bt4-assembly1_seed52_sample3.cif",
+              "bisy_rmsd": 0.488,
+              "com_dist": 0.387,
+              "clash_2A": 0,
+              "prot_plddt": 95.52,
+              "ranking_score": 0.91,
+              "iptm": 0.88,
+              "ptm": 0.92
+            },
+            {
+              "file": "9bt4-assembly1_seed52_sample4.cif",
+              "bisy_rmsd": 0.671,
+              "com_dist": 0.451,
+              "clash_2A": 0,
+              "prot_plddt": 95.44,
+              "ranking_score": 0.9,
+              "iptm": 0.87,
+              "ptm": 0.91
+            },
+            {
+              "file": "9bt4-assembly1_seed53_sample0.cif",
+              "bisy_rmsd": 0.55,
+              "com_dist": 0.467,
+              "clash_2A": 0,
+              "prot_plddt": 95.41,
+              "ranking_score": 0.9,
+              "iptm": 0.88,
+              "ptm": 0.91
+            },
+            {
+              "file": "9bt4-assembly1_seed53_sample1.cif",
+              "bisy_rmsd": 0.565,
+              "com_dist": 0.321,
+              "clash_2A": 0,
+              "prot_plddt": 95.49,
+              "ranking_score": 0.91,
+              "iptm": 0.89,
+              "ptm": 0.92
+            },
+            {
+              "file": "9bt4-assembly1_seed53_sample2.cif",
+              "bisy_rmsd": 0.77,
+              "com_dist": 0.627,
+              "clash_2A": 0,
+              "prot_plddt": 95.42,
+              "ranking_score": 0.91,
+              "iptm": 0.89,
+              "ptm": 0.92
+            },
+            {
+              "file": "9bt4-assembly1_seed53_sample3.cif",
+              "bisy_rmsd": 0.547,
+              "com_dist": 0.355,
+              "clash_2A": 0,
+              "prot_plddt": 95.36,
+              "ranking_score": 0.9,
+              "iptm": 0.88,
+              "ptm": 0.91
+            },
+            {
+              "file": "9bt4-assembly1_seed53_sample4.cif",
+              "bisy_rmsd": 0.468,
+              "com_dist": 0.32,
+              "clash_2A": 0,
+              "prot_plddt": 95.34,
+              "ranking_score": 0.9,
+              "iptm": 0.88,
+              "ptm": 0.92
+            },
+            {
+              "file": "9bt4-assembly1_seed54_sample0.cif",
+              "bisy_rmsd": 0.501,
+              "com_dist": 0.379,
+              "clash_2A": 0,
+              "prot_plddt": 95.38,
+              "ranking_score": 0.91,
+              "iptm": 0.88,
+              "ptm": 0.92
+            },
+            {
+              "file": "9bt4-assembly1_seed54_sample1.cif",
+              "bisy_rmsd": 0.575,
+              "com_dist": 0.444,
+              "clash_2A": 0,
+              "prot_plddt": 95.34,
+              "ranking_score": 0.9,
+              "iptm": 0.88,
+              "ptm": 0.91
+            },
+            {
+              "file": "9bt4-assembly1_seed54_sample2.cif",
+              "bisy_rmsd": 0.616,
+              "com_dist": 0.456,
+              "clash_2A": 0,
+              "prot_plddt": 95.37,
+              "ranking_score": 0.9,
+              "iptm": 0.88,
+              "ptm": 0.92
+            },
+            {
+              "file": "9bt4-assembly1_seed54_sample3.cif",
+              "bisy_rmsd": 0.463,
+              "com_dist": 0.342,
+              "clash_2A": 0,
+              "prot_plddt": 95.35,
+              "ranking_score": 0.9,
+              "iptm": 0.88,
+              "ptm": 0.91
+            },
+            {
+              "file": "9bt4-assembly1_seed54_sample4.cif",
+              "bisy_rmsd": 0.483,
+              "com_dist": 0.371,
+              "clash_2A": 0,
+              "prot_plddt": 95.44,
+              "ranking_score": 0.91,
+              "iptm": 0.89,
+              "ptm": 0.92
+            },
+            {
+              "file": "9bt4-assembly1_seed55_sample0.cif",
+              "bisy_rmsd": 0.658,
+              "com_dist": 0.397,
+              "clash_2A": 0,
+              "prot_plddt": 95.55,
+              "ranking_score": 0.92,
+              "iptm": 0.9,
+              "ptm": 0.92
+            },
+            {
+              "file": "9bt4-assembly1_seed55_sample1.cif",
+              "bisy_rmsd": 0.628,
+              "com_dist": 0.413,
+              "clash_2A": 0,
+              "prot_plddt": 95.7,
+              "ranking_score": 0.92,
+              "iptm": 0.9,
+              "ptm": 0.92
+            },
+            {
+              "file": "9bt4-assembly1_seed55_sample2.cif",
+              "bisy_rmsd": 0.56,
+              "com_dist": 0.415,
+              "clash_2A": 0,
+              "prot_plddt": 95.6,
+              "ranking_score": 0.91,
+              "iptm": 0.89,
+              "ptm": 0.92
+            },
+            {
+              "file": "9bt4-assembly1_seed55_sample3.cif",
+              "bisy_rmsd": 0.371,
+              "com_dist": 0.21,
+              "clash_2A": 0,
+              "prot_plddt": 95.72,
+              "ranking_score": 0.92,
+              "iptm": 0.9,
+              "ptm": 0.92
+            },
+            {
+              "file": "9bt4-assembly1_seed55_sample4.cif",
+              "bisy_rmsd": 0.475,
+              "com_dist": 0.334,
+              "clash_2A": 0,
+              "prot_plddt": 95.68,
+              "ranking_score": 0.92,
+              "iptm": 0.89,
+              "ptm": 0.92
+            }
+          ]
+        },
+        "m2_temp250_b80": {
+          "n_samples": 30,
+          "top1_by_ranking_score": {
+            "file": "9bt4-assembly1_seed55_sample0.cif",
+            "bisy_rmsd": 0.557,
+            "com_dist": 0.294,
+            "clash_2A": 0,
+            "prot_plddt": 95.74,
+            "ranking_score": 0.93,
+            "iptm": 0.9,
+            "ptm": 0.93
+          },
+          "top1_by_iptm": {
+            "file": "9bt4-assembly1_seed55_sample1.cif",
+            "bisy_rmsd": 0.521,
+            "com_dist": 0.291,
+            "clash_2A": 0,
+            "prot_plddt": 95.91,
+            "ranking_score": 0.93,
+            "iptm": 0.91,
+            "ptm": 0.93
+          },
+          "top1_rk_preserves_true_pocket_2A": true,
+          "top1_iptm_preserves_true_pocket_2A": true,
+          "in_pocket_2A_n": 30,
+          "near_pocket_5A_n": 30,
+          "off_pocket_5A_n": 0,
+          "min_bisy_rmsd": 0.36,
+          "median_bisy_rmsd": 0.593,
+          "clash_rate_2A_pct": 0.0,
+          "in_pocket_mean_rk": 0.919,
+          "in_pocket_mean_iptm": 0.8963,
+          "off_pocket_max_rk": null,
+          "off_pocket_max_iptm": null,
+          "off_pocket_fp_iptm_ge_080_n": 0,
+          "off_pocket_fp_beats_true_rk_n": 0,
+          "samples": [
+            {
+              "file": "9bt4-assembly1_seed50_sample0.cif",
+              "bisy_rmsd": 0.59,
+              "com_dist": 0.387,
+              "clash_2A": 0,
+              "prot_plddt": 95.66,
+              "ranking_score": 0.92,
+              "iptm": 0.9,
+              "ptm": 0.92
+            },
+            {
+              "file": "9bt4-assembly1_seed50_sample1.cif",
+              "bisy_rmsd": 0.705,
+              "com_dist": 0.581,
+              "clash_2A": 0,
+              "prot_plddt": 95.61,
+              "ranking_score": 0.92,
+              "iptm": 0.9,
+              "ptm": 0.93
+            },
+            {
+              "file": "9bt4-assembly1_seed50_sample2.cif",
+              "bisy_rmsd": 0.923,
+              "com_dist": 0.606,
+              "clash_2A": 0,
+              "prot_plddt": 95.52,
+              "ranking_score": 0.92,
+              "iptm": 0.9,
+              "ptm": 0.92
+            },
+            {
+              "file": "9bt4-assembly1_seed50_sample3.cif",
+              "bisy_rmsd": 0.851,
+              "com_dist": 0.549,
+              "clash_2A": 0,
+              "prot_plddt": 95.57,
+              "ranking_score": 0.91,
+              "iptm": 0.89,
+              "ptm": 0.92
+            },
+            {
+              "file": "9bt4-assembly1_seed50_sample4.cif",
+              "bisy_rmsd": 0.833,
+              "com_dist": 0.653,
+              "clash_2A": 0,
+              "prot_plddt": 95.69,
+              "ranking_score": 0.92,
+              "iptm": 0.9,
+              "ptm": 0.92
+            },
+            {
+              "file": "9bt4-assembly1_seed51_sample0.cif",
+              "bisy_rmsd": 0.579,
+              "com_dist": 0.43,
+              "clash_2A": 0,
+              "prot_plddt": 95.68,
+              "ranking_score": 0.92,
+              "iptm": 0.9,
+              "ptm": 0.92
+            },
+            {
+              "file": "9bt4-assembly1_seed51_sample1.cif",
+              "bisy_rmsd": 0.753,
+              "com_dist": 0.636,
+              "clash_2A": 0,
+              "prot_plddt": 95.75,
+              "ranking_score": 0.92,
+              "iptm": 0.9,
+              "ptm": 0.93
+            },
+            {
+              "file": "9bt4-assembly1_seed51_sample2.cif",
+              "bisy_rmsd": 1.071,
+              "com_dist": 0.87,
+              "clash_2A": 0,
+              "prot_plddt": 95.61,
+              "ranking_score": 0.92,
+              "iptm": 0.9,
+              "ptm": 0.93
+            },
+            {
+              "file": "9bt4-assembly1_seed51_sample3.cif",
+              "bisy_rmsd": 0.391,
+              "com_dist": 0.245,
+              "clash_2A": 0,
+              "prot_plddt": 95.69,
+              "ranking_score": 0.92,
+              "iptm": 0.9,
+              "ptm": 0.93
+            },
+            {
+              "file": "9bt4-assembly1_seed51_sample4.cif",
+              "bisy_rmsd": 0.686,
+              "com_dist": 0.552,
+              "clash_2A": 0,
+              "prot_plddt": 95.7,
+              "ranking_score": 0.92,
+              "iptm": 0.9,
+              "ptm": 0.93
+            },
+            {
+              "file": "9bt4-assembly1_seed52_sample0.cif",
+              "bisy_rmsd": 0.448,
+              "com_dist": 0.314,
+              "clash_2A": 0,
+              "prot_plddt": 95.79,
+              "ranking_score": 0.92,
+              "iptm": 0.9,
+              "ptm": 0.93
+            },
+            {
+              "file": "9bt4-assembly1_seed52_sample1.cif",
+              "bisy_rmsd": 0.596,
+              "com_dist": 0.435,
+              "clash_2A": 0,
+              "prot_plddt": 95.79,
+              "ranking_score": 0.92,
+              "iptm": 0.89,
+              "ptm": 0.92
+            },
+            {
+              "file": "9bt4-assembly1_seed52_sample2.cif",
+              "bisy_rmsd": 0.761,
+              "com_dist": 0.605,
+              "clash_2A": 0,
+              "prot_plddt": 95.76,
+              "ranking_score": 0.92,
+              "iptm": 0.89,
+              "ptm": 0.92
+            },
+            {
+              "file": "9bt4-assembly1_seed52_sample3.cif",
+              "bisy_rmsd": 0.501,
+              "com_dist": 0.334,
+              "clash_2A": 0,
+              "prot_plddt": 95.76,
+              "ranking_score": 0.92,
+              "iptm": 0.89,
+              "ptm": 0.92
+            },
+            {
+              "file": "9bt4-assembly1_seed52_sample4.cif",
+              "bisy_rmsd": 0.741,
+              "com_dist": 0.53,
+              "clash_2A": 0,
+              "prot_plddt": 95.69,
+              "ranking_score": 0.91,
+              "iptm": 0.89,
+              "ptm": 0.92
+            },
+            {
+              "file": "9bt4-assembly1_seed53_sample0.cif",
+              "bisy_rmsd": 0.554,
+              "com_dist": 0.429,
+              "clash_2A": 0,
+              "prot_plddt": 95.63,
+              "ranking_score": 0.92,
+              "iptm": 0.9,
+              "ptm": 0.92
+            },
+            {
+              "file": "9bt4-assembly1_seed53_sample1.cif",
+              "bisy_rmsd": 0.448,
+              "com_dist": 0.331,
+              "clash_2A": 0,
+              "prot_plddt": 95.65,
+              "ranking_score": 0.92,
+              "iptm": 0.9,
+              "ptm": 0.92
+            },
+            {
+              "file": "9bt4-assembly1_seed53_sample2.cif",
+              "bisy_rmsd": 0.9,
+              "com_dist": 0.624,
+              "clash_2A": 0,
+              "prot_plddt": 95.55,
+              "ranking_score": 0.92,
+              "iptm": 0.9,
+              "ptm": 0.92
+            },
+            {
+              "file": "9bt4-assembly1_seed53_sample3.cif",
+              "bisy_rmsd": 0.568,
+              "com_dist": 0.414,
+              "clash_2A": 0,
+              "prot_plddt": 95.62,
+              "ranking_score": 0.92,
+              "iptm": 0.89,
+              "ptm": 0.92
+            },
+            {
+              "file": "9bt4-assembly1_seed53_sample4.cif",
+              "bisy_rmsd": 0.472,
+              "com_dist": 0.323,
+              "clash_2A": 0,
+              "prot_plddt": 95.52,
+              "ranking_score": 0.91,
+              "iptm": 0.89,
+              "ptm": 0.92
+            },
+            {
+              "file": "9bt4-assembly1_seed54_sample0.cif",
+              "bisy_rmsd": 0.47,
+              "com_dist": 0.28,
+              "clash_2A": 0,
+              "prot_plddt": 95.42,
+              "ranking_score": 0.92,
+              "iptm": 0.89,
+              "ptm": 0.92
+            },
+            {
+              "file": "9bt4-assembly1_seed54_sample1.cif",
+              "bisy_rmsd": 0.771,
+              "com_dist": 0.512,
+              "clash_2A": 0,
+              "prot_plddt": 95.34,
+              "ranking_score": 0.91,
+              "iptm": 0.89,
+              "ptm": 0.92
+            },
+            {
+              "file": "9bt4-assembly1_seed54_sample2.cif",
+              "bisy_rmsd": 0.627,
+              "com_dist": 0.456,
+              "clash_2A": 0,
+              "prot_plddt": 95.41,
+              "ranking_score": 0.91,
+              "iptm": 0.89,
+              "ptm": 0.92
+            },
+            {
+              "file": "9bt4-assembly1_seed54_sample3.cif",
+              "bisy_rmsd": 0.64,
+              "com_dist": 0.357,
+              "clash_2A": 0,
+              "prot_plddt": 95.49,
+              "ranking_score": 0.92,
+              "iptm": 0.89,
+              "ptm": 0.92
+            },
+            {
+              "file": "9bt4-assembly1_seed54_sample4.cif",
+              "bisy_rmsd": 0.53,
+              "com_dist": 0.314,
+              "clash_2A": 0,
+              "prot_plddt": 95.49,
+              "ranking_score": 0.92,
+              "iptm": 0.89,
+              "ptm": 0.92
+            },
+            {
+              "file": "9bt4-assembly1_seed55_sample0.cif",
+              "bisy_rmsd": 0.557,
+              "com_dist": 0.294,
+              "clash_2A": 0,
+              "prot_plddt": 95.74,
+              "ranking_score": 0.93,
+              "iptm": 0.9,
+              "ptm": 0.93
+            },
+            {
+              "file": "9bt4-assembly1_seed55_sample1.cif",
+              "bisy_rmsd": 0.521,
+              "com_dist": 0.291,
+              "clash_2A": 0,
+              "prot_plddt": 95.91,
+              "ranking_score": 0.93,
+              "iptm": 0.91,
+              "ptm": 0.93
+            },
+            {
+              "file": "9bt4-assembly1_seed55_sample2.cif",
+              "bisy_rmsd": 0.644,
+              "com_dist": 0.434,
+              "clash_2A": 0,
+              "prot_plddt": 95.82,
+              "ranking_score": 0.92,
+              "iptm": 0.9,
+              "ptm": 0.93
+            },
+            {
+              "file": "9bt4-assembly1_seed55_sample3.cif",
+              "bisy_rmsd": 0.36,
+              "com_dist": 0.239,
+              "clash_2A": 0,
+              "prot_plddt": 95.85,
+              "ranking_score": 0.92,
+              "iptm": 0.9,
+              "ptm": 0.93
+            },
+            {
+              "file": "9bt4-assembly1_seed55_sample4.cif",
+              "bisy_rmsd": 0.498,
+              "com_dist": 0.227,
+              "clash_2A": 0,
+              "prot_plddt": 95.8,
+              "ranking_score": 0.92,
+              "iptm": 0.9,
+              "ptm": 0.93
+            }
+          ]
+        },
+        "m2_temp400_b145": {
+          "n_samples": 30,
+          "top1_by_ranking_score": {
+            "file": "9bt4-assembly1_seed50_sample2.cif",
+            "bisy_rmsd": 1.383,
+            "com_dist": 0.908,
+            "clash_2A": 0,
+            "prot_plddt": 95.62,
+            "ranking_score": 0.93,
+            "iptm": 0.9,
+            "ptm": 0.93
+          },
+          "top1_by_iptm": {
+            "file": "9bt4-assembly1_seed50_sample0.cif",
+            "bisy_rmsd": 0.487,
+            "com_dist": 0.174,
+            "clash_2A": 0,
+            "prot_plddt": 95.67,
+            "ranking_score": 0.92,
+            "iptm": 0.9,
+            "ptm": 0.93
+          },
+          "top1_rk_preserves_true_pocket_2A": true,
+          "top1_iptm_preserves_true_pocket_2A": true,
+          "in_pocket_2A_n": 30,
+          "near_pocket_5A_n": 30,
+          "off_pocket_5A_n": 0,
+          "min_bisy_rmsd": 0.487,
+          "median_bisy_rmsd": 1.321,
+          "clash_rate_2A_pct": 20.0,
+          "in_pocket_mean_rk": 0.9197,
+          "in_pocket_mean_iptm": 0.8977,
+          "off_pocket_max_rk": null,
+          "off_pocket_max_iptm": null,
+          "off_pocket_fp_iptm_ge_080_n": 0,
+          "off_pocket_fp_beats_true_rk_n": 0,
+          "samples": [
+            {
+              "file": "9bt4-assembly1_seed50_sample0.cif",
+              "bisy_rmsd": 0.487,
+              "com_dist": 0.174,
+              "clash_2A": 0,
+              "prot_plddt": 95.67,
+              "ranking_score": 0.92,
+              "iptm": 0.9,
+              "ptm": 0.93
+            },
+            {
+              "file": "9bt4-assembly1_seed50_sample1.cif",
+              "bisy_rmsd": 1.356,
+              "com_dist": 0.693,
+              "clash_2A": 2,
+              "prot_plddt": 95.71,
+              "ranking_score": 0.92,
+              "iptm": 0.9,
+              "ptm": 0.93
+            },
+            {
+              "file": "9bt4-assembly1_seed50_sample2.cif",
+              "bisy_rmsd": 1.383,
+              "com_dist": 0.908,
+              "clash_2A": 0,
+              "prot_plddt": 95.62,
+              "ranking_score": 0.93,
+              "iptm": 0.9,
+              "ptm": 0.93
+            },
+            {
+              "file": "9bt4-assembly1_seed50_sample3.cif",
+              "bisy_rmsd": 1.858,
+              "com_dist": 0.975,
+              "clash_2A": 0,
+              "prot_plddt": 95.7,
+              "ranking_score": 0.92,
+              "iptm": 0.9,
+              "ptm": 0.93
+            },
+            {
+              "file": "9bt4-assembly1_seed50_sample4.cif",
+              "bisy_rmsd": 0.717,
+              "com_dist": 0.272,
+              "clash_2A": 0,
+              "prot_plddt": 95.81,
+              "ranking_score": 0.92,
+              "iptm": 0.9,
+              "ptm": 0.93
+            },
+            {
+              "file": "9bt4-assembly1_seed51_sample0.cif",
+              "bisy_rmsd": 0.896,
+              "com_dist": 0.385,
+              "clash_2A": 0,
+              "prot_plddt": 95.73,
+              "ranking_score": 0.92,
+              "iptm": 0.9,
+              "ptm": 0.93
+            },
+            {
+              "file": "9bt4-assembly1_seed51_sample1.cif",
+              "bisy_rmsd": 1.475,
+              "com_dist": 1.091,
+              "clash_2A": 0,
+              "prot_plddt": 95.77,
+              "ranking_score": 0.92,
+              "iptm": 0.9,
+              "ptm": 0.93
+            },
+            {
+              "file": "9bt4-assembly1_seed51_sample2.cif",
+              "bisy_rmsd": 1.78,
+              "com_dist": 0.904,
+              "clash_2A": 1,
+              "prot_plddt": 95.8,
+              "ranking_score": 0.92,
+              "iptm": 0.9,
+              "ptm": 0.93
+            },
+            {
+              "file": "9bt4-assembly1_seed51_sample3.cif",
+              "bisy_rmsd": 1.313,
+              "com_dist": 0.818,
+              "clash_2A": 0,
+              "prot_plddt": 95.81,
+              "ranking_score": 0.92,
+              "iptm": 0.9,
+              "ptm": 0.93
+            },
+            {
+              "file": "9bt4-assembly1_seed51_sample4.cif",
+              "bisy_rmsd": 1.288,
+              "com_dist": 0.644,
+              "clash_2A": 3,
+              "prot_plddt": 95.74,
+              "ranking_score": 0.92,
+              "iptm": 0.9,
+              "ptm": 0.93
+            },
+            {
+              "file": "9bt4-assembly1_seed52_sample0.cif",
+              "bisy_rmsd": 1.119,
+              "com_dist": 0.87,
+              "clash_2A": 0,
+              "prot_plddt": 95.8,
+              "ranking_score": 0.92,
+              "iptm": 0.9,
+              "ptm": 0.93
+            },
+            {
+              "file": "9bt4-assembly1_seed52_sample1.cif",
+              "bisy_rmsd": 1.992,
+              "com_dist": 0.619,
+              "clash_2A": 0,
+              "prot_plddt": 95.71,
+              "ranking_score": 0.91,
+              "iptm": 0.89,
+              "ptm": 0.92
+            },
+            {
+              "file": "9bt4-assembly1_seed52_sample2.cif",
+              "bisy_rmsd": 1.441,
+              "com_dist": 0.768,
+              "clash_2A": 0,
+              "prot_plddt": 95.72,
+              "ranking_score": 0.91,
+              "iptm": 0.89,
+              "ptm": 0.92
+            },
+            {
+              "file": "9bt4-assembly1_seed52_sample3.cif",
+              "bisy_rmsd": 1.464,
+              "com_dist": 0.48,
+              "clash_2A": 1,
+              "prot_plddt": 95.73,
+              "ranking_score": 0.91,
+              "iptm": 0.89,
+              "ptm": 0.92
+            },
+            {
+              "file": "9bt4-assembly1_seed52_sample4.cif",
+              "bisy_rmsd": 1.265,
+              "com_dist": 0.613,
+              "clash_2A": 0,
+              "prot_plddt": 95.71,
+              "ranking_score": 0.92,
+              "iptm": 0.89,
+              "ptm": 0.92
+            },
+            {
+              "file": "9bt4-assembly1_seed53_sample0.cif",
+              "bisy_rmsd": 0.962,
+              "com_dist": 0.283,
+              "clash_2A": 0,
+              "prot_plddt": 95.56,
+              "ranking_score": 0.92,
+              "iptm": 0.9,
+              "ptm": 0.93
+            },
+            {
+              "file": "9bt4-assembly1_seed53_sample1.cif",
+              "bisy_rmsd": 1.14,
+              "com_dist": 0.549,
+              "clash_2A": 0,
+              "prot_plddt": 95.61,
+              "ranking_score": 0.92,
+              "iptm": 0.9,
+              "ptm": 0.93
+            },
+            {
+              "file": "9bt4-assembly1_seed53_sample2.cif",
+              "bisy_rmsd": 1.57,
+              "com_dist": 1.279,
+              "clash_2A": 0,
+              "prot_plddt": 95.43,
+              "ranking_score": 0.92,
+              "iptm": 0.9,
+              "ptm": 0.93
+            },
+            {
+              "file": "9bt4-assembly1_seed53_sample3.cif",
+              "bisy_rmsd": 1.385,
+              "com_dist": 0.983,
+              "clash_2A": 0,
+              "prot_plddt": 95.58,
+              "ranking_score": 0.92,
+              "iptm": 0.9,
+              "ptm": 0.93
+            },
+            {
+              "file": "9bt4-assembly1_seed53_sample4.cif",
+              "bisy_rmsd": 1.068,
+              "com_dist": 0.488,
+              "clash_2A": 0,
+              "prot_plddt": 95.44,
+              "ranking_score": 0.92,
+              "iptm": 0.9,
+              "ptm": 0.93
+            },
+            {
+              "file": "9bt4-assembly1_seed54_sample0.cif",
+              "bisy_rmsd": 0.491,
+              "com_dist": 0.186,
+              "clash_2A": 0,
+              "prot_plddt": 95.48,
+              "ranking_score": 0.93,
+              "iptm": 0.9,
+              "ptm": 0.93
+            },
+            {
+              "file": "9bt4-assembly1_seed54_sample1.cif",
+              "bisy_rmsd": 1.161,
+              "com_dist": 0.543,
+              "clash_2A": 0,
+              "prot_plddt": 95.39,
+              "ranking_score": 0.92,
+              "iptm": 0.9,
+              "ptm": 0.92
+            },
+            {
+              "file": "9bt4-assembly1_seed54_sample2.cif",
+              "bisy_rmsd": 0.885,
+              "com_dist": 0.521,
+              "clash_2A": 0,
+              "prot_plddt": 95.48,
+              "ranking_score": 0.92,
+              "iptm": 0.9,
+              "ptm": 0.93
+            },
+            {
+              "file": "9bt4-assembly1_seed54_sample3.cif",
+              "bisy_rmsd": 0.785,
+              "com_dist": 0.312,
+              "clash_2A": 0,
+              "prot_plddt": 95.54,
+              "ranking_score": 0.92,
+              "iptm": 0.9,
+              "ptm": 0.93
+            },
+            {
+              "file": "9bt4-assembly1_seed54_sample4.cif",
+              "bisy_rmsd": 1.328,
+              "com_dist": 0.221,
+              "clash_2A": 0,
+              "prot_plddt": 95.54,
+              "ranking_score": 0.92,
+              "iptm": 0.9,
+              "ptm": 0.93
+            },
+            {
+              "file": "9bt4-assembly1_seed55_sample0.cif",
+              "bisy_rmsd": 1.628,
+              "com_dist": 1.098,
+              "clash_2A": 0,
+              "prot_plddt": 95.69,
+              "ranking_score": 0.92,
+              "iptm": 0.89,
+              "ptm": 0.92
+            },
+            {
+              "file": "9bt4-assembly1_seed55_sample1.cif",
+              "bisy_rmsd": 1.062,
+              "com_dist": 0.631,
+              "clash_2A": 0,
+              "prot_plddt": 95.81,
+              "ranking_score": 0.92,
+              "iptm": 0.9,
+              "ptm": 0.93
+            },
+            {
+              "file": "9bt4-assembly1_seed55_sample2.cif",
+              "bisy_rmsd": 1.584,
+              "com_dist": 0.869,
+              "clash_2A": 0,
+              "prot_plddt": 95.69,
+              "ranking_score": 0.92,
+              "iptm": 0.89,
+              "ptm": 0.92
+            },
+            {
+              "file": "9bt4-assembly1_seed55_sample3.cif",
+              "bisy_rmsd": 1.863,
+              "com_dist": 0.541,
+              "clash_2A": 1,
+              "prot_plddt": 95.78,
+              "ranking_score": 0.92,
+              "iptm": 0.9,
+              "ptm": 0.93
+            },
+            {
+              "file": "9bt4-assembly1_seed55_sample4.cif",
+              "bisy_rmsd": 1.763,
+              "com_dist": 0.398,
+              "clash_2A": 1,
+              "prot_plddt": 95.69,
+              "ranking_score": 0.92,
+              "iptm": 0.89,
+              "ptm": 0.92
+            }
+          ]
+        }
+      }
+    },
+    "8rcw-assembly1": {
+      "release_date": "2024-04-10",
+      "ccd": "YQF",
+      "tokens": 250,
+      "arms": {
+        "unsteered": {
+          "n_samples": 30,
+          "top1_by_ranking_score": {
+            "file": "8rcw-assembly1_seed50_sample0.cif",
+            "bisy_rmsd": 0.409,
+            "com_dist": 0.298,
+            "clash_2A": 0,
+            "prot_plddt": 96.64,
+            "ranking_score": 0.98,
+            "iptm": 0.98,
+            "ptm": 0.97
+          },
+          "top1_by_iptm": {
+            "file": "8rcw-assembly1_seed50_sample0.cif",
+            "bisy_rmsd": 0.409,
+            "com_dist": 0.298,
+            "clash_2A": 0,
+            "prot_plddt": 96.64,
+            "ranking_score": 0.98,
+            "iptm": 0.98,
+            "ptm": 0.97
+          },
+          "top1_rk_preserves_true_pocket_2A": true,
+          "top1_iptm_preserves_true_pocket_2A": true,
+          "in_pocket_2A_n": 30,
+          "near_pocket_5A_n": 30,
+          "off_pocket_5A_n": 0,
+          "min_bisy_rmsd": 0.377,
+          "median_bisy_rmsd": 0.506,
+          "clash_rate_2A_pct": 0.0,
+          "in_pocket_mean_rk": 0.9797,
+          "in_pocket_mean_iptm": 0.98,
+          "off_pocket_max_rk": null,
+          "off_pocket_max_iptm": null,
+          "off_pocket_fp_iptm_ge_080_n": 0,
+          "off_pocket_fp_beats_true_rk_n": 0,
+          "samples": [
+            {
+              "file": "8rcw-assembly1_seed50_sample0.cif",
+              "bisy_rmsd": 0.409,
+              "com_dist": 0.298,
+              "clash_2A": 0,
+              "prot_plddt": 96.64,
+              "ranking_score": 0.98,
+              "iptm": 0.98,
+              "ptm": 0.97
+            },
+            {
+              "file": "8rcw-assembly1_seed50_sample1.cif",
+              "bisy_rmsd": 0.393,
+              "com_dist": 0.26,
+              "clash_2A": 0,
+              "prot_plddt": 96.52,
+              "ranking_score": 0.98,
+              "iptm": 0.98,
+              "ptm": 0.97
+            },
+            {
+              "file": "8rcw-assembly1_seed50_sample2.cif",
+              "bisy_rmsd": 0.545,
+              "com_dist": 0.384,
+              "clash_2A": 0,
+              "prot_plddt": 96.59,
+              "ranking_score": 0.98,
+              "iptm": 0.98,
+              "ptm": 0.97
+            },
+            {
+              "file": "8rcw-assembly1_seed50_sample3.cif",
+              "bisy_rmsd": 0.485,
+              "com_dist": 0.391,
+              "clash_2A": 0,
+              "prot_plddt": 96.65,
+              "ranking_score": 0.98,
+              "iptm": 0.98,
+              "ptm": 0.97
+            },
+            {
+              "file": "8rcw-assembly1_seed50_sample4.cif",
+              "bisy_rmsd": 0.446,
+              "com_dist": 0.364,
+              "clash_2A": 0,
+              "prot_plddt": 96.73,
+              "ranking_score": 0.98,
+              "iptm": 0.98,
+              "ptm": 0.97
+            },
+            {
+              "file": "8rcw-assembly1_seed51_sample0.cif",
+              "bisy_rmsd": 0.578,
+              "com_dist": 0.454,
+              "clash_2A": 0,
+              "prot_plddt": 96.53,
+              "ranking_score": 0.97,
+              "iptm": 0.98,
+              "ptm": 0.97
+            },
+            {
+              "file": "8rcw-assembly1_seed51_sample1.cif",
+              "bisy_rmsd": 0.561,
+              "com_dist": 0.443,
+              "clash_2A": 0,
+              "prot_plddt": 96.91,
+              "ranking_score": 0.98,
+              "iptm": 0.98,
+              "ptm": 0.97
+            },
+            {
+              "file": "8rcw-assembly1_seed51_sample2.cif",
+              "bisy_rmsd": 0.638,
+              "com_dist": 0.543,
+              "clash_2A": 0,
+              "prot_plddt": 97.2,
+              "ranking_score": 0.98,
+              "iptm": 0.98,
+              "ptm": 0.97
+            },
+            {
+              "file": "8rcw-assembly1_seed51_sample3.cif",
+              "bisy_rmsd": 0.44,
+              "com_dist": 0.326,
+              "clash_2A": 0,
+              "prot_plddt": 96.5,
+              "ranking_score": 0.98,
+              "iptm": 0.98,
+              "ptm": 0.96
+            },
+            {
+              "file": "8rcw-assembly1_seed51_sample4.cif",
+              "bisy_rmsd": 0.377,
+              "com_dist": 0.201,
+              "clash_2A": 0,
+              "prot_plddt": 96.95,
+              "ranking_score": 0.98,
+              "iptm": 0.98,
+              "ptm": 0.97
+            },
+            {
+              "file": "8rcw-assembly1_seed52_sample0.cif",
+              "bisy_rmsd": 0.528,
+              "com_dist": 0.462,
+              "clash_2A": 0,
+              "prot_plddt": 96.36,
+              "ranking_score": 0.98,
+              "iptm": 0.98,
+              "ptm": 0.97
+            },
+            {
+              "file": "8rcw-assembly1_seed52_sample1.cif",
+              "bisy_rmsd": 0.684,
+              "com_dist": 0.571,
+              "clash_2A": 0,
+              "prot_plddt": 96.85,
+              "ranking_score": 0.98,
+              "iptm": 0.98,
+              "ptm": 0.97
+            },
+            {
+              "file": "8rcw-assembly1_seed52_sample2.cif",
+              "bisy_rmsd": 0.554,
+              "com_dist": 0.413,
+              "clash_2A": 0,
+              "prot_plddt": 96.41,
+              "ranking_score": 0.98,
+              "iptm": 0.98,
+              "ptm": 0.96
+            },
+            {
+              "file": "8rcw-assembly1_seed52_sample3.cif",
+              "bisy_rmsd": 0.516,
+              "com_dist": 0.355,
+              "clash_2A": 0,
+              "prot_plddt": 96.17,
+              "ranking_score": 0.98,
+              "iptm": 0.98,
+              "ptm": 0.96
+            },
+            {
+              "file": "8rcw-assembly1_seed52_sample4.cif",
+              "bisy_rmsd": 0.495,
+              "com_dist": 0.38,
+              "clash_2A": 0,
+              "prot_plddt": 97.18,
+              "ranking_score": 0.98,
+              "iptm": 0.98,
+              "ptm": 0.97
+            },
+            {
+              "file": "8rcw-assembly1_seed53_sample0.cif",
+              "bisy_rmsd": 0.537,
+              "com_dist": 0.422,
+              "clash_2A": 0,
+              "prot_plddt": 96.94,
+              "ranking_score": 0.98,
+              "iptm": 0.98,
+              "ptm": 0.97
+            },
+            {
+              "file": "8rcw-assembly1_seed53_sample1.cif",
+              "bisy_rmsd": 0.428,
+              "com_dist": 0.336,
+              "clash_2A": 0,
+              "prot_plddt": 96.58,
+              "ranking_score": 0.98,
+              "iptm": 0.98,
+              "ptm": 0.97
+            },
+            {
+              "file": "8rcw-assembly1_seed53_sample2.cif",
+              "bisy_rmsd": 0.422,
+              "com_dist": 0.298,
+              "clash_2A": 0,
+              "prot_plddt": 96.61,
+              "ranking_score": 0.98,
+              "iptm": 0.98,
+              "ptm": 0.97
+            },
+            {
+              "file": "8rcw-assembly1_seed53_sample3.cif",
+              "bisy_rmsd": 0.51,
+              "com_dist": 0.387,
+              "clash_2A": 0,
+              "prot_plddt": 96.92,
+              "ranking_score": 0.98,
+              "iptm": 0.98,
+              "ptm": 0.97
+            },
+            {
+              "file": "8rcw-assembly1_seed53_sample4.cif",
+              "bisy_rmsd": 0.434,
+              "com_dist": 0.313,
+              "clash_2A": 0,
+              "prot_plddt": 96.8,
+              "ranking_score": 0.98,
+              "iptm": 0.98,
+              "ptm": 0.97
+            },
+            {
+              "file": "8rcw-assembly1_seed54_sample0.cif",
+              "bisy_rmsd": 0.458,
+              "com_dist": 0.373,
+              "clash_2A": 0,
+              "prot_plddt": 97.0,
+              "ranking_score": 0.98,
+              "iptm": 0.98,
+              "ptm": 0.97
+            },
+            {
+              "file": "8rcw-assembly1_seed54_sample1.cif",
+              "bisy_rmsd": 0.49,
+              "com_dist": 0.382,
+              "clash_2A": 0,
+              "prot_plddt": 96.83,
+              "ranking_score": 0.98,
+              "iptm": 0.98,
+              "ptm": 0.97
+            },
+            {
+              "file": "8rcw-assembly1_seed54_sample2.cif",
+              "bisy_rmsd": 0.503,
+              "com_dist": 0.394,
+              "clash_2A": 0,
+              "prot_plddt": 96.78,
+              "ranking_score": 0.98,
+              "iptm": 0.98,
+              "ptm": 0.97
+            },
+            {
+              "file": "8rcw-assembly1_seed54_sample3.cif",
+              "bisy_rmsd": 0.579,
+              "com_dist": 0.46,
+              "clash_2A": 0,
+              "prot_plddt": 96.87,
+              "ranking_score": 0.98,
+              "iptm": 0.98,
+              "ptm": 0.97
+            },
+            {
+              "file": "8rcw-assembly1_seed54_sample4.cif",
+              "bisy_rmsd": 0.598,
+              "com_dist": 0.505,
+              "clash_2A": 0,
+              "prot_plddt": 97.02,
+              "ranking_score": 0.98,
+              "iptm": 0.98,
+              "ptm": 0.97
+            },
+            {
+              "file": "8rcw-assembly1_seed55_sample0.cif",
+              "bisy_rmsd": 0.451,
+              "com_dist": 0.377,
+              "clash_2A": 0,
+              "prot_plddt": 96.71,
+              "ranking_score": 0.98,
+              "iptm": 0.98,
+              "ptm": 0.97
+            },
+            {
+              "file": "8rcw-assembly1_seed55_sample1.cif",
+              "bisy_rmsd": 0.628,
+              "com_dist": 0.541,
+              "clash_2A": 0,
+              "prot_plddt": 96.87,
+              "ranking_score": 0.98,
+              "iptm": 0.98,
+              "ptm": 0.97
+            },
+            {
+              "file": "8rcw-assembly1_seed55_sample2.cif",
+              "bisy_rmsd": 0.711,
+              "com_dist": 0.606,
+              "clash_2A": 0,
+              "prot_plddt": 96.65,
+              "ranking_score": 0.98,
+              "iptm": 0.98,
+              "ptm": 0.97
+            },
+            {
+              "file": "8rcw-assembly1_seed55_sample3.cif",
+              "bisy_rmsd": 0.548,
+              "com_dist": 0.411,
+              "clash_2A": 0,
+              "prot_plddt": 96.69,
+              "ranking_score": 0.98,
+              "iptm": 0.98,
+              "ptm": 0.97
+            },
+            {
+              "file": "8rcw-assembly1_seed55_sample4.cif",
+              "bisy_rmsd": 0.412,
+              "com_dist": 0.293,
+              "clash_2A": 0,
+              "prot_plddt": 96.35,
+              "ranking_score": 0.98,
+              "iptm": 0.98,
+              "ptm": 0.97
+            }
+          ]
+        },
+        "m2_temp250_b80": {
+          "n_samples": 30,
+          "top1_by_ranking_score": {
+            "file": "8rcw-assembly1_seed50_sample0.cif",
+            "bisy_rmsd": 0.436,
+            "com_dist": 0.331,
+            "clash_2A": 0,
+            "prot_plddt": 96.75,
+            "ranking_score": 0.97,
+            "iptm": 0.97,
+            "ptm": 0.97
+          },
+          "top1_by_iptm": {
+            "file": "8rcw-assembly1_seed50_sample0.cif",
+            "bisy_rmsd": 0.436,
+            "com_dist": 0.331,
+            "clash_2A": 0,
+            "prot_plddt": 96.75,
+            "ranking_score": 0.97,
+            "iptm": 0.97,
+            "ptm": 0.97
+          },
+          "top1_rk_preserves_true_pocket_2A": true,
+          "top1_iptm_preserves_true_pocket_2A": true,
+          "in_pocket_2A_n": 30,
+          "near_pocket_5A_n": 30,
+          "off_pocket_5A_n": 0,
+          "min_bisy_rmsd": 0.372,
+          "median_bisy_rmsd": 0.55,
+          "clash_rate_2A_pct": 0.0,
+          "in_pocket_mean_rk": 0.9647,
+          "in_pocket_mean_iptm": 0.9637,
+          "off_pocket_max_rk": null,
+          "off_pocket_max_iptm": null,
+          "off_pocket_fp_iptm_ge_080_n": 0,
+          "off_pocket_fp_beats_true_rk_n": 0,
+          "samples": [
+            {
+              "file": "8rcw-assembly1_seed50_sample0.cif",
+              "bisy_rmsd": 0.436,
+              "com_dist": 0.331,
+              "clash_2A": 0,
+              "prot_plddt": 96.75,
+              "ranking_score": 0.97,
+              "iptm": 0.97,
+              "ptm": 0.97
+            },
+            {
+              "file": "8rcw-assembly1_seed50_sample1.cif",
+              "bisy_rmsd": 0.448,
+              "com_dist": 0.36,
+              "clash_2A": 0,
+              "prot_plddt": 97.26,
+              "ranking_score": 0.97,
+              "iptm": 0.97,
+              "ptm": 0.97
+            },
+            {
+              "file": "8rcw-assembly1_seed50_sample2.cif",
+              "bisy_rmsd": 0.631,
+              "com_dist": 0.398,
+              "clash_2A": 0,
+              "prot_plddt": 96.59,
+              "ranking_score": 0.97,
+              "iptm": 0.97,
+              "ptm": 0.96
+            },
+            {
+              "file": "8rcw-assembly1_seed50_sample3.cif",
+              "bisy_rmsd": 0.58,
+              "com_dist": 0.491,
+              "clash_2A": 0,
+              "prot_plddt": 96.76,
+              "ranking_score": 0.97,
+              "iptm": 0.97,
+              "ptm": 0.97
+            },
+            {
+              "file": "8rcw-assembly1_seed50_sample4.cif",
+              "bisy_rmsd": 0.511,
+              "com_dist": 0.426,
+              "clash_2A": 0,
+              "prot_plddt": 96.71,
+              "ranking_score": 0.97,
+              "iptm": 0.97,
+              "ptm": 0.97
+            },
+            {
+              "file": "8rcw-assembly1_seed51_sample0.cif",
+              "bisy_rmsd": 0.619,
+              "com_dist": 0.535,
+              "clash_2A": 0,
+              "prot_plddt": 96.49,
+              "ranking_score": 0.96,
+              "iptm": 0.96,
+              "ptm": 0.96
+            },
+            {
+              "file": "8rcw-assembly1_seed51_sample1.cif",
+              "bisy_rmsd": 0.616,
+              "com_dist": 0.498,
+              "clash_2A": 0,
+              "prot_plddt": 97.04,
+              "ranking_score": 0.97,
+              "iptm": 0.96,
+              "ptm": 0.97
+            },
+            {
+              "file": "8rcw-assembly1_seed51_sample2.cif",
+              "bisy_rmsd": 0.69,
+              "com_dist": 0.59,
+              "clash_2A": 0,
+              "prot_plddt": 97.28,
+              "ranking_score": 0.97,
+              "iptm": 0.97,
+              "ptm": 0.97
+            },
+            {
+              "file": "8rcw-assembly1_seed51_sample3.cif",
+              "bisy_rmsd": 0.492,
+              "com_dist": 0.363,
+              "clash_2A": 0,
+              "prot_plddt": 96.58,
+              "ranking_score": 0.97,
+              "iptm": 0.97,
+              "ptm": 0.96
+            },
+            {
+              "file": "8rcw-assembly1_seed51_sample4.cif",
+              "bisy_rmsd": 0.372,
+              "com_dist": 0.161,
+              "clash_2A": 0,
+              "prot_plddt": 97.09,
+              "ranking_score": 0.97,
+              "iptm": 0.97,
+              "ptm": 0.97
+            },
+            {
+              "file": "8rcw-assembly1_seed52_sample0.cif",
+              "bisy_rmsd": 0.613,
+              "com_dist": 0.528,
+              "clash_2A": 0,
+              "prot_plddt": 96.26,
+              "ranking_score": 0.96,
+              "iptm": 0.96,
+              "ptm": 0.96
+            },
+            {
+              "file": "8rcw-assembly1_seed52_sample1.cif",
+              "bisy_rmsd": 0.959,
+              "com_dist": 0.821,
+              "clash_2A": 0,
+              "prot_plddt": 96.95,
+              "ranking_score": 0.96,
+              "iptm": 0.95,
+              "ptm": 0.97
+            },
+            {
+              "file": "8rcw-assembly1_seed52_sample2.cif",
+              "bisy_rmsd": 0.596,
+              "com_dist": 0.459,
+              "clash_2A": 0,
+              "prot_plddt": 96.25,
+              "ranking_score": 0.96,
+              "iptm": 0.96,
+              "ptm": 0.96
+            },
+            {
+              "file": "8rcw-assembly1_seed52_sample3.cif",
+              "bisy_rmsd": 0.514,
+              "com_dist": 0.314,
+              "clash_2A": 0,
+              "prot_plddt": 96.28,
+              "ranking_score": 0.96,
+              "iptm": 0.96,
+              "ptm": 0.96
+            },
+            {
+              "file": "8rcw-assembly1_seed52_sample4.cif",
+              "bisy_rmsd": 0.465,
+              "com_dist": 0.346,
+              "clash_2A": 0,
+              "prot_plddt": 96.85,
+              "ranking_score": 0.96,
+              "iptm": 0.96,
+              "ptm": 0.97
+            },
+            {
+              "file": "8rcw-assembly1_seed53_sample0.cif",
+              "bisy_rmsd": 0.515,
+              "com_dist": 0.403,
+              "clash_2A": 0,
+              "prot_plddt": 97.1,
+              "ranking_score": 0.97,
+              "iptm": 0.97,
+              "ptm": 0.97
+            },
+            {
+              "file": "8rcw-assembly1_seed53_sample1.cif",
+              "bisy_rmsd": 0.435,
+              "com_dist": 0.339,
+              "clash_2A": 0,
+              "prot_plddt": 96.48,
+              "ranking_score": 0.97,
+              "iptm": 0.97,
+              "ptm": 0.96
+            },
+            {
+              "file": "8rcw-assembly1_seed53_sample2.cif",
+              "bisy_rmsd": 0.425,
+              "com_dist": 0.308,
+              "clash_2A": 0,
+              "prot_plddt": 96.56,
+              "ranking_score": 0.97,
+              "iptm": 0.97,
+              "ptm": 0.97
+            },
+            {
+              "file": "8rcw-assembly1_seed53_sample3.cif",
+              "bisy_rmsd": 0.554,
+              "com_dist": 0.43,
+              "clash_2A": 0,
+              "prot_plddt": 97.01,
+              "ranking_score": 0.97,
+              "iptm": 0.97,
+              "ptm": 0.97
+            },
+            {
+              "file": "8rcw-assembly1_seed53_sample4.cif",
+              "bisy_rmsd": 0.451,
+              "com_dist": 0.331,
+              "clash_2A": 0,
+              "prot_plddt": 97.0,
+              "ranking_score": 0.97,
+              "iptm": 0.97,
+              "ptm": 0.97
+            },
+            {
+              "file": "8rcw-assembly1_seed54_sample0.cif",
+              "bisy_rmsd": 0.546,
+              "com_dist": 0.462,
+              "clash_2A": 0,
+              "prot_plddt": 96.84,
+              "ranking_score": 0.96,
+              "iptm": 0.96,
+              "ptm": 0.97
+            },
+            {
+              "file": "8rcw-assembly1_seed54_sample1.cif",
+              "bisy_rmsd": 0.544,
+              "com_dist": 0.434,
+              "clash_2A": 0,
+              "prot_plddt": 96.75,
+              "ranking_score": 0.96,
+              "iptm": 0.96,
+              "ptm": 0.97
+            },
+            {
+              "file": "8rcw-assembly1_seed54_sample2.cif",
+              "bisy_rmsd": 0.557,
+              "com_dist": 0.439,
+              "clash_2A": 0,
+              "prot_plddt": 96.8,
+              "ranking_score": 0.96,
+              "iptm": 0.96,
+              "ptm": 0.97
+            },
+            {
+              "file": "8rcw-assembly1_seed54_sample3.cif",
+              "bisy_rmsd": 0.602,
+              "com_dist": 0.495,
+              "clash_2A": 0,
+              "prot_plddt": 96.53,
+              "ranking_score": 0.96,
+              "iptm": 0.96,
+              "ptm": 0.96
+            },
+            {
+              "file": "8rcw-assembly1_seed54_sample4.cif",
+              "bisy_rmsd": 0.749,
+              "com_dist": 0.639,
+              "clash_2A": 0,
+              "prot_plddt": 97.17,
+              "ranking_score": 0.96,
+              "iptm": 0.96,
+              "ptm": 0.97
+            },
+            {
+              "file": "8rcw-assembly1_seed55_sample0.cif",
+              "bisy_rmsd": 0.46,
+              "com_dist": 0.398,
+              "clash_2A": 0,
+              "prot_plddt": 96.55,
+              "ranking_score": 0.96,
+              "iptm": 0.96,
+              "ptm": 0.96
+            },
+            {
+              "file": "8rcw-assembly1_seed55_sample1.cif",
+              "bisy_rmsd": 0.745,
+              "com_dist": 0.671,
+              "clash_2A": 0,
+              "prot_plddt": 96.89,
+              "ranking_score": 0.96,
+              "iptm": 0.96,
+              "ptm": 0.97
+            },
+            {
+              "file": "8rcw-assembly1_seed55_sample2.cif",
+              "bisy_rmsd": 0.925,
+              "com_dist": 0.799,
+              "clash_2A": 0,
+              "prot_plddt": 96.7,
+              "ranking_score": 0.95,
+              "iptm": 0.94,
+              "ptm": 0.96
+            },
+            {
+              "file": "8rcw-assembly1_seed55_sample3.cif",
+              "bisy_rmsd": 0.586,
+              "com_dist": 0.384,
+              "clash_2A": 0,
+              "prot_plddt": 96.74,
+              "ranking_score": 0.97,
+              "iptm": 0.97,
+              "ptm": 0.97
+            },
+            {
+              "file": "8rcw-assembly1_seed55_sample4.cif",
+              "bisy_rmsd": 0.454,
+              "com_dist": 0.338,
+              "clash_2A": 0,
+              "prot_plddt": 96.44,
+              "ranking_score": 0.96,
+              "iptm": 0.96,
+              "ptm": 0.96
+            }
+          ]
+        },
+        "m2_temp400_b145": {
+          "n_samples": 30,
+          "top1_by_ranking_score": {
+            "file": "8rcw-assembly1_seed51_sample4.cif",
+            "bisy_rmsd": 0.451,
+            "com_dist": 0.17,
+            "clash_2A": 0,
+            "prot_plddt": 96.62,
+            "ranking_score": 0.97,
+            "iptm": 0.97,
+            "ptm": 0.97
+          },
+          "top1_by_iptm": {
+            "file": "8rcw-assembly1_seed51_sample4.cif",
+            "bisy_rmsd": 0.451,
+            "com_dist": 0.17,
+            "clash_2A": 0,
+            "prot_plddt": 96.62,
+            "ranking_score": 0.97,
+            "iptm": 0.97,
+            "ptm": 0.97
+          },
+          "top1_rk_preserves_true_pocket_2A": true,
+          "top1_iptm_preserves_true_pocket_2A": true,
+          "in_pocket_2A_n": 30,
+          "near_pocket_5A_n": 30,
+          "off_pocket_5A_n": 0,
+          "min_bisy_rmsd": 0.451,
+          "median_bisy_rmsd": 0.925,
+          "clash_rate_2A_pct": 0.0,
+          "in_pocket_mean_rk": 0.9493,
+          "in_pocket_mean_iptm": 0.945,
+          "off_pocket_max_rk": null,
+          "off_pocket_max_iptm": null,
+          "off_pocket_fp_iptm_ge_080_n": 0,
+          "off_pocket_fp_beats_true_rk_n": 0,
+          "samples": [
+            {
+              "file": "8rcw-assembly1_seed50_sample0.cif",
+              "bisy_rmsd": 0.696,
+              "com_dist": 0.532,
+              "clash_2A": 0,
+              "prot_plddt": 96.38,
+              "ranking_score": 0.96,
+              "iptm": 0.96,
+              "ptm": 0.96
+            },
+            {
+              "file": "8rcw-assembly1_seed50_sample1.cif",
+              "bisy_rmsd": 0.617,
+              "com_dist": 0.482,
+              "clash_2A": 0,
+              "prot_plddt": 96.25,
+              "ranking_score": 0.96,
+              "iptm": 0.96,
+              "ptm": 0.96
+            },
+            {
+              "file": "8rcw-assembly1_seed50_sample2.cif",
+              "bisy_rmsd": 1.344,
+              "com_dist": 0.634,
+              "clash_2A": 0,
+              "prot_plddt": 96.98,
+              "ranking_score": 0.95,
+              "iptm": 0.95,
+              "ptm": 0.97
+            },
+            {
+              "file": "8rcw-assembly1_seed50_sample3.cif",
+              "bisy_rmsd": 1.493,
+              "com_dist": 0.906,
+              "clash_2A": 0,
+              "prot_plddt": 96.51,
+              "ranking_score": 0.95,
+              "iptm": 0.95,
+              "ptm": 0.96
+            },
+            {
+              "file": "8rcw-assembly1_seed50_sample4.cif",
+              "bisy_rmsd": 1.024,
+              "com_dist": 0.963,
+              "clash_2A": 0,
+              "prot_plddt": 96.56,
+              "ranking_score": 0.96,
+              "iptm": 0.95,
+              "ptm": 0.96
+            },
+            {
+              "file": "8rcw-assembly1_seed51_sample0.cif",
+              "bisy_rmsd": 1.317,
+              "com_dist": 0.929,
+              "clash_2A": 0,
+              "prot_plddt": 96.77,
+              "ranking_score": 0.92,
+              "iptm": 0.91,
+              "ptm": 0.96
+            },
+            {
+              "file": "8rcw-assembly1_seed51_sample1.cif",
+              "bisy_rmsd": 1.317,
+              "com_dist": 1.076,
+              "clash_2A": 0,
+              "prot_plddt": 96.79,
+              "ranking_score": 0.94,
+              "iptm": 0.94,
+              "ptm": 0.96
+            },
+            {
+              "file": "8rcw-assembly1_seed51_sample2.cif",
+              "bisy_rmsd": 0.936,
+              "com_dist": 0.796,
+              "clash_2A": 0,
+              "prot_plddt": 97.02,
+              "ranking_score": 0.95,
+              "iptm": 0.95,
+              "ptm": 0.97
+            },
+            {
+              "file": "8rcw-assembly1_seed51_sample3.cif",
+              "bisy_rmsd": 0.824,
+              "com_dist": 0.629,
+              "clash_2A": 0,
+              "prot_plddt": 96.36,
+              "ranking_score": 0.96,
+              "iptm": 0.95,
+              "ptm": 0.96
+            },
+            {
+              "file": "8rcw-assembly1_seed51_sample4.cif",
+              "bisy_rmsd": 0.451,
+              "com_dist": 0.17,
+              "clash_2A": 0,
+              "prot_plddt": 96.62,
+              "ranking_score": 0.97,
+              "iptm": 0.97,
+              "ptm": 0.97
+            },
+            {
+              "file": "8rcw-assembly1_seed52_sample0.cif",
+              "bisy_rmsd": 1.119,
+              "com_dist": 0.966,
+              "clash_2A": 0,
+              "prot_plddt": 96.36,
+              "ranking_score": 0.94,
+              "iptm": 0.94,
+              "ptm": 0.96
+            },
+            {
+              "file": "8rcw-assembly1_seed52_sample1.cif",
+              "bisy_rmsd": 1.775,
+              "com_dist": 1.44,
+              "clash_2A": 0,
+              "prot_plddt": 96.8,
+              "ranking_score": 0.92,
+              "iptm": 0.91,
+              "ptm": 0.96
+            },
+            {
+              "file": "8rcw-assembly1_seed52_sample2.cif",
+              "bisy_rmsd": 0.996,
+              "com_dist": 0.846,
+              "clash_2A": 0,
+              "prot_plddt": 96.33,
+              "ranking_score": 0.95,
+              "iptm": 0.95,
+              "ptm": 0.96
+            },
+            {
+              "file": "8rcw-assembly1_seed52_sample3.cif",
+              "bisy_rmsd": 0.807,
+              "com_dist": 0.547,
+              "clash_2A": 0,
+              "prot_plddt": 96.32,
+              "ranking_score": 0.95,
+              "iptm": 0.94,
+              "ptm": 0.96
+            },
+            {
+              "file": "8rcw-assembly1_seed52_sample4.cif",
+              "bisy_rmsd": 0.75,
+              "com_dist": 0.595,
+              "clash_2A": 0,
+              "prot_plddt": 96.88,
+              "ranking_score": 0.95,
+              "iptm": 0.95,
+              "ptm": 0.97
+            },
+            {
+              "file": "8rcw-assembly1_seed53_sample0.cif",
+              "bisy_rmsd": 0.76,
+              "com_dist": 0.497,
+              "clash_2A": 0,
+              "prot_plddt": 96.47,
+              "ranking_score": 0.96,
+              "iptm": 0.95,
+              "ptm": 0.96
+            },
+            {
+              "file": "8rcw-assembly1_seed53_sample1.cif",
+              "bisy_rmsd": 0.725,
+              "com_dist": 0.546,
+              "clash_2A": 0,
+              "prot_plddt": 96.19,
+              "ranking_score": 0.95,
+              "iptm": 0.95,
+              "ptm": 0.96
+            },
+            {
+              "file": "8rcw-assembly1_seed53_sample2.cif",
+              "bisy_rmsd": 0.746,
+              "com_dist": 0.629,
+              "clash_2A": 0,
+              "prot_plddt": 96.24,
+              "ranking_score": 0.96,
+              "iptm": 0.95,
+              "ptm": 0.96
+            },
+            {
+              "file": "8rcw-assembly1_seed53_sample3.cif",
+              "bisy_rmsd": 1.204,
+              "com_dist": 0.831,
+              "clash_2A": 0,
+              "prot_plddt": 96.67,
+              "ranking_score": 0.94,
+              "iptm": 0.93,
+              "ptm": 0.96
+            },
+            {
+              "file": "8rcw-assembly1_seed53_sample4.cif",
+              "bisy_rmsd": 0.952,
+              "com_dist": 0.626,
+              "clash_2A": 0,
+              "prot_plddt": 96.6,
+              "ranking_score": 0.94,
+              "iptm": 0.93,
+              "ptm": 0.96
+            },
+            {
+              "file": "8rcw-assembly1_seed54_sample0.cif",
+              "bisy_rmsd": 0.915,
+              "com_dist": 0.805,
+              "clash_2A": 0,
+              "prot_plddt": 96.68,
+              "ranking_score": 0.96,
+              "iptm": 0.95,
+              "ptm": 0.96
+            },
+            {
+              "file": "8rcw-assembly1_seed54_sample1.cif",
+              "bisy_rmsd": 0.99,
+              "com_dist": 0.858,
+              "clash_2A": 0,
+              "prot_plddt": 96.54,
+              "ranking_score": 0.94,
+              "iptm": 0.94,
+              "ptm": 0.96
+            },
+            {
+              "file": "8rcw-assembly1_seed54_sample2.cif",
+              "bisy_rmsd": 0.848,
+              "com_dist": 0.67,
+              "clash_2A": 0,
+              "prot_plddt": 96.4,
+              "ranking_score": 0.95,
+              "iptm": 0.95,
+              "ptm": 0.96
+            },
+            {
+              "file": "8rcw-assembly1_seed54_sample3.cif",
+              "bisy_rmsd": 0.687,
+              "com_dist": 0.6,
+              "clash_2A": 0,
+              "prot_plddt": 96.52,
+              "ranking_score": 0.96,
+              "iptm": 0.96,
+              "ptm": 0.96
+            },
+            {
+              "file": "8rcw-assembly1_seed54_sample4.cif",
+              "bisy_rmsd": 1.09,
+              "com_dist": 0.958,
+              "clash_2A": 0,
+              "prot_plddt": 97.19,
+              "ranking_score": 0.95,
+              "iptm": 0.95,
+              "ptm": 0.97
+            },
+            {
+              "file": "8rcw-assembly1_seed55_sample0.cif",
+              "bisy_rmsd": 0.628,
+              "com_dist": 0.45,
+              "clash_2A": 0,
+              "prot_plddt": 96.5,
+              "ranking_score": 0.96,
+              "iptm": 0.95,
+              "ptm": 0.96
+            },
+            {
+              "file": "8rcw-assembly1_seed55_sample1.cif",
+              "bisy_rmsd": 1.392,
+              "com_dist": 1.212,
+              "clash_2A": 0,
+              "prot_plddt": 97.02,
+              "ranking_score": 0.94,
+              "iptm": 0.93,
+              "ptm": 0.97
+            },
+            {
+              "file": "8rcw-assembly1_seed55_sample2.cif",
+              "bisy_rmsd": 1.666,
+              "com_dist": 1.378,
+              "clash_2A": 0,
+              "prot_plddt": 96.75,
+              "ranking_score": 0.93,
+              "iptm": 0.92,
+              "ptm": 0.96
+            },
+            {
+              "file": "8rcw-assembly1_seed55_sample3.cif",
+              "bisy_rmsd": 0.595,
+              "com_dist": 0.419,
+              "clash_2A": 0,
+              "prot_plddt": 96.67,
+              "ranking_score": 0.95,
+              "iptm": 0.95,
+              "ptm": 0.96
+            },
+            {
+              "file": "8rcw-assembly1_seed55_sample4.cif",
+              "bisy_rmsd": 0.663,
+              "com_dist": 0.476,
+              "clash_2A": 0,
+              "prot_plddt": 96.4,
+              "ranking_score": 0.96,
+              "iptm": 0.96,
+              "ptm": 0.96
+            }
+          ]
+        }
+      }
+    },
+    "8u8k-assembly1": {
+      "release_date": "2024-03-27",
+      "ccd": "W8U",
+      "tokens": 384,
+      "arms": {
+        "unsteered": {
+          "n_samples": 30,
+          "top1_by_ranking_score": {
+            "file": "8u8k-assembly1_seed50_sample0.cif",
+            "bisy_rmsd": 0.621,
+            "com_dist": 0.489,
+            "clash_2A": 0,
+            "prot_plddt": 96.17,
+            "ranking_score": 0.98,
+            "iptm": 0.98,
+            "ptm": 0.97
+          },
+          "top1_by_iptm": {
+            "file": "8u8k-assembly1_seed50_sample0.cif",
+            "bisy_rmsd": 0.621,
+            "com_dist": 0.489,
+            "clash_2A": 0,
+            "prot_plddt": 96.17,
+            "ranking_score": 0.98,
+            "iptm": 0.98,
+            "ptm": 0.97
+          },
+          "top1_rk_preserves_true_pocket_2A": true,
+          "top1_iptm_preserves_true_pocket_2A": true,
+          "in_pocket_2A_n": 30,
+          "near_pocket_5A_n": 30,
+          "off_pocket_5A_n": 0,
+          "min_bisy_rmsd": 0.437,
+          "median_bisy_rmsd": 0.68,
+          "clash_rate_2A_pct": 0.0,
+          "in_pocket_mean_rk": 0.9773,
+          "in_pocket_mean_iptm": 0.9787,
+          "off_pocket_max_rk": null,
+          "off_pocket_max_iptm": null,
+          "off_pocket_fp_iptm_ge_080_n": 0,
+          "off_pocket_fp_beats_true_rk_n": 0,
+          "samples": [
+            {
+              "file": "8u8k-assembly1_seed50_sample0.cif",
+              "bisy_rmsd": 0.621,
+              "com_dist": 0.489,
+              "clash_2A": 0,
+              "prot_plddt": 96.17,
+              "ranking_score": 0.98,
+              "iptm": 0.98,
+              "ptm": 0.97
+            },
+            {
+              "file": "8u8k-assembly1_seed50_sample1.cif",
+              "bisy_rmsd": 0.674,
+              "com_dist": 0.547,
+              "clash_2A": 0,
+              "prot_plddt": 95.37,
+              "ranking_score": 0.98,
+              "iptm": 0.98,
+              "ptm": 0.96
+            },
+            {
+              "file": "8u8k-assembly1_seed50_sample2.cif",
+              "bisy_rmsd": 0.53,
+              "com_dist": 0.338,
+              "clash_2A": 0,
+              "prot_plddt": 95.92,
+              "ranking_score": 0.98,
+              "iptm": 0.98,
+              "ptm": 0.97
+            },
+            {
+              "file": "8u8k-assembly1_seed50_sample3.cif",
+              "bisy_rmsd": 0.478,
+              "com_dist": 0.356,
+              "clash_2A": 0,
+              "prot_plddt": 95.52,
+              "ranking_score": 0.98,
+              "iptm": 0.98,
+              "ptm": 0.96
+            },
+            {
+              "file": "8u8k-assembly1_seed50_sample4.cif",
+              "bisy_rmsd": 1.468,
+              "com_dist": 0.512,
+              "clash_2A": 0,
+              "prot_plddt": 95.81,
+              "ranking_score": 0.97,
+              "iptm": 0.97,
+              "ptm": 0.96
+            },
+            {
+              "file": "8u8k-assembly1_seed51_sample0.cif",
+              "bisy_rmsd": 0.618,
+              "com_dist": 0.445,
+              "clash_2A": 0,
+              "prot_plddt": 95.92,
+              "ranking_score": 0.98,
+              "iptm": 0.98,
+              "ptm": 0.96
+            },
+            {
+              "file": "8u8k-assembly1_seed51_sample1.cif",
+              "bisy_rmsd": 0.615,
+              "com_dist": 0.494,
+              "clash_2A": 0,
+              "prot_plddt": 96.02,
+              "ranking_score": 0.97,
+              "iptm": 0.98,
+              "ptm": 0.96
+            },
+            {
+              "file": "8u8k-assembly1_seed51_sample2.cif",
+              "bisy_rmsd": 0.612,
+              "com_dist": 0.497,
+              "clash_2A": 0,
+              "prot_plddt": 95.5,
+              "ranking_score": 0.97,
+              "iptm": 0.98,
+              "ptm": 0.96
+            },
+            {
+              "file": "8u8k-assembly1_seed51_sample3.cif",
+              "bisy_rmsd": 1.452,
+              "com_dist": 0.488,
+              "clash_2A": 0,
+              "prot_plddt": 95.67,
+              "ranking_score": 0.97,
+              "iptm": 0.97,
+              "ptm": 0.96
+            },
+            {
+              "file": "8u8k-assembly1_seed51_sample4.cif",
+              "bisy_rmsd": 0.565,
+              "com_dist": 0.407,
+              "clash_2A": 0,
+              "prot_plddt": 95.63,
+              "ranking_score": 0.98,
+              "iptm": 0.98,
+              "ptm": 0.96
+            },
+            {
+              "file": "8u8k-assembly1_seed52_sample0.cif",
+              "bisy_rmsd": 0.726,
+              "com_dist": 0.532,
+              "clash_2A": 0,
+              "prot_plddt": 95.98,
+              "ranking_score": 0.98,
+              "iptm": 0.98,
+              "ptm": 0.96
+            },
+            {
+              "file": "8u8k-assembly1_seed52_sample1.cif",
+              "bisy_rmsd": 1.433,
+              "com_dist": 0.43,
+              "clash_2A": 0,
+              "prot_plddt": 96.11,
+              "ranking_score": 0.97,
+              "iptm": 0.97,
+              "ptm": 0.96
+            },
+            {
+              "file": "8u8k-assembly1_seed52_sample2.cif",
+              "bisy_rmsd": 1.492,
+              "com_dist": 0.423,
+              "clash_2A": 0,
+              "prot_plddt": 95.88,
+              "ranking_score": 0.97,
+              "iptm": 0.97,
+              "ptm": 0.96
+            },
+            {
+              "file": "8u8k-assembly1_seed52_sample3.cif",
+              "bisy_rmsd": 0.796,
+              "com_dist": 0.682,
+              "clash_2A": 0,
+              "prot_plddt": 95.72,
+              "ranking_score": 0.97,
+              "iptm": 0.98,
+              "ptm": 0.96
+            },
+            {
+              "file": "8u8k-assembly1_seed52_sample4.cif",
+              "bisy_rmsd": 0.637,
+              "com_dist": 0.494,
+              "clash_2A": 0,
+              "prot_plddt": 95.37,
+              "ranking_score": 0.98,
+              "iptm": 0.98,
+              "ptm": 0.96
+            },
+            {
+              "file": "8u8k-assembly1_seed53_sample0.cif",
+              "bisy_rmsd": 0.777,
+              "com_dist": 0.66,
+              "clash_2A": 0,
+              "prot_plddt": 95.66,
+              "ranking_score": 0.98,
+              "iptm": 0.98,
+              "ptm": 0.96
+            },
+            {
+              "file": "8u8k-assembly1_seed53_sample1.cif",
+              "bisy_rmsd": 0.696,
+              "com_dist": 0.572,
+              "clash_2A": 0,
+              "prot_plddt": 95.49,
+              "ranking_score": 0.98,
+              "iptm": 0.98,
+              "ptm": 0.96
+            },
+            {
+              "file": "8u8k-assembly1_seed53_sample2.cif",
+              "bisy_rmsd": 0.491,
+              "com_dist": 0.329,
+              "clash_2A": 0,
+              "prot_plddt": 95.82,
+              "ranking_score": 0.98,
+              "iptm": 0.98,
+              "ptm": 0.97
+            },
+            {
+              "file": "8u8k-assembly1_seed53_sample3.cif",
+              "bisy_rmsd": 0.679,
+              "com_dist": 0.534,
+              "clash_2A": 0,
+              "prot_plddt": 95.7,
+              "ranking_score": 0.98,
+              "iptm": 0.98,
+              "ptm": 0.96
+            },
+            {
+              "file": "8u8k-assembly1_seed53_sample4.cif",
+              "bisy_rmsd": 0.789,
+              "com_dist": 0.642,
+              "clash_2A": 0,
+              "prot_plddt": 95.74,
+              "ranking_score": 0.98,
+              "iptm": 0.98,
+              "ptm": 0.96
+            },
+            {
+              "file": "8u8k-assembly1_seed54_sample0.cif",
+              "bisy_rmsd": 0.576,
+              "com_dist": 0.384,
+              "clash_2A": 0,
+              "prot_plddt": 95.76,
+              "ranking_score": 0.98,
+              "iptm": 0.98,
+              "ptm": 0.96
+            },
+            {
+              "file": "8u8k-assembly1_seed54_sample1.cif",
+              "bisy_rmsd": 0.437,
+              "com_dist": 0.258,
+              "clash_2A": 0,
+              "prot_plddt": 95.37,
+              "ranking_score": 0.98,
+              "iptm": 0.98,
+              "ptm": 0.96
+            },
+            {
+              "file": "8u8k-assembly1_seed54_sample2.cif",
+              "bisy_rmsd": 0.622,
+              "com_dist": 0.504,
+              "clash_2A": 0,
+              "prot_plddt": 95.64,
+              "ranking_score": 0.98,
+              "iptm": 0.98,
+              "ptm": 0.96
+            },
+            {
+              "file": "8u8k-assembly1_seed54_sample3.cif",
+              "bisy_rmsd": 0.769,
+              "com_dist": 0.661,
+              "clash_2A": 0,
+              "prot_plddt": 95.28,
+              "ranking_score": 0.97,
+              "iptm": 0.98,
+              "ptm": 0.96
+            },
+            {
+              "file": "8u8k-assembly1_seed54_sample4.cif",
+              "bisy_rmsd": 0.86,
+              "com_dist": 0.7,
+              "clash_2A": 0,
+              "prot_plddt": 95.93,
+              "ranking_score": 0.98,
+              "iptm": 0.98,
+              "ptm": 0.96
+            },
+            {
+              "file": "8u8k-assembly1_seed55_sample0.cif",
+              "bisy_rmsd": 1.462,
+              "com_dist": 0.365,
+              "clash_2A": 0,
+              "prot_plddt": 96.1,
+              "ranking_score": 0.98,
+              "iptm": 0.98,
+              "ptm": 0.97
+            },
+            {
+              "file": "8u8k-assembly1_seed55_sample1.cif",
+              "bisy_rmsd": 0.502,
+              "com_dist": 0.344,
+              "clash_2A": 0,
+              "prot_plddt": 96.3,
+              "ranking_score": 0.98,
+              "iptm": 0.98,
+              "ptm": 0.97
+            },
+            {
+              "file": "8u8k-assembly1_seed55_sample2.cif",
+              "bisy_rmsd": 0.681,
+              "com_dist": 0.556,
+              "clash_2A": 0,
+              "prot_plddt": 95.85,
+              "ranking_score": 0.98,
+              "iptm": 0.98,
+              "ptm": 0.97
+            },
+            {
+              "file": "8u8k-assembly1_seed55_sample3.cif",
+              "bisy_rmsd": 0.88,
+              "com_dist": 0.744,
+              "clash_2A": 0,
+              "prot_plddt": 96.36,
+              "ranking_score": 0.98,
+              "iptm": 0.98,
+              "ptm": 0.97
+            },
+            {
+              "file": "8u8k-assembly1_seed55_sample4.cif",
+              "bisy_rmsd": 0.683,
+              "com_dist": 0.613,
+              "clash_2A": 0,
+              "prot_plddt": 96.01,
+              "ranking_score": 0.98,
+              "iptm": 0.98,
+              "ptm": 0.96
+            }
+          ]
+        },
+        "m2_temp250_b80": {
+          "n_samples": 30,
+          "top1_by_ranking_score": {
+            "file": "8u8k-assembly1_seed50_sample1.cif",
+            "bisy_rmsd": 0.79,
+            "com_dist": 0.615,
+            "clash_2A": 0,
+            "prot_plddt": 95.19,
+            "ranking_score": 0.97,
+            "iptm": 0.97,
+            "ptm": 0.96
+          },
+          "top1_by_iptm": {
+            "file": "8u8k-assembly1_seed50_sample0.cif",
+            "bisy_rmsd": 0.638,
+            "com_dist": 0.47,
+            "clash_2A": 0,
+            "prot_plddt": 95.65,
+            "ranking_score": 0.96,
+            "iptm": 0.97,
+            "ptm": 0.96
+          },
+          "top1_rk_preserves_true_pocket_2A": true,
+          "top1_iptm_preserves_true_pocket_2A": true,
+          "in_pocket_2A_n": 30,
+          "near_pocket_5A_n": 30,
+          "off_pocket_5A_n": 0,
+          "min_bisy_rmsd": 0.47,
+          "median_bisy_rmsd": 0.77,
+          "clash_rate_2A_pct": 0.0,
+          "in_pocket_mean_rk": 0.9637,
+          "in_pocket_mean_iptm": 0.964,
+          "off_pocket_max_rk": null,
+          "off_pocket_max_iptm": null,
+          "off_pocket_fp_iptm_ge_080_n": 0,
+          "off_pocket_fp_beats_true_rk_n": 0,
+          "samples": [
+            {
+              "file": "8u8k-assembly1_seed50_sample0.cif",
+              "bisy_rmsd": 0.638,
+              "com_dist": 0.47,
+              "clash_2A": 0,
+              "prot_plddt": 95.65,
+              "ranking_score": 0.96,
+              "iptm": 0.97,
+              "ptm": 0.96
+            },
+            {
+              "file": "8u8k-assembly1_seed50_sample1.cif",
+              "bisy_rmsd": 0.79,
+              "com_dist": 0.615,
+              "clash_2A": 0,
+              "prot_plddt": 95.19,
+              "ranking_score": 0.97,
+              "iptm": 0.97,
+              "ptm": 0.96
+            },
+            {
+              "file": "8u8k-assembly1_seed50_sample2.cif",
+              "bisy_rmsd": 0.52,
+              "com_dist": 0.256,
+              "clash_2A": 0,
+              "prot_plddt": 95.8,
+              "ranking_score": 0.97,
+              "iptm": 0.97,
+              "ptm": 0.96
+            },
+            {
+              "file": "8u8k-assembly1_seed50_sample3.cif",
+              "bisy_rmsd": 0.651,
+              "com_dist": 0.491,
+              "clash_2A": 0,
+              "prot_plddt": 95.43,
+              "ranking_score": 0.97,
+              "iptm": 0.97,
+              "ptm": 0.96
+            },
+            {
+              "file": "8u8k-assembly1_seed50_sample4.cif",
+              "bisy_rmsd": 1.511,
+              "com_dist": 0.584,
+              "clash_2A": 0,
+              "prot_plddt": 95.69,
+              "ranking_score": 0.96,
+              "iptm": 0.96,
+              "ptm": 0.96
+            },
+            {
+              "file": "8u8k-assembly1_seed51_sample0.cif",
+              "bisy_rmsd": 0.69,
+              "com_dist": 0.522,
+              "clash_2A": 0,
+              "prot_plddt": 95.83,
+              "ranking_score": 0.97,
+              "iptm": 0.97,
+              "ptm": 0.96
+            },
+            {
+              "file": "8u8k-assembly1_seed51_sample1.cif",
+              "bisy_rmsd": 1.411,
+              "com_dist": 0.408,
+              "clash_2A": 0,
+              "prot_plddt": 95.87,
+              "ranking_score": 0.96,
+              "iptm": 0.96,
+              "ptm": 0.96
+            },
+            {
+              "file": "8u8k-assembly1_seed51_sample2.cif",
+              "bisy_rmsd": 0.726,
+              "com_dist": 0.55,
+              "clash_2A": 0,
+              "prot_plddt": 95.43,
+              "ranking_score": 0.97,
+              "iptm": 0.97,
+              "ptm": 0.96
+            },
+            {
+              "file": "8u8k-assembly1_seed51_sample3.cif",
+              "bisy_rmsd": 1.494,
+              "com_dist": 0.526,
+              "clash_2A": 0,
+              "prot_plddt": 95.58,
+              "ranking_score": 0.96,
+              "iptm": 0.96,
+              "ptm": 0.96
+            },
+            {
+              "file": "8u8k-assembly1_seed51_sample4.cif",
+              "bisy_rmsd": 0.56,
+              "com_dist": 0.337,
+              "clash_2A": 0,
+              "prot_plddt": 95.77,
+              "ranking_score": 0.97,
+              "iptm": 0.97,
+              "ptm": 0.96
+            },
+            {
+              "file": "8u8k-assembly1_seed52_sample0.cif",
+              "bisy_rmsd": 0.86,
+              "com_dist": 0.686,
+              "clash_2A": 0,
+              "prot_plddt": 95.8,
+              "ranking_score": 0.96,
+              "iptm": 0.96,
+              "ptm": 0.96
+            },
+            {
+              "file": "8u8k-assembly1_seed52_sample1.cif",
+              "bisy_rmsd": 1.444,
+              "com_dist": 0.423,
+              "clash_2A": 0,
+              "prot_plddt": 95.95,
+              "ranking_score": 0.96,
+              "iptm": 0.96,
+              "ptm": 0.96
+            },
+            {
+              "file": "8u8k-assembly1_seed52_sample2.cif",
+              "bisy_rmsd": 0.548,
+              "com_dist": 0.358,
+              "clash_2A": 0,
+              "prot_plddt": 95.33,
+              "ranking_score": 0.96,
+              "iptm": 0.96,
+              "ptm": 0.96
+            },
+            {
+              "file": "8u8k-assembly1_seed52_sample3.cif",
+              "bisy_rmsd": 1.521,
+              "com_dist": 0.636,
+              "clash_2A": 0,
+              "prot_plddt": 95.56,
+              "ranking_score": 0.96,
+              "iptm": 0.96,
+              "ptm": 0.96
+            },
+            {
+              "file": "8u8k-assembly1_seed52_sample4.cif",
+              "bisy_rmsd": 1.502,
+              "com_dist": 0.572,
+              "clash_2A": 0,
+              "prot_plddt": 95.05,
+              "ranking_score": 0.96,
+              "iptm": 0.96,
+              "ptm": 0.96
+            },
+            {
+              "file": "8u8k-assembly1_seed53_sample0.cif",
+              "bisy_rmsd": 0.856,
+              "com_dist": 0.717,
+              "clash_2A": 0,
+              "prot_plddt": 95.52,
+              "ranking_score": 0.96,
+              "iptm": 0.96,
+              "ptm": 0.96
+            },
+            {
+              "file": "8u8k-assembly1_seed53_sample1.cif",
+              "bisy_rmsd": 1.405,
+              "com_dist": 0.31,
+              "clash_2A": 0,
+              "prot_plddt": 95.34,
+              "ranking_score": 0.96,
+              "iptm": 0.96,
+              "ptm": 0.96
+            },
+            {
+              "file": "8u8k-assembly1_seed53_sample2.cif",
+              "bisy_rmsd": 0.481,
+              "com_dist": 0.287,
+              "clash_2A": 0,
+              "prot_plddt": 95.87,
+              "ranking_score": 0.97,
+              "iptm": 0.97,
+              "ptm": 0.96
+            },
+            {
+              "file": "8u8k-assembly1_seed53_sample3.cif",
+              "bisy_rmsd": 0.817,
+              "com_dist": 0.555,
+              "clash_2A": 0,
+              "prot_plddt": 95.46,
+              "ranking_score": 0.97,
+              "iptm": 0.97,
+              "ptm": 0.96
+            },
+            {
+              "file": "8u8k-assembly1_seed53_sample4.cif",
+              "bisy_rmsd": 0.751,
+              "com_dist": 0.617,
+              "clash_2A": 0,
+              "prot_plddt": 95.6,
+              "ranking_score": 0.96,
+              "iptm": 0.96,
+              "ptm": 0.96
+            },
+            {
+              "file": "8u8k-assembly1_seed54_sample0.cif",
+              "bisy_rmsd": 0.581,
+              "com_dist": 0.387,
+              "clash_2A": 0,
+              "prot_plddt": 95.42,
+              "ranking_score": 0.97,
+              "iptm": 0.97,
+              "ptm": 0.96
+            },
+            {
+              "file": "8u8k-assembly1_seed54_sample1.cif",
+              "bisy_rmsd": 0.47,
+              "com_dist": 0.292,
+              "clash_2A": 0,
+              "prot_plddt": 95.3,
+              "ranking_score": 0.96,
+              "iptm": 0.96,
+              "ptm": 0.96
+            },
+            {
+              "file": "8u8k-assembly1_seed54_sample2.cif",
+              "bisy_rmsd": 0.721,
+              "com_dist": 0.544,
+              "clash_2A": 0,
+              "prot_plddt": 95.49,
+              "ranking_score": 0.97,
+              "iptm": 0.97,
+              "ptm": 0.96
+            },
+            {
+              "file": "8u8k-assembly1_seed54_sample3.cif",
+              "bisy_rmsd": 0.844,
+              "com_dist": 0.679,
+              "clash_2A": 0,
+              "prot_plddt": 95.16,
+              "ranking_score": 0.96,
+              "iptm": 0.96,
+              "ptm": 0.96
+            },
+            {
+              "file": "8u8k-assembly1_seed54_sample4.cif",
+              "bisy_rmsd": 1.103,
+              "com_dist": 0.809,
+              "clash_2A": 0,
+              "prot_plddt": 95.53,
+              "ranking_score": 0.97,
+              "iptm": 0.97,
+              "ptm": 0.96
+            },
+            {
+              "file": "8u8k-assembly1_seed55_sample0.cif",
+              "bisy_rmsd": 1.491,
+              "com_dist": 0.395,
+              "clash_2A": 0,
+              "prot_plddt": 95.65,
+              "ranking_score": 0.96,
+              "iptm": 0.96,
+              "ptm": 0.96
+            },
+            {
+              "file": "8u8k-assembly1_seed55_sample1.cif",
+              "bisy_rmsd": 0.553,
+              "com_dist": 0.363,
+              "clash_2A": 0,
+              "prot_plddt": 95.89,
+              "ranking_score": 0.96,
+              "iptm": 0.96,
+              "ptm": 0.96
+            },
+            {
+              "file": "8u8k-assembly1_seed55_sample2.cif",
+              "bisy_rmsd": 0.6,
+              "com_dist": 0.425,
+              "clash_2A": 0,
+              "prot_plddt": 95.52,
+              "ranking_score": 0.96,
+              "iptm": 0.96,
+              "ptm": 0.96
+            },
+            {
+              "file": "8u8k-assembly1_seed55_sample3.cif",
+              "bisy_rmsd": 1.177,
+              "com_dist": 0.85,
+              "clash_2A": 0,
+              "prot_plddt": 95.85,
+              "ranking_score": 0.96,
+              "iptm": 0.96,
+              "ptm": 0.96
+            },
+            {
+              "file": "8u8k-assembly1_seed55_sample4.cif",
+              "bisy_rmsd": 0.647,
+              "com_dist": 0.518,
+              "clash_2A": 0,
+              "prot_plddt": 95.63,
+              "ranking_score": 0.96,
+              "iptm": 0.96,
+              "ptm": 0.96
+            }
+          ]
+        },
+        "m2_temp400_b145": {
+          "n_samples": 30,
+          "top1_by_ranking_score": {
+            "file": "8u8k-assembly1_seed50_sample2.cif",
+            "bisy_rmsd": 0.754,
+            "com_dist": 0.352,
+            "clash_2A": 0,
+            "prot_plddt": 95.85,
+            "ranking_score": 0.96,
+            "iptm": 0.96,
+            "ptm": 0.96
+          },
+          "top1_by_iptm": {
+            "file": "8u8k-assembly1_seed53_sample3.cif",
+            "bisy_rmsd": 0.837,
+            "com_dist": 0.702,
+            "clash_2A": 0,
+            "prot_plddt": 95.31,
+            "ranking_score": 0.96,
+            "iptm": 0.97,
+            "ptm": 0.96
+          },
+          "top1_rk_preserves_true_pocket_2A": true,
+          "top1_iptm_preserves_true_pocket_2A": true,
+          "in_pocket_2A_n": 30,
+          "near_pocket_5A_n": 30,
+          "off_pocket_5A_n": 0,
+          "min_bisy_rmsd": 0.576,
+          "median_bisy_rmsd": 0.933,
+          "clash_rate_2A_pct": 0.0,
+          "in_pocket_mean_rk": 0.9543,
+          "in_pocket_mean_iptm": 0.9537,
+          "off_pocket_max_rk": null,
+          "off_pocket_max_iptm": null,
+          "off_pocket_fp_iptm_ge_080_n": 0,
+          "off_pocket_fp_beats_true_rk_n": 0,
+          "samples": [
+            {
+              "file": "8u8k-assembly1_seed50_sample0.cif",
+              "bisy_rmsd": 0.677,
+              "com_dist": 0.467,
+              "clash_2A": 0,
+              "prot_plddt": 95.83,
+              "ranking_score": 0.95,
+              "iptm": 0.94,
+              "ptm": 0.96
+            },
+            {
+              "file": "8u8k-assembly1_seed50_sample1.cif",
+              "bisy_rmsd": 0.844,
+              "com_dist": 0.729,
+              "clash_2A": 0,
+              "prot_plddt": 95.3,
+              "ranking_score": 0.95,
+              "iptm": 0.95,
+              "ptm": 0.96
+            },
+            {
+              "file": "8u8k-assembly1_seed50_sample2.cif",
+              "bisy_rmsd": 0.754,
+              "com_dist": 0.352,
+              "clash_2A": 0,
+              "prot_plddt": 95.85,
+              "ranking_score": 0.96,
+              "iptm": 0.96,
+              "ptm": 0.96
+            },
+            {
+              "file": "8u8k-assembly1_seed50_sample3.cif",
+              "bisy_rmsd": 0.761,
+              "com_dist": 0.669,
+              "clash_2A": 0,
+              "prot_plddt": 95.69,
+              "ranking_score": 0.96,
+              "iptm": 0.96,
+              "ptm": 0.96
+            },
+            {
+              "file": "8u8k-assembly1_seed50_sample4.cif",
+              "bisy_rmsd": 1.696,
+              "com_dist": 0.844,
+              "clash_2A": 0,
+              "prot_plddt": 95.38,
+              "ranking_score": 0.94,
+              "iptm": 0.94,
+              "ptm": 0.96
+            },
+            {
+              "file": "8u8k-assembly1_seed51_sample0.cif",
+              "bisy_rmsd": 1.584,
+              "com_dist": 0.699,
+              "clash_2A": 0,
+              "prot_plddt": 95.45,
+              "ranking_score": 0.95,
+              "iptm": 0.95,
+              "ptm": 0.96
+            },
+            {
+              "file": "8u8k-assembly1_seed51_sample1.cif",
+              "bisy_rmsd": 1.625,
+              "com_dist": 0.333,
+              "clash_2A": 0,
+              "prot_plddt": 95.37,
+              "ranking_score": 0.96,
+              "iptm": 0.96,
+              "ptm": 0.96
+            },
+            {
+              "file": "8u8k-assembly1_seed51_sample2.cif",
+              "bisy_rmsd": 0.758,
+              "com_dist": 0.62,
+              "clash_2A": 0,
+              "prot_plddt": 95.16,
+              "ranking_score": 0.96,
+              "iptm": 0.96,
+              "ptm": 0.96
+            },
+            {
+              "file": "8u8k-assembly1_seed51_sample3.cif",
+              "bisy_rmsd": 0.913,
+              "com_dist": 0.666,
+              "clash_2A": 0,
+              "prot_plddt": 95.23,
+              "ranking_score": 0.96,
+              "iptm": 0.96,
+              "ptm": 0.96
+            },
+            {
+              "file": "8u8k-assembly1_seed51_sample4.cif",
+              "bisy_rmsd": 0.576,
+              "com_dist": 0.412,
+              "clash_2A": 0,
+              "prot_plddt": 95.35,
+              "ranking_score": 0.96,
+              "iptm": 0.96,
+              "ptm": 0.96
+            },
+            {
+              "file": "8u8k-assembly1_seed52_sample0.cif",
+              "bisy_rmsd": 0.998,
+              "com_dist": 0.849,
+              "clash_2A": 0,
+              "prot_plddt": 95.58,
+              "ranking_score": 0.96,
+              "iptm": 0.95,
+              "ptm": 0.96
+            },
+            {
+              "file": "8u8k-assembly1_seed52_sample1.cif",
+              "bisy_rmsd": 1.458,
+              "com_dist": 0.488,
+              "clash_2A": 0,
+              "prot_plddt": 95.9,
+              "ranking_score": 0.95,
+              "iptm": 0.95,
+              "ptm": 0.96
+            },
+            {
+              "file": "8u8k-assembly1_seed52_sample2.cif",
+              "bisy_rmsd": 0.653,
+              "com_dist": 0.524,
+              "clash_2A": 0,
+              "prot_plddt": 95.25,
+              "ranking_score": 0.96,
+              "iptm": 0.96,
+              "ptm": 0.96
+            },
+            {
+              "file": "8u8k-assembly1_seed52_sample3.cif",
+              "bisy_rmsd": 1.636,
+              "com_dist": 0.93,
+              "clash_2A": 0,
+              "prot_plddt": 95.49,
+              "ranking_score": 0.96,
+              "iptm": 0.96,
+              "ptm": 0.96
+            },
+            {
+              "file": "8u8k-assembly1_seed52_sample4.cif",
+              "bisy_rmsd": 0.931,
+              "com_dist": 0.847,
+              "clash_2A": 0,
+              "prot_plddt": 95.05,
+              "ranking_score": 0.95,
+              "iptm": 0.95,
+              "ptm": 0.96
+            },
+            {
+              "file": "8u8k-assembly1_seed53_sample0.cif",
+              "bisy_rmsd": 1.047,
+              "com_dist": 0.961,
+              "clash_2A": 0,
+              "prot_plddt": 95.07,
+              "ranking_score": 0.96,
+              "iptm": 0.96,
+              "ptm": 0.96
+            },
+            {
+              "file": "8u8k-assembly1_seed53_sample1.cif",
+              "bisy_rmsd": 1.509,
+              "com_dist": 0.565,
+              "clash_2A": 0,
+              "prot_plddt": 95.04,
+              "ranking_score": 0.95,
+              "iptm": 0.95,
+              "ptm": 0.96
+            },
+            {
+              "file": "8u8k-assembly1_seed53_sample2.cif",
+              "bisy_rmsd": 0.59,
+              "com_dist": 0.435,
+              "clash_2A": 0,
+              "prot_plddt": 95.47,
+              "ranking_score": 0.96,
+              "iptm": 0.96,
+              "ptm": 0.96
+            },
+            {
+              "file": "8u8k-assembly1_seed53_sample3.cif",
+              "bisy_rmsd": 0.837,
+              "com_dist": 0.702,
+              "clash_2A": 0,
+              "prot_plddt": 95.31,
+              "ranking_score": 0.96,
+              "iptm": 0.97,
+              "ptm": 0.96
+            },
+            {
+              "file": "8u8k-assembly1_seed53_sample4.cif",
+              "bisy_rmsd": 1.449,
+              "com_dist": 0.49,
+              "clash_2A": 0,
+              "prot_plddt": 95.3,
+              "ranking_score": 0.95,
+              "iptm": 0.95,
+              "ptm": 0.96
+            },
+            {
+              "file": "8u8k-assembly1_seed54_sample0.cif",
+              "bisy_rmsd": 0.723,
+              "com_dist": 0.511,
+              "clash_2A": 0,
+              "prot_plddt": 94.95,
+              "ranking_score": 0.96,
+              "iptm": 0.96,
+              "ptm": 0.96
+            },
+            {
+              "file": "8u8k-assembly1_seed54_sample1.cif",
+              "bisy_rmsd": 0.658,
+              "com_dist": 0.503,
+              "clash_2A": 0,
+              "prot_plddt": 94.81,
+              "ranking_score": 0.95,
+              "iptm": 0.95,
+              "ptm": 0.95
+            },
+            {
+              "file": "8u8k-assembly1_seed54_sample2.cif",
+              "bisy_rmsd": 0.934,
+              "com_dist": 0.775,
+              "clash_2A": 0,
+              "prot_plddt": 95.23,
+              "ranking_score": 0.95,
+              "iptm": 0.95,
+              "ptm": 0.96
+            },
+            {
+              "file": "8u8k-assembly1_seed54_sample3.cif",
+              "bisy_rmsd": 0.878,
+              "com_dist": 0.748,
+              "clash_2A": 0,
+              "prot_plddt": 94.8,
+              "ranking_score": 0.95,
+              "iptm": 0.95,
+              "ptm": 0.95
+            },
+            {
+              "file": "8u8k-assembly1_seed54_sample4.cif",
+              "bisy_rmsd": 1.234,
+              "com_dist": 1.024,
+              "clash_2A": 0,
+              "prot_plddt": 95.15,
+              "ranking_score": 0.95,
+              "iptm": 0.95,
+              "ptm": 0.96
+            },
+            {
+              "file": "8u8k-assembly1_seed55_sample0.cif",
+              "bisy_rmsd": 1.469,
+              "com_dist": 0.261,
+              "clash_2A": 0,
+              "prot_plddt": 95.42,
+              "ranking_score": 0.95,
+              "iptm": 0.95,
+              "ptm": 0.96
+            },
+            {
+              "file": "8u8k-assembly1_seed55_sample1.cif",
+              "bisy_rmsd": 0.891,
+              "com_dist": 0.616,
+              "clash_2A": 0,
+              "prot_plddt": 95.78,
+              "ranking_score": 0.95,
+              "iptm": 0.94,
+              "ptm": 0.96
+            },
+            {
+              "file": "8u8k-assembly1_seed55_sample2.cif",
+              "bisy_rmsd": 1.484,
+              "com_dist": 0.621,
+              "clash_2A": 0,
+              "prot_plddt": 95.24,
+              "ranking_score": 0.95,
+              "iptm": 0.95,
+              "ptm": 0.96
+            },
+            {
+              "file": "8u8k-assembly1_seed55_sample3.cif",
+              "bisy_rmsd": 1.278,
+              "com_dist": 0.848,
+              "clash_2A": 0,
+              "prot_plddt": 95.64,
+              "ranking_score": 0.95,
+              "iptm": 0.95,
+              "ptm": 0.96
+            },
+            {
+              "file": "8u8k-assembly1_seed55_sample4.cif",
+              "bisy_rmsd": 1.681,
+              "com_dist": 0.536,
+              "clash_2A": 0,
+              "prot_plddt": 95.3,
+              "ranking_score": 0.96,
+              "iptm": 0.96,
+              "ptm": 0.96
+            }
+          ]
+        }
+      }
+    }
+  }
+}
