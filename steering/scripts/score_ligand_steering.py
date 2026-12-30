@@ -147,10 +147,11 @@ def parse_predicted_structure(struct_path: Path, ccd: str, lig_atom_names):
     prot_heavy_coords = []
     prot_heavy_res = []
     prot_heavy_chain = []
+    prot_heavy_res_name = []
+    prot_heavy_atom_name = []
     prot_heavy_map = {}
     prot_bf = []
-    lig_bf = []
-    lig_atoms = {}
+    lig_copies = []  # list of (atoms_dict, bf_list) per matching ligand residue
 
     prot_chain_idx = 0
     for ch in model:
@@ -169,37 +170,49 @@ def parse_predicted_structure(struct_path: Path, ccd: str, lig_atom_names):
                     prot_heavy_coords.append(xyz)
                     prot_heavy_res.append(rnum)
                     prot_heavy_chain.append(prot_chain_idx)
+                    prot_heavy_res_name.append(res.name)
+                    prot_heavy_atom_name.append(a.name)
                     prot_heavy_map[(prot_chain_idx, rnum, a.name)] = xyz
-        for res in ch.get_ligands():
-            if res.name == ccd or (not lig_atoms and res.name not in ("HOH", "WAT")):
-                for a in res:
-                    if a.element.name == "H":
-                        continue
-                    lig_atoms[a.name] = np.array([a.pos.x, a.pos.y, a.pos.z], dtype=np.float64)
-                    lig_bf.append(float(a.b_iso))
-        # Also check non-polymer residues in chain (AF3 CIFs sometimes put ligands in their own chain)
-        if not lig_atoms:
-            for res in ch:
-                if res.name == ccd:
-                    for a in res:
-                        if a.element.name == "H":
-                            continue
-                        lig_atoms[a.name] = np.array([a.pos.x, a.pos.y, a.pos.z], dtype=np.float64)
-                        lig_bf.append(float(a.b_iso))
+        seen_res = set()
+        for res in list(ch.get_ligands()) + list(ch):
+            if res.name != ccd:
+                continue
+            rkey = (res.seqid.num, res.seqid.icode, res.subchain)
+            if rkey in seen_res:
+                continue
+            seen_res.add(rkey)
+            atoms_d = {}
+            bfs = []
+            for a in res:
+                if a.element.name == "H":
+                    continue
+                atoms_d[a.name] = np.array([a.pos.x, a.pos.y, a.pos.z], dtype=np.float64)
+                bfs.append(float(a.b_iso))
+            if atoms_d:
+                lig_copies.append((atoms_d, bfs))
 
     lig_coords = None
-    if lig_atoms:
-        # Match by exact atom name; fallback to sorted order if names differ (rare)
-        if all(str(nm) in lig_atoms for nm in lig_atom_names):
-            lig_coords = np.stack([lig_atoms[str(nm)] for nm in lig_atom_names])
-        elif len(lig_atoms) == len(lig_atom_names):
-            lig_coords = np.stack([lig_atoms[k] for k in sorted(lig_atoms.keys())])
+    lig_bf = []
+    expected_names = [str(nm) for nm in lig_atom_names]
+    for atoms_d, bfs in lig_copies:
+        if all(nm in atoms_d for nm in expected_names):
+            lig_coords = np.stack([atoms_d[nm] for nm in expected_names])
+            lig_bf = bfs
+            break
+    if lig_coords is None and lig_copies:
+        print(
+            f"WARNING: ligand {ccd} in {struct_path.name} has mismatched atom names "
+            f"(got {len(lig_copies[0][0])} atoms, expected {len(expected_names)}); skipping ligand.",
+            file=sys.stderr,
+        )
 
     return {
         "ca": ca,
         "prot_heavy_coords": np.stack(prot_heavy_coords) if prot_heavy_coords else np.zeros((0, 3)),
         "prot_heavy_res": np.array(prot_heavy_res, dtype=np.int32),
         "prot_heavy_chain": np.array(prot_heavy_chain, dtype=np.int32),
+        "prot_heavy_res_name": np.array(prot_heavy_res_name, dtype=object),
+        "prot_heavy_atom_name": np.array(prot_heavy_atom_name, dtype=object),
         "prot_heavy_map": prot_heavy_map,
         "prot_plddt": float(np.mean(prot_bf)) if prot_bf else 0.0,
         "lig_plddt": float(np.mean(lig_bf)) if lig_bf else 0.0,
@@ -232,10 +245,12 @@ def extract_ref_heavy_keys(gt_cif_path: Path, ref_chains, canon_seqs):
                     continue
                 coords.append(np.array([a.pos.x, a.pos.y, a.pos.z], dtype=np.float64))
                 keys.append((ci, csid, a.name))
+    if not coords:
+        return np.zeros((0, 3), dtype=np.float64), []
     return np.stack(coords), keys
 
 
-def compute_clashes(prot_coords, prot_res, prot_chain, lig_coords):
+def compute_clashes(prot_coords, prot_res, prot_chain, lig_coords, prot_res_names=None, prot_atom_names=None):
     """Count intermolecular protein<->ligand heavy-atom clashes (<2.0A, <2.2A) and intramolecular protein clashes (<2.0A)."""
     pl_20 = 0
     pl_22 = 0
@@ -246,14 +261,27 @@ def compute_clashes(prot_coords, prot_res, prot_chain, lig_coords):
         pl_20 = int((d_pl < 2.0).sum())
         pl_22 = int((d_pl < 2.2).sum())
 
-    # Intramolecular protein clashes (|d_res| >= 2 on same chain, or inter-chain < 2.0 A)
+    # Intramolecular protein clashes (|d_res| >= 2 on same chain, or inter-chain < 2.0 A),
+    # excluding covalent CYS SG-SG disulfide bridges when residue/atom names are supplied.
     pp_20 = 0
     if len(prot_coords) > 0:
         from scipy.spatial import cKDTree
         tree = cKDTree(prot_coords)
         pairs = tree.query_pairs(r=2.0)
         for i, j in pairs:
+            # query_pairs includes equality. Apply the documented strict cutoff.
+            if np.linalg.norm(prot_coords[i] - prot_coords[j]) >= 2.0:
+                continue
             if prot_chain[i] != prot_chain[j] or abs(int(prot_res[i]) - int(prot_res[j])) >= 2:
+                if (
+                    prot_res_names is not None
+                    and prot_atom_names is not None
+                    and str(prot_res_names[i]) == "CYS"
+                    and str(prot_res_names[j]) == "CYS"
+                    and str(prot_atom_names[i]) == "SG"
+                    and str(prot_atom_names[j]) == "SG"
+                ):
+                    continue
                 pp_20 += 1
     return pl_20, pl_22, min_pl, pp_20
 
@@ -293,9 +321,13 @@ def score_sample(struct_path: Path, gt_npz: dict, ccd: str, autos, ref_heavy_coo
         if key in pred["ca"]:
             P_glob.append(pred["ca"][key])
             Q_glob.append(q)
-    P_glob, Q_glob = np.array(P_glob), np.array(Q_glob)
-    R_glob, t_glob = kabsch_transform(P_glob, Q_glob)
-    holo_ca_rmsd = float(np.sqrt(np.mean(np.sum((P_glob @ R_glob + t_glob - Q_glob) ** 2, axis=1))))
+    if len(P_glob) >= 3:
+        P_glob, Q_glob = np.array(P_glob), np.array(Q_glob)
+        R_glob, t_glob = kabsch_transform(P_glob, Q_glob)
+        holo_ca_rmsd = float(np.sqrt(np.mean(np.sum((P_glob @ R_glob + t_glob - Q_glob) ** 2, axis=1))))
+    else:
+        R_glob, t_glob = np.eye(3, dtype=np.float64), np.zeros(3, dtype=np.float64)
+        holo_ca_rmsd = 99.9
 
     # Optional apo CA RMSD
     apo_ca_rmsd = float("nan")
@@ -313,10 +345,15 @@ def score_sample(struct_path: Path, gt_npz: dict, ccd: str, autos, ref_heavy_coo
 
     # Clashes
     pl_20, pl_22, min_pl, pp_20 = compute_clashes(
-        pred["prot_heavy_coords"], pred["prot_heavy_res"], pred["prot_heavy_chain"], pred["lig_coords"]
+        pred["prot_heavy_coords"],
+        pred["prot_heavy_res"],
+        pred["prot_heavy_chain"],
+        pred["lig_coords"],
+        prot_res_names=pred["prot_heavy_res_name"],
+        prot_atom_names=pred["prot_heavy_atom_name"],
     )
 
-    lig_glob = (pred["lig_coords"] @ R_glob + t_glob) if pred["lig_coords"] is not None else None
+    lig_glob = (pred["lig_coords"] @ R_glob + t_glob) if (pred["lig_coords"] is not None and len(P_glob) >= 3) else None
 
     # Score against every experimental pose
     pose_ids = [str(x) for x in gt_npz["pose_ids"]]
@@ -332,12 +369,16 @@ def score_sample(struct_path: Path, gt_npz: dict, ccd: str, autos, ref_heavy_coo
         g_rmsd, best_a = bisy_rmsd(lig_glob, ref_lig, autos)
         com_d = float(np.linalg.norm(lig_glob.mean(0) - ref_lig.mean(0)))
 
-        # Local 10 A pocket CA alignment
+        # Local 10 A pocket CA alignment (include chain 1 pocket10_ca plus any chain > 1 CAs within 10 A of ref_lig)
         p10_set = set(int(x) for x in gt_npz[f"pose_{pid}_pocket10_ca"])
         P_loc, Q_loc = [], []
         for c, r, q in zip(ref_ca_chain, ref_ca_idx, ref_ca):
-            if int(c) == 1 and int(r) in p10_set and (1, int(r)) in pred["ca"]:
-                P_loc.append(pred["ca"][(1, int(r))])
+            ci, ri = int(c), int(r)
+            in_pocket = (ci == 1 and ri in p10_set) or (
+                ci > 1 and float(np.min(np.linalg.norm(q[None, :] - ref_lig, axis=-1))) < 10.0
+            )
+            if in_pocket and (ci, ri) in pred["ca"]:
+                P_loc.append(pred["ca"][(ci, ri)])
                 Q_loc.append(q)
         if len(P_loc) >= 4:
             P_loc, Q_loc = np.array(P_loc), np.array(Q_loc)
@@ -349,9 +390,12 @@ def score_sample(struct_path: Path, gt_npz: dict, ccd: str, autos, ref_heavy_coo
             p_ca_rmsd = holo_ca_rmsd
             p_rmsd, best_a_loc = g_rmsd, best_a
 
-        # lDDT-PLI (distance-based, invariant to rigid superposition, evaluated under optimal automorphism)
-        lddt = compute_lddt_pli(
-            pred["prot_heavy_map"], pred["lig_coords"][best_a_loc], ref_heavy_coords, ref_heavy_keys, ref_lig
+        # lDDT-PLI (distance-based, invariant to rigid superposition; maximize over ligand automorphisms)
+        lddt = max(
+            compute_lddt_pli(
+                pred["prot_heavy_map"], pred["lig_coords"][a], ref_heavy_coords, ref_heavy_keys, ref_lig
+            )
+            for a in autos
         )
         clean_ok = (min(g_rmsd, p_rmsd) < 2.0) and (lddt > 0.80) and (pl_20 == 0)
         per_pose[pid] = {
@@ -453,7 +497,8 @@ def cluster_and_summarize(records, pose_ids, autos, cluster_thresh: float = 3.0)
         top3 = medoids[:3]
         summary["n_clusters_3A"] = len(medoids)
         summary["top3_medoid_min_rmsd"] = {
-            pid: round(min(m["poses"][pid]["pocket_bisy_rmsd"] for m in top3), 3) for pid in pose_ids
+            pid: (round(min(m["poses"][pid]["pocket_bisy_rmsd"] for m in top3), 3) if top3 else None)
+            for pid in pose_ids
         }
         summary["top3_medoid_clean_hit"] = {
             pid: any(m["poses"][pid]["clean_pose_success"] for m in top3) for pid in pose_ids

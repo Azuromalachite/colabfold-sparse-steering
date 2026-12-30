@@ -49,7 +49,7 @@ def extract_contact_residues(cif_path: Path, ccd: str, radius: float = 6.0):
         if len(poly) == 0:
             continue
         prot_idx += 1
-        ch_let = chr(64 + prot_idx)
+        ch_let = chr(64 + prot_idx) if prot_idx <= 26 else str(prot_idx)
         for ri, res in enumerate(poly, 1):
             rnum = res.seqid.num if res.seqid.num > 0 else ri
             pts = np.array([[a.pos.x, a.pos.y, a.pos.z] for a in res if a.element.name != "H"], dtype=np.float64)
@@ -114,14 +114,16 @@ def main():
     n_prot_chains = sum(1 for e in in_data["sequences"] if "protein" in e)
     multi_chain = n_prot_chains > 1
 
-    gt_npz_p = Path(meta["gt_npz"]) if Path(meta["gt_npz"]).is_absolute() else (data_dir / meta["gt_npz"])
-    gt_npz = np.load(gt_npz_p, allow_pickle=True)
-    autos = scorer.enumerate_automorphisms(gt_npz["lig_elements"], gt_npz["lig_bonds"])
-    pose_ids = [str(x) for x in gt_npz["pose_ids"]]
-    canon_seqs = [e["protein"]["sequence"] for e in in_data["sequences"] if "protein" in e]
-    ref_chains = ["A", "B"] if multi_chain else [meta["poses"][0]["chain"]]
-    gt_cif = data_dir / "ground_truth" / f"{meta['ref_pdb']}.cif"
-    ref_hv, ref_keys = scorer.extract_ref_heavy_keys(gt_cif, ref_chains, canon_seqs)
+    gt_npz = autos = pose_ids = ref_hv = ref_keys = None
+    if not args.gpu_only:
+        gt_npz_p = Path(meta["gt_npz"]) if Path(meta["gt_npz"]).is_absolute() else (data_dir / meta["gt_npz"])
+        gt_npz = np.load(gt_npz_p, allow_pickle=True)
+        autos = scorer.enumerate_automorphisms(gt_npz["lig_elements"], gt_npz["lig_bonds"])
+        pose_ids = [str(x) for x in gt_npz["pose_ids"]]
+        canon_seqs = [e["protein"]["sequence"] for e in in_data["sequences"] if "protein" in e]
+        ref_chains = ["A", "B"] if multi_chain else [meta["poses"][0]["chain"]]
+        gt_cif = data_dir / "ground_truth" / f"{meta['ref_pdb']}.cif"
+        ref_hv, ref_keys = scorer.extract_ref_heavy_keys(gt_cif, ref_chains, canon_seqs)
 
     out_root = Path(args.out_dir)
     out_root.mkdir(parents=True, exist_ok=True)
@@ -172,6 +174,11 @@ def main():
 
         # Extract blind <6A contacts from Top-1 ranked prediction (out_cif)
         new_contacts = extract_contact_residues(out_cif, meta["ccd"], radius=args.radius)
+        if rnd < args.rounds and not new_contacts:
+            raise SystemExit(
+                f"Round {rnd} extracted 0 <{args.radius}A contacts for ligand {meta['ccd']} in {out_cif}; "
+                "refusing to run next round without an updated pocket mask."
+            )
         accum_contacts.update(new_contacts)
 
         summary = {}

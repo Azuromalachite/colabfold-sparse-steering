@@ -69,18 +69,33 @@ def lddt_ca(P, Q, cutoff=15.0):
 
 
 def parse_pred_ca_and_ligs(cif_path):
-    import biotite.structure.io.pdbx as pdbx
-    cif = pdbx.CIFFile.read(str(cif_path))
-    site = cif.block["atom_site"]
-    group = site["group_PDB"].as_array()
-    atom_id = site["label_atom_id"].as_array()
-    comp_id = site["label_comp_id"].as_array()
-    asym_id = site["label_asym_id"].as_array()
-    seq_id = site["label_seq_id"].as_array()
-    elem = site["type_symbol"].as_array() if "type_symbol" in site else None
-    x = site["Cartn_x"].as_array().astype(np.float64)
-    y = site["Cartn_y"].as_array().astype(np.float64)
-    z = site["Cartn_z"].as_array().astype(np.float64)
+    try:
+        import biotite.structure.io.pdbx as pdbx
+        cif = pdbx.CIFFile.read(str(cif_path))
+        site = cif.block["atom_site"]
+        group = site["group_PDB"].as_array()
+        atom_id = site["label_atom_id"].as_array()
+        comp_id = site["label_comp_id"].as_array()
+        asym_id = site["label_asym_id"].as_array()
+        seq_id = site["label_seq_id"].as_array()
+        elem = site["type_symbol"].as_array() if "type_symbol" in site else None
+        x = site["Cartn_x"].as_array().astype(np.float64)
+        y = site["Cartn_y"].as_array().astype(np.float64)
+        z = site["Cartn_z"].as_array().astype(np.float64)
+    except ImportError:
+        import gemmi
+        blk = gemmi.cif.read_file(str(cif_path)).sole_block()
+        tbl = blk.find_mmcif_category("_atom_site.")
+        cols = {t.split(".", 1)[1]: i for i, t in enumerate(tbl.tags)}
+        group = [r[cols["group_PDB"]] for r in tbl]
+        atom_id = [r[cols["label_atom_id"]] for r in tbl]
+        comp_id = [r[cols["label_comp_id"]] for r in tbl]
+        asym_id = [r[cols["label_asym_id"]] for r in tbl]
+        seq_id = [r[cols["label_seq_id"]] for r in tbl]
+        elem = [r[cols["type_symbol"]] for r in tbl] if "type_symbol" in cols else None
+        x = np.array([float(r[cols["Cartn_x"]]) for r in tbl], dtype=np.float64)
+        y = np.array([float(r[cols["Cartn_y"]]) for r in tbl], dtype=np.float64)
+        z = np.array([float(r[cols["Cartn_z"]]) for r in tbl], dtype=np.float64)
 
     by_chain = defaultdict(dict)
     chain_order = []
@@ -90,9 +105,13 @@ def parse_pred_ca_and_ligs(cif_path):
         a = str(atom_id[i])
         ch = str(asym_id[i])
         if g == "ATOM" and a in ("CA", "C4'"):
+            try:
+                sid = int(seq_id[i])
+            except (ValueError, TypeError):
+                continue
             if ch not in by_chain:
                 chain_order.append(ch)
-            by_chain[ch][int(seq_id[i])] = np.array([x[i], y[i], z[i]], dtype=np.float64)
+            by_chain[ch][sid] = np.array([x[i], y[i], z[i]], dtype=np.float64)
         elif g == "HETATM":
             if elem is not None and str(elem[i]).upper() == "H":
                 continue
@@ -112,13 +131,20 @@ def parse_pred_ca_and_ligs(cif_path):
 
 
 def score_target_arm(args):
-    precision, arm, target_meta = args
+    if len(args) == 5:
+        precision, arm, target_meta, runs_dir, base_dir = args
+        runs_dir = Path(runs_dir)
+        base_dir = Path(base_dir)
+    else:
+        precision, arm, target_meta = args
+        runs_dir = RUNS_DIR
+        base_dir = BASE
     tname = target_meta["name"]
     eval_mode = target_meta["eval_mode"]
 
     samples = []
     for seed in range(50, 56):
-        pdir = RUNS_DIR / precision / f"{arm}-s{seed}" / "pred" / tname
+        pdir = runs_dir / precision / f"{arm}-s{seed}" / "pred" / tname
         if not pdir.is_dir():
             continue
         found = sorted(pdir.glob(f"{tname}_seed{seed}_sample*.cif"))
@@ -237,8 +263,14 @@ def score_target_arm(args):
 
     # 2-State Ground Truth Scoring
     dual = None
-    gt_npz_path = target_meta.get("gt_npz")
-    if eval_mode == "dual_site_ligand" and gt_npz_path and os.path.exists(gt_npz_path):
+    gt_npz_raw = target_meta.get("gt_npz")
+    gt_npz_path = None
+    if gt_npz_raw:
+        p_cand = Path(gt_npz_raw)
+        gt_npz_path = p_cand if p_cand.is_absolute() else (base_dir / p_cand)
+        if not gt_npz_path.exists() and p_cand.exists():
+            gt_npz_path = p_cand
+    if eval_mode == "dual_site_ligand" and gt_npz_path and gt_npz_path.exists():
         gt = np.load(gt_npz_path)
         prot_ca = gt["prot_ca"]
         prot_idx = gt["prot_idx"]
@@ -250,24 +282,32 @@ def score_target_arm(args):
         rA_list, rB_list = [], []
         for _, _, chains, _, ligs in parsed:
             ibp_ligs = [v for k, v in ligs.items() if k[1] == ccd]
-            for ch_id, ch_ca in chains:
+            prot_xforms = []
+            for _, ch_ca in chains:
                 if len(ch_ca) <= prot_idx.max():
                     continue
                 _, _, _, R, cP, cQ = kabsch_rmsd_tm(ch_ca[prot_idx], prot_ca)
-                # Find closest predicted ligand copy to this protomer, align to GT protomer, measure RMSD to site A and site B
-                for lv in ibp_ligs:
-                    if not all(a in lv for a in lig_atoms):
-                        continue
-                    lc = np.stack([lv[a] for a in lig_atoms])
+                prot_xforms.append((R, cP, cQ))
+            # Assign each predicted ligand copy to its single nearest protomer (avoids dimer double-counting)
+            for lv in ibp_ligs:
+                if not all(a in lv for a in lig_atoms):
+                    continue
+                lc = np.stack([lv[a] for a in lig_atoms])
+                best_pair = None
+                best_d = 25.0
+                for R, cP, cQ in prot_xforms:
                     lc_al = (lc - cP) @ R + cQ
-                    # Use COM distance + heavy-atom RMSD (handling symmetric ring flips conservatively via nearest-atom/COM)
                     dA = float(np.linalg.norm(lc_al.mean(0) - lig_site_a.mean(0)))
                     dB = float(np.linalg.norm(lc_al.mean(0) - lig_site_b.mean(0)))
-                    if min(dA, dB) < 25.0:  # belongs to this protomer
+                    d_min = min(dA, dB)
+                    if d_min < best_d:
+                        best_d = d_min
                         rA = float(np.sqrt(np.mean(np.sum((lc_al - lig_site_a) ** 2, axis=1))))
                         rB = float(np.sqrt(np.mean(np.sum((lc_al - lig_site_b) ** 2, axis=1))))
-                        rA_list.append(rA)
-                        rB_list.append(rB)
+                        best_pair = (rA, rB)
+                if best_pair is not None:
+                    rA_list.append(best_pair[0])
+                    rB_list.append(best_pair[1])
         if rA_list:
             rA_arr = np.array(rA_list)
             rB_arr = np.array(rB_list)
@@ -287,7 +327,7 @@ def score_target_arm(args):
                 "hit_both": bool(min_rA < 3.5 and min_rB < 3.5),
             }
 
-    elif gt_npz_path and os.path.exists(gt_npz_path):
+    elif gt_npz_path and gt_npz_path.exists():
         gt = np.load(gt_npz_path)
         P_A = gt["coords_a"]
         P_B = gt["coords_b"]
@@ -467,7 +507,7 @@ def main():
                 obj = json.loads(fp.read_text())
                 disto_all[pdir.name][obj["target"]] = obj
 
-    jobs = [(prec, arm, m) for prec in precisions for arm in arms for m in manifest]
+    jobs = [(prec, arm, m, str(RUNS_DIR), str(BASE)) for prec in precisions for arm in arms for m in manifest]
     struct_all = defaultdict(lambda: defaultdict(dict))
     with ProcessPoolExecutor(max_workers=16) as ex:
         futs = [ex.submit(score_target_arm, j) for j in jobs]
