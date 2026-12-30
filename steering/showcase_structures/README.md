@@ -15,3 +15,6 @@ Representative top-accuracy `.cif` structures from our sparse-attention conforma
 | `4w57_m3_altA.cif` | **T4L L99A + n-Butylbenzene (`4W57`)** F-helix-gated `altLoc A` (`Mode 3`) | `0.76 A` BiSyRMSD | `0.848` | `0` | `96.3` |
 | `1vrt_m3_nnrti.cif` | **HIV-1 RT + Nevirapine (`1VRT`)** cryptic NNRTI pocket (`Mode 3`, `1,003` tokens) | `0.54 A` BiSyRMSD | `0.864` | `0` | `74.7` |
 | `3pxq_m3_alloB2.cif` | **CDK2 + ANS (`3PXQ`)** allosteric αC-helix site B2 (`Mode 3`, holdout `s56..61`) | `1.53 A` BiSyRMSD | `0.633` | `10` | `88.3` |
+| `8tk3_post2024_allo1.cif` | **VHR + I2X (`8TK3`, Aug 2024)** unseen post-cutoff allosteric Pocket 1 (iterative blocking) | `1.06 A` BiSyRMSD | — | `0` | `94.0` |
+| `9hfh_post2025_siteB.cif` | **Human TRF1 + A1ITZ (`9HFH`, Nov 2025)** unseen post-cutoff Site B (`17 A` from Site A) | `0.83 A` BiSyRMSD | — | `0` | `90.2` |
+| `9red_post2025_siteA.cif` | **PKA + A1JEV (`9RED`, Dec 2025)** unseen post-cutoff Site A (`~29 A` from Site B) | `3.70 A` BiSyRMSD | — | `0` | `94.9` |
