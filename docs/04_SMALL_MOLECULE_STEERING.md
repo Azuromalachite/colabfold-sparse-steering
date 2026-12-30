@@ -76,3 +76,39 @@ AF3_STEER_WHERE=2 AF3_STEER_PL_TOP_SUPPRESS=0.15 AF3_STEER_DIFF_MAXSTEP=80 \
 python3 steering/scripts/iterative_pocket_discover.py \
   --binary ./cf-af3-sp --json inputs/hsa_dfl_2bxe.json --rounds 3 --where 3 --repel 20 --maxstep 145
 ```
+
+---
+
+## 6. Hardening Controls: PoseBusters Validity, Blind `ConfidenceHead` Ranking & Exact Statistics
+
+### A. PoseBusters-Equivalent Chemical & Geometric Validity (`steering/results/posebusters_validity.json`)
+Auditing all `40` clean hits across bond lengths (`<= 0.25 Å`), bond angles (`<= 20°`), flat ring planarity (`<= 0.25 Å`), internal non-bonded clashes (`>= 1.80 Å`), automorphism-aware stereocenter sign preservation, and `< 2.0 Å` protein–ligand clashes yields **`31/40` (`77.5%`) strict PB-valid**:
+- **`100%` PB-valid**: `2BXE` (`6/6`), `2OTY` (`4/4`), `4W57` (`11/11`), `1VRT` (`1/1`) — all bond lengths `<= 0.16 Å`, angles `<= 9.2°`, ring planarity `<= 0.037 Å`.
+- **`1PZO` (`7/11` PB-valid)**: `11/11` planar rings (`<= 0.013 Å`) and `0` clashes; `4/11` show slightly stretched bond/angle (`max 0.259 Å / 26.8°`).
+- **`2BXG` (`2/7` strict chiral PB-valid; `7/7` bond/angle/ring/clash PB-valid)**: all `7/7` pass bond (`<= 0.118 Å`), angle (`<= 12.8°`), ring (`<= 0.022 Å`), and clash gates; `5/7` invert the `C2` stereocenter relative to `(S)`-ibuprofen.
+
+### B. Blind `ConfidenceHead` Ranking (`Top-1 / Top-5` vs `Best-of-30`, `steering/results/blind_ranking_summary.json`)
+| Target & Locked Holdout Arm | `Top-1 (ranking_score)` | `Top-5 (ranking_score)` | `Top-1 (ipTM)` | `Top-5 (ipTM)` | `Best-of-30` |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **`2BXE` Site B FA6** (`r3_both145`) | **`0.97 Å`** | **`0.96 Å`** | **`0.97 Å`** | **`0.96 Å`** | `0.96 Å` |
+| **`2BXG` Site FA6** (`r3_both145`) | **`1.30 Å`** | **`1.30 Å`** | `34.27 Å` | **`1.30 Å`** | `0.80 Å` |
+| **`4W57` F-Helix `altA`** (`m3_sh16_both80`) | **`1.55 Å`** | **`1.12 Å`** | **`1.12 Å`** | **`1.12 Å`** | `0.84 Å` |
+| **`2OTY` Dipole `altC`** (`m2_temp400_b145`) | `1.94 Å` | `1.94 Å` | `1.98 Å` | **`0.75 Å`** | `0.72 Å` |
+| **`3PXQ` Allosteric B2** (`m3_sh16_both80`) | `4.12 Å` | **`1.82 Å`** | `4.12 Å` | **`1.82 Å`** | `1.53 Å` |
+| **`1PZO` Blind Cryptic** (`m2_temp250_b80`) | `4.40 Å` | **`2.20 Å`** | `4.40 Å` | **`2.21 Å`** | `1.72 Å` |
+| **`1VRT` Blind NNRTI** (`m2_temp250_b80`) | `5.04 Å` | `3.55 Å` | `5.04 Å` | `3.55 Å` | `1.67 Å` |
+| **`3K8S` Honest Boundary** (`both150_r16`) | `14.65 Å` | `13.90 Å` | `14.65 Å` | `13.90 Å` | `10.38 Å` |
+
+### C. Exact Two-Sided Fisher's Exact `p`-Values & 95% Wilson CIs (`steering/results/stats_fisher_wilson.json`)
+| System & Hidden State | Unsteered (`95% Wilson CI`) | Steered (`95% Wilson CI`) | Two-Sided Fisher `p` |
+| :--- | :---: | :---: | :---: |
+| **`1PZO` Cryptic H11–H12** (`< 5 Å`, Blind `Mode 2`) | `3/60` (`5.0% [1.7, 13.7]`) | **`56/60` (`93.3% [84.1, 97.4]`)** | **`3.53e-25`** |
+| **`2BXE` Site C Sudlow I** (`< 5 Å`, Trunk-only) | `1/60` (`1.7% [0.3, 8.9]`) | **`41/45` (`91.1% [79.3, 96.5]`)** | **`2.31e-23`** |
+| **`3PXQ` Allosteric B2** (`< 5 Å`, `Mode 3`) | `2/60` (`3.3% [0.9, 11.4]`) | **`27/60` (`45.0% [33.1, 57.5]`)** | **`5.79e-08`** |
+| **`2BXG` Site FA6** (`< 5 Å`, `Mode 1-Auto R3`) | `0/60` (`0.0% [0.0, 6.0]`) | **`18/60` (`30.0% [19.9, 42.5]`)** | **`1.70e-06`** |
+| **`4W57` `altLoc A`** (Clean `< 2 Å`, `Mode 3`) | `0/60` (`0.0% [0.0, 6.0]`) | **`11/60` (`18.3% [10.6, 29.9]`)** | **`5.90e-04`** |
+| **`1PZO` Cryptic H11–H12** (Clean `< 2 Å`, `diff150`) | `0/60` (`0.0% [0.0, 6.0]`) | **`10/60` (`16.7% [9.3, 28.0]`)** | **`1.30e-03`** |
+| **`2BXE` Site B FA6** (`< 5 Å`, `Mode 1-Auto R3`) | `0/60` (`0.0% [0.0, 6.0]`) | **`9/60` (`15.0% [8.1, 26.1]`)** | **`2.83e-03`** |
+| **`1VRT` Cryptic NNRTI** (`< 5 Å`, Blind `Mode 2`) | `7/60` (`11.7% [5.8, 22.2]`) | **`20/60` (`33.3% [22.7, 45.9]`)** | **`7.94e-03`** |
+| **`2OTY` Dipole `altLoc C`** (Clean `< 2 Å`, Blind `145`) | `0/60` (`0.0% [0.0, 6.0]`) | `4/60` (`6.7% [2.6, 15.9]`) | `1.19e-01` *(low-freq, exact `2/30→2/30`)* |
+| **`3K8S` Site B** (Honest Boundary) | `0/30` (`0.0% [0.0, 11.4]`) | `0/30` (`0.0% [0.0, 11.4]`) | `1.00e+00` |

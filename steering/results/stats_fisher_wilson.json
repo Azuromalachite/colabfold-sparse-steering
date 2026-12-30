@@ -1,0 +1,224 @@
+{
+  "rows": [
+    {
+      "target": "tem1_cbt_1pzo",
+      "metric": "Cryptic H11-H12 (<5A, Blind Mode 2)",
+      "base_k": 3,
+      "base_n": 60,
+      "base_pct": 5.0,
+      "base_wilson95": [
+        1.7,
+        13.7
+      ],
+      "steer_k": 56,
+      "steer_n": 60,
+      "steer_pct": 93.3,
+      "steer_wilson95": [
+        84.1,
+        97.4
+      ],
+      "fisher_p_two_sided": 3.525e-25,
+      "significant_005": true
+    },
+    {
+      "target": "tem1_cbt_1pzo",
+      "metric": "Cryptic H11-H12 (Clean <2A, diff150_r12)",
+      "base_k": 0,
+      "base_n": 60,
+      "base_pct": 0.0,
+      "base_wilson95": [
+        0.0,
+        6.0
+      ],
+      "steer_k": 10,
+      "steer_n": 60,
+      "steer_pct": 16.7,
+      "steer_wilson95": [
+        9.3,
+        28.0
+      ],
+      "fisher_p_two_sided": 0.001299,
+      "significant_005": true
+    },
+    {
+      "target": "hsa_dfl_2bxe",
+      "metric": "Site C Sudlow I (<5A, Trunk-only r20)",
+      "base_k": 1,
+      "base_n": 60,
+      "base_pct": 1.7,
+      "base_wilson95": [
+        0.3,
+        8.9
+      ],
+      "steer_k": 41,
+      "steer_n": 45,
+      "steer_pct": 91.1,
+      "steer_wilson95": [
+        79.3,
+        96.5
+      ],
+      "fisher_p_two_sided": 2.306e-23,
+      "significant_005": true
+    },
+    {
+      "target": "hsa_dfl_2bxe",
+      "metric": "Site B FA6 (<5A, Mode 1-Auto R3)",
+      "base_k": 0,
+      "base_n": 60,
+      "base_pct": 0.0,
+      "base_wilson95": [
+        0.0,
+        6.0
+      ],
+      "steer_k": 9,
+      "steer_n": 60,
+      "steer_pct": 15.0,
+      "steer_wilson95": [
+        8.1,
+        26.1
+      ],
+      "fisher_p_two_sided": 0.002828,
+      "significant_005": true
+    },
+    {
+      "target": "hsa_ibp_2bxg",
+      "metric": "Site FA6 (<5A, Mode 1-Auto R3)",
+      "base_k": 0,
+      "base_n": 60,
+      "base_pct": 0.0,
+      "base_wilson95": [
+        0.0,
+        6.0
+      ],
+      "steer_k": 18,
+      "steer_n": 60,
+      "steer_pct": 30.0,
+      "steer_wilson95": [
+        19.9,
+        42.5
+      ],
+      "fisher_p_two_sided": 1.702e-06,
+      "significant_005": true
+    },
+    {
+      "target": "hsa_ibp_2bxg",
+      "metric": "Site FA6 (Clean <2A, Mode 1-Auto R3)",
+      "base_k": 0,
+      "base_n": 60,
+      "base_pct": 0.0,
+      "base_wilson95": [
+        0.0,
+        6.0
+      ],
+      "steer_k": 7,
+      "steer_n": 60,
+      "steer_pct": 11.7,
+      "steer_wilson95": [
+        5.8,
+        22.2
+      ],
+      "fisher_p_two_sided": 0.01298,
+      "significant_005": true
+    },
+    {
+      "target": "cdk2_ans_3pxq",
+      "metric": "Allosteric B2 (<5A, Mode 3 sh16+both80)",
+      "base_k": 2,
+      "base_n": 60,
+      "base_pct": 3.3,
+      "base_wilson95": [
+        0.9,
+        11.4
+      ],
+      "steer_k": 27,
+      "steer_n": 60,
+      "steer_pct": 45.0,
+      "steer_wilson95": [
+        33.1,
+        57.5
+      ],
+      "fisher_p_two_sided": 5.794e-08,
+      "significant_005": true
+    },
+    {
+      "target": "t4l_nbb_4w57",
+      "metric": "F-Helix altLoc A (Clean <2A, Mode 3)",
+      "base_k": 0,
+      "base_n": 60,
+      "base_pct": 0.0,
+      "base_wilson95": [
+        0.0,
+        6.0
+      ],
+      "steer_k": 11,
+      "steer_n": 60,
+      "steer_pct": 18.3,
+      "steer_wilson95": [
+        10.6,
+        29.9
+      ],
+      "fisher_p_two_sided": 0.0005905,
+      "significant_005": true
+    },
+    {
+      "target": "hiv1_rt_nvp",
+      "metric": "Cryptic NNRTI (<5A, Blind Mode 2)",
+      "base_k": 7,
+      "base_n": 60,
+      "base_pct": 11.7,
+      "base_wilson95": [
+        5.8,
+        22.2
+      ],
+      "steer_k": 20,
+      "steer_n": 60,
+      "steer_pct": 33.3,
+      "steer_wilson95": [
+        22.7,
+        45.9
+      ],
+      "fisher_p_two_sided": 0.007941,
+      "significant_005": true
+    },
+    {
+      "target": "t4l_dcb_2oty",
+      "metric": "Dipole Flip altLoc C (Clean <2A, Blind step 145)",
+      "base_k": 0,
+      "base_n": 60,
+      "base_pct": 0.0,
+      "base_wilson95": [
+        0.0,
+        6.0
+      ],
+      "steer_k": 4,
+      "steer_n": 60,
+      "steer_pct": 6.7,
+      "steer_wilson95": [
+        2.6,
+        15.9
+      ],
+      "fisher_p_two_sided": 0.1187,
+      "significant_005": false
+    },
+    {
+      "target": "pparg_t2384_3k8s",
+      "metric": "Honest Boundary Site B (<5A)",
+      "base_k": 0,
+      "base_n": 30,
+      "base_pct": 0.0,
+      "base_wilson95": [
+        0.0,
+        11.4
+      ],
+      "steer_k": 0,
+      "steer_n": 30,
+      "steer_pct": 0.0,
+      "steer_wilson95": [
+        0.0,
+        11.4
+      ],
+      "fisher_p_two_sided": 1.0,
+      "significant_005": false
+    }
+  ]
+}

@@ -1,0 +1,223 @@
+{
+  "criteria": {
+    "bond_len_err_A_max": 0.25,
+    "bond_ang_err_deg_max": 20.0,
+    "flat_ring_oop_A_max": 0.25,
+    "internal_clash_A_min": 1.8,
+    "true_stereocenter_sign_preserved": true,
+    "inter_prot_lig_clash_2A": 0
+  },
+  "clean_hits_population": {
+    "n_clean_audited": 40,
+    "n_pb_valid": 31,
+    "pass_rate_pct": 77.5,
+    "by_target": {
+      "tem1_cbt_1pzo": {
+        "n_clean": 11,
+        "n_pb_valid": 7,
+        "chiral_centers": 0,
+        "max_bl_err_A": 0.2591,
+        "max_ba_err_deg": 26.75,
+        "max_ring_oop_A": 0.0128,
+        "chiral_all_ok": true
+      },
+      "hsa_dfl_2bxe": {
+        "n_clean": 6,
+        "n_pb_valid": 6,
+        "chiral_centers": 0,
+        "max_bl_err_A": 0.1046,
+        "max_ba_err_deg": 6.72,
+        "max_ring_oop_A": 0.0351,
+        "chiral_all_ok": true
+      },
+      "hsa_ibp_2bxg": {
+        "n_clean": 7,
+        "n_pb_valid": 2,
+        "chiral_centers": 1,
+        "max_bl_err_A": 0.1178,
+        "max_ba_err_deg": 12.77,
+        "max_ring_oop_A": 0.0215,
+        "chiral_all_ok": false
+      },
+      "t4l_dcb_2oty": {
+        "n_clean": 4,
+        "n_pb_valid": 4,
+        "chiral_centers": 0,
+        "max_bl_err_A": 0.0704,
+        "max_ba_err_deg": 1.44,
+        "max_ring_oop_A": 0.0064,
+        "chiral_all_ok": true
+      },
+      "t4l_nbb_4w57": {
+        "n_clean": 11,
+        "n_pb_valid": 11,
+        "chiral_centers": 0,
+        "max_bl_err_A": 0.1,
+        "max_ba_err_deg": 3.3,
+        "max_ring_oop_A": 0.0093,
+        "chiral_all_ok": true
+      },
+      "hiv1_rt_nvp": {
+        "n_clean": 1,
+        "n_pb_valid": 1,
+        "chiral_centers": 0,
+        "max_bl_err_A": 0.1596,
+        "max_ba_err_deg": 9.16,
+        "max_ring_oop_A": 0.0368,
+        "chiral_all_ok": true
+      }
+    }
+  },
+  "showcase_structures": {
+    "1pzo_cryptic_opened_diff150.cif": {
+      "pb_valid": false,
+      "bond_len_ok": false,
+      "max_bond_len_err_A": 0.2574,
+      "bond_ang_ok": true,
+      "max_bond_ang_err_deg": 12.57,
+      "ring_planar_ok": true,
+      "n_flat_rings": 3,
+      "max_ring_oop_A": 0.0118,
+      "internal_clash_ok": true,
+      "min_internal_nb_A": 2.748,
+      "chiral_ok": true,
+      "chiral_centers_checked": 0,
+      "inter_clash_2A": 0
+    },
+    "1pzo_cryptic_blind_m2.cif": {
+      "pb_valid": true,
+      "bond_len_ok": true,
+      "max_bond_len_err_A": 0.2397,
+      "bond_ang_ok": true,
+      "max_bond_ang_err_deg": 6.45,
+      "ring_planar_ok": true,
+      "n_flat_rings": 3,
+      "max_ring_oop_A": 0.0085,
+      "internal_clash_ok": true,
+      "min_internal_nb_A": 2.75,
+      "chiral_ok": true,
+      "chiral_centers_checked": 0,
+      "inter_clash_2A": 0
+    },
+    "2bxe_r1_sudlow2.cif": {
+      "pb_valid": true,
+      "bond_len_ok": true,
+      "max_bond_len_err_A": 0.0893,
+      "bond_ang_ok": true,
+      "max_bond_ang_err_deg": 5.5,
+      "ring_planar_ok": true,
+      "n_flat_rings": 2,
+      "max_ring_oop_A": 0.0143,
+      "internal_clash_ok": true,
+      "min_internal_nb_A": 2.601,
+      "chiral_ok": true,
+      "chiral_centers_checked": 0,
+      "inter_clash_2A": 0
+    },
+    "2bxe_r2_sudlow1.cif": {
+      "pb_valid": true,
+      "bond_len_ok": true,
+      "max_bond_len_err_A": 0.0642,
+      "bond_ang_ok": true,
+      "max_bond_ang_err_deg": 4.27,
+      "ring_planar_ok": true,
+      "n_flat_rings": 2,
+      "max_ring_oop_A": 0.0139,
+      "internal_clash_ok": true,
+      "min_internal_nb_A": 2.525,
+      "chiral_ok": true,
+      "chiral_centers_checked": 0,
+      "inter_clash_2A": 0
+    },
+    "2bxe_r3_fa6.cif": {
+      "pb_valid": true,
+      "bond_len_ok": true,
+      "max_bond_len_err_A": 0.1046,
+      "bond_ang_ok": true,
+      "max_bond_ang_err_deg": 6.72,
+      "ring_planar_ok": true,
+      "n_flat_rings": 2,
+      "max_ring_oop_A": 0.0175,
+      "internal_clash_ok": true,
+      "min_internal_nb_A": 2.632,
+      "chiral_ok": true,
+      "chiral_centers_checked": 0,
+      "inter_clash_2A": 0
+    },
+    "2bxg_r3_fa6.cif": {
+      "pb_valid": false,
+      "bond_len_ok": true,
+      "max_bond_len_err_A": 0.0838,
+      "bond_ang_ok": true,
+      "max_bond_ang_err_deg": 12.33,
+      "ring_planar_ok": true,
+      "n_flat_rings": 1,
+      "max_ring_oop_A": 0.0215,
+      "internal_clash_ok": true,
+      "min_internal_nb_A": 2.77,
+      "chiral_ok": false,
+      "chiral_centers_checked": 1,
+      "inter_clash_2A": 0
+    },
+    "2oty_blind_altC.cif": {
+      "pb_valid": true,
+      "bond_len_ok": true,
+      "max_bond_len_err_A": 0.0497,
+      "bond_ang_ok": true,
+      "max_bond_ang_err_deg": 0.69,
+      "ring_planar_ok": true,
+      "n_flat_rings": 1,
+      "max_ring_oop_A": 0.005,
+      "internal_clash_ok": true,
+      "min_internal_nb_A": 2.7,
+      "chiral_ok": true,
+      "chiral_centers_checked": 0,
+      "inter_clash_2A": 0
+    },
+    "4w57_m3_altA.cif": {
+      "pb_valid": true,
+      "bond_len_ok": true,
+      "max_bond_len_err_A": 0.0637,
+      "bond_ang_ok": true,
+      "max_bond_ang_err_deg": 1.52,
+      "ring_planar_ok": true,
+      "n_flat_rings": 1,
+      "max_ring_oop_A": 0.0041,
+      "internal_clash_ok": true,
+      "min_internal_nb_A": 2.751,
+      "chiral_ok": true,
+      "chiral_centers_checked": 0,
+      "inter_clash_2A": 0
+    },
+    "1vrt_m3_nnrti.cif": {
+      "pb_valid": true,
+      "bond_len_ok": true,
+      "max_bond_len_err_A": 0.1596,
+      "bond_ang_ok": true,
+      "max_bond_ang_err_deg": 9.16,
+      "ring_planar_ok": true,
+      "n_flat_rings": 2,
+      "max_ring_oop_A": 0.0368,
+      "internal_clash_ok": true,
+      "min_internal_nb_A": 2.742,
+      "chiral_ok": true,
+      "chiral_centers_checked": 0,
+      "inter_clash_2A": 0
+    },
+    "3pxq_m3_alloB2.cif": {
+      "pb_valid": false,
+      "bond_len_ok": true,
+      "max_bond_len_err_A": 0.1355,
+      "bond_ang_ok": true,
+      "max_bond_ang_err_deg": 5.9,
+      "ring_planar_ok": true,
+      "n_flat_rings": 3,
+      "max_ring_oop_A": 0.0067,
+      "internal_clash_ok": true,
+      "min_internal_nb_A": 2.53,
+      "chiral_ok": true,
+      "chiral_centers_checked": 0,
+      "inter_clash_2A": 10
+    }
+  }
+}
