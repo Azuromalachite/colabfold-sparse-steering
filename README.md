@@ -40,21 +40,30 @@ Extending this idea directly to protein–ligand attention — and restoring unm
 
 ## 3. It Generalizes Beyond the Training Cutoff — Without False Positives
 
-A fair skepticism of any training-free steering method is that it might simply be surfacing pockets memorized during training, or hallucinating fake binding sites on rigid complexes.
+A fair skepticism of any training-free steering method is that it might simply surface pockets memorized during training, or hallucinate fake binding sites on rigid complexes.
 
-Testing on crystal structures released years after OpenBind-0's training cutoff closes both concerns. Across rigid single-pocket complexes from 2024, blind steering stayed inside the true crystal site every single time with zero off-pocket false positives. On unseen 2024–2025 multi-pocket complexes (including VHR phosphatase 8TK3, TRF1 9HFH, and PKA 9RED), steering unlocked the hidden second binding site where brute-force sampling, MSA subsampling, and higher diffusion noise all failed — and the exact same hooks transfer with zero code changes to **Boltz-2**, reproducing the full three-pocket walk on Human Serum Albumin and cryptic core docking on TEM-1.
+Testing on crystal structures released years after OpenBind-0's training cutoff closes both concerns. Across rigid single-pocket complexes from 2024, blind steering stayed inside the true crystal site every single time with zero off-pocket false positives. On three unseen 2024–2025 multi-pocket complexes — VHR phosphatase (8TK3, Aug 2024), Human TRF1 (9HFH, Nov 2025), and PKA (9RED, Dec 2025) — steering unlocked the hidden second binding site cleanly on top of the crystal pose.
 
-![Post-cutoff 2024 generalization on 8TK3 and zero false positives on rigid controls](figures/fig_pymol_postcutoff.png)
+![Post-cutoff 2024-2025 generalization on 8TK3, 9HFH, and 9RED with zero false positives on rigid controls](figures/fig_pymol_postcutoff.png)
+
+---
+
+## 4. It Transfers Zero-Shot Across Co-Folding Models (Boltz-2)
+
+This behavior is not an OpenBind-0 quirk. Running the exact same compiled attention-steering hooks with zero code changes on **Boltz-2** reproduces both the full three-pocket walk on Human Serum Albumin (Sudlow II → Sudlow I → Site FA6 with zero clashes) and clean cryptic-core docking on TEM-1 β-lactamase — showing that training-free cross-entity steering is a general property of AlphaFold 3-class co-folding architectures.
+
+![Zero-code-change cross-model transfer from OpenBind-0 to Boltz-2](figures/fig_boltz2_transfer.png)
 
 ---
 
 ## Dive Deeper
 
-All full benchmark tables, statistical controls, PoseBusters chemistry checks, blind ranking analyses, post-cutoff validations, speed-vs-accuracy limit maps, CUDA patches, PyMOL `.pse` sessions, and showcase structures live in separate documents:
+All full benchmark tables, statistical controls, PoseBusters chemistry checks, blind ranking analyses, post-cutoff validations, speed-vs-accuracy limit maps, CUDA patches, and showcase structures live in separate documents:
 
 - **Multi-state benchmark & distogram analysis**: [`docs/01_ALTPOS_BENCHMARK.md`](docs/01_ALTPOS_BENCHMARK.md) · [`altpose_bench/`](altpose_bench/)
 - **SERCA mechanism, GENIE random-mask & KITE omitted-mass controls**: [`docs/02_SERCA_MECHANISM_AND_CONTROLS.md`](docs/02_SERCA_MECHANISM_AND_CONTROLS.md) · [`fig1`](figures/fig1_serca_dial_and_controls.png)
 - **Sparse attention speed-vs-accuracy limit map**: [`docs/03_SPARSE_ATTENTION_LIMIT_MAP.md`](docs/03_SPARSE_ATTENTION_LIMIT_MAP.md) · [`fig2`](figures/fig2_sparse_limit_map.png)
 - **Small-molecule steering methods, holdout tables, PoseBusters, specificity & post-cutoff tests**: [`docs/04_SMALL_MOLECULE_STEERING.md`](docs/04_SMALL_MOLECULE_STEERING.md) · [`steering/results/`](steering/results/)
+- **SI — Steering vs. brute-force sampling (N=100), MSA subsampling & high diffusion noise**: [`docs/05_BASELINES_SI.md`](docs/05_BASELINES_SI.md) · [`SI figure`](figures/fig_si_baselines.png)
 - **CUDA patch, PyMOL & plotting scripts, and showcase `.cif` structures**: [`steering/patch/`](steering/patch/) · [`steering/scripts/`](steering/scripts/) · [`scripts/`](scripts/) · [`steering/showcase_structures/`](steering/showcase_structures/)
 - **Full credits, challenge contributors, team & PDB citations**: [`docs/CREDITS.md`](docs/CREDITS.md)

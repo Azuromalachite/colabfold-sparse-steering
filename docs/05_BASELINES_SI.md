@@ -1,0 +1,12 @@
+# Supplementary Information: Comparison Against Brute-Force Sampling, MSA Subsampling, and Diffusion Noise
+
+A natural question for any training-free steering method is whether the same hidden pockets can be found simply by spending more sampling compute, subsampling the MSA, or increasing diffusion noise.
+
+We tested all three non-steering baselines directly against our training-free steering on three canonical multi-pocket and cryptic systems (**HSA + Ibuprofen `2BXG`**, **HSA + Diflunisal `2BXE`**, and **TEM-1 β-Lactamase + CBT `1PZO`**) using identical OpenBind-0 weights and scoring gates (`steering/results/stage7_baseline_comparison.json`):
+
+1. **Brute-Force Sampling (`Unsteered N=100`, `3.3×` more folds than our `N=30` runs)**: Fails completely on secondary pockets (`0/100` on `2BXG` Site FA6, `0/100` on `2BXE` Site FA6, `0/100` clean on `2BXE` Sudlow I) and reaches only `1/100` (`1.0%`) clean cryptic opening on `1PZO`.
+2. **MSA Subsampling Alone (`shallow-16`, `N=30`, unsteered)**: Improves `1PZO` slightly (`2/30` = `6.7%` clean) but stays at `0/30` clean across all secondary pockets on `2BXG` and `2BXE`.
+3. **Elevated Diffusion Noise (`--step-scale=1.0` and `0.75` vs default `1.5`, `N=30`)**: Achieves `0/30` clean across all three targets while causing severe steric clash explosions (`50%–93%` clashes at `step-scale=0.75`).
+4. **Training-Free Cross-Entity Steering (`N=30`)**: Unlocks every secondary and cryptic site at `0.54–1.04 Å` clean accuracy (`13–20×` higher clean discovery on `1PZO`, `0.0%–6.7%` clashes).
+
+![Comparison of Training-Free Steering Against Brute-Force N=100, MSA Subsampling, and High Diffusion Noise](../figures/fig_si_baselines.png)
