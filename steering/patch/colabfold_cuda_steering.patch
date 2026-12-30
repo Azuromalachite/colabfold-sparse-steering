@@ -1,16 +1,17 @@
 diff --git a/af3/src/af3.cu b/af3/src/af3.cu
-index 4172e3d0..e2289ee4 100644
+index 4172e3d0e4de..8a176a48dca9 100644
 --- a/af3/src/af3.cu
 +++ b/af3/src/af3.cu
-@@ -31,6 +31,7 @@ namespace lf { namespace standalone { inline std::atomic<bool> FEATURISED{false}
+@@ -31,6 +31,8 @@ namespace lf { namespace standalone { inline std::atomic<bool> FEATURISED{false}
  #include "structural.cuh"
  #include "../../cpp/featurise/af3_weights.h"   // the weight walk: the bundle read as published, no map
  #include "profile.cuh"
 +#include "steer_hooks.h"
++extern "C" void steer_stage_fatal() { lfExit(1); }
  #ifdef __linux__
  #include <sys/mman.h>
  #include <unistd.h>
-@@ -1002,6 +1003,11 @@ static int foldMain(int argc, char** argv) {
+@@ -1002,6 +1004,11 @@ static int foldMain(int argc, char** argv) {
          (void)fl90::lm64Scratch(1, (size_t)4 * 64u * (size_t)bD0 * sizeof(half));
        }
      }
@@ -22,7 +23,7 @@ index 4172e3d0..e2289ee4 100644
      if (GEOM_N != 0 || confTomaGroup() > 1) geomEnter(t.n);     // (fable #1222: flush padded operand planes after any prior merged confidence head, even if --toma is now off)
      triP8BeginFold(!proc().noFp8 && t.n >= 384 && lfmath::allowApprox2() && !fl90::PV_HACC_OFF && !fl90::PV_HACC_HOLD, lastPass, t.n);
      // (#1223b: build residue-contiguous key-merging plan for TRUNK_COARSE TriangleAttention; strictly --approx=3 research via allowReducedWork(), AF3_TRIA_KG=0 off)
-@@ -1385,6 +1391,7 @@ static int foldMain(int argc, char** argv) {
+@@ -1385,6 +1392,7 @@ static int foldMain(int argc, char** argv) {
        }
        opm0::pass(t, pass, lastPass);    // (fable #894: a first pass forgets an earlier run's kept update; the last pass keeps none)
        drawMsa(t);                   // (this pass's MSA rows, before - never inside - the captured graph)
@@ -30,7 +31,7 @@ index 4172e3d0..e2289ee4 100644
        triP8OnPass(pass);
        if (pass == 0) {
          // (Fable's CAP1: pass 0 sizes every scratch buffer the recycle passes ask for - nothing grew inside the capture at any
-@@ -1859,6 +1866,7 @@ static int foldMain(int argc, char** argv) {
+@@ -1859,6 +1867,7 @@ static int foldMain(int argc, char** argv) {
        if (fives && first.size() == 4) first.push_back(first.back());   // (#750: the run loop's first batch, its copy included)
        if (!M.flag("trunk.dialect.chaiSampler")) sampleFramesAhead(steps, first);
      }
@@ -38,7 +39,7 @@ index 4172e3d0..e2289ee4 100644
      prepare();
      releaseConcatCopies(); memReport("diffusion prepared");
      if (lookLater) {   // (the trunk's two looks, copied behind it at its end, read here - the preparation queued meanwhile)
-@@ -1913,6 +1921,7 @@ static int foldMain(int argc, char** argv) {
+@@ -1913,6 +1922,7 @@ static int foldMain(int argc, char** argv) {
      else if (runs.size() > perBatch && !sharded(t) && mg::WORLD == 1 &&
          lever("diff.batchAll", (runs.size() - perBatch) * (size_t)8192 * nD * dense))
        perBatch = runs.size();
@@ -46,7 +47,7 @@ index 4172e3d0..e2289ee4 100644
      if (sharded(t) && runs.size() > 10) { fprintf(stderr, "a sharded pair: ten seed x sample runs at most yet\n"); return 1; }
      // (fable #773) A GROUP IS TAKEN ONCE ITS LAST BATCH HAS PASSED the overflow read below. The read is a batch's, and a
      // group of several batches (ten runs as two fives, #750; more than ten runs) kept only the LAST batch's answer: a hit
-@@ -1938,6 +1947,7 @@ static int foldMain(int argc, char** argv) {
+@@ -1938,6 +1948,7 @@ static int foldMain(int argc, char** argv) {
        // until the release before this batch's own heads - 3.8 GB at 1,400 tokens, which put ten samples as two fives
        // above the old batch of ten)
        if (fives && fivesEnv != 3) releaseScratch();
@@ -54,16 +55,16 @@ index 4172e3d0..e2289ee4 100644
        prepare();
      }
      auto s0 = clock();
-@@ -2738,6 +2748,7 @@ static int foldMain(int argc, char** argv) {
+@@ -2738,6 +2749,7 @@ static int foldMain(int argc, char** argv) {
             pvRedone ? " (pv-redo: includes a run thrown away)" : "");
      if (profiling) prof::stop(40);
      }
-+    if (!pvOverflow) steer_finish_fold(STREAM);
++    steer_finish_fold(STREAM, pvOverflow);
      if (df.graph) CK(cudaGraphExecDestroy(df.graph));
      df.preSingle = df.preSnProj = nullptr;
      releaseScratch();      // the next fold's trunk starts from the card it had
 diff --git a/af3/src/diffusion.cuh b/af3/src/diffusion.cuh
-index 02183425..72ccb111 100644
+index 02183425d008..09c90585ab70 100644
 --- a/af3/src/diffusion.cuh
 +++ b/af3/src/diffusion.cuh
 @@ -7,6 +7,7 @@
@@ -74,15 +75,20 @@ index 02183425..72ccb111 100644
  
  constexpr float SIGMA_DATA = 16.f;
  
-@@ -4083,6 +4084,15 @@ inline void encodeAllBias8(TransformerCache& tc, int n, const char* prefix = "dt
+@@ -4083,6 +4084,20 @@ inline void encodeAllBias8(TransformerCache& tc, int n, const char* prefix = "dt
    encodeBiasCode1K<<<dim3((unsigned)((rowsTotal + 3) / 4), 24u), 128, 0, STREAM>>>(bp, n, tc.stride, stride8, fl90::pvOvfPtr(), e4Shift);
  }
  
 +inline void reencodeBias8InPlace(TransformerCache& tc, int n) {
-+  if (tc.bias8.size() != 24 || tc.stride8 <= 0 || tc.biasHalf.size() != 24 || !tc.bias8[0] || !tc.biasHalf[0]) return;
++  if (tc.nblocks != 24 || tc.heads <= 0 || tc.stride <= 0 || tc.stride8 <= 0 ||
++      tc.bias8.size() != 24 || tc.biasHalf.size() != 24) return;
 +  Bias8Pack24 bp{};
-+  for (int b = 0; b < 24; ++b) { bp.in[b] = tc.biasHalf[b]; bp.out[b] = tc.bias8[b]; }
-+  const int rowsTotal = 16 * n;
++  for (int b = 0; b < 24; ++b) {
++    if (!tc.biasHalf[b] || !tc.bias8[b]) return;
++    bp.in[b] = tc.biasHalf[b];
++    bp.out[b] = tc.bias8[b];
++  }
++  const int rowsTotal = tc.heads * n;
 +  static const float e4Shift = getenv("AF3_TOK_B8_E4_SHIFT") ? (float)atof(getenv("AF3_TOK_B8_E4_SHIFT")) : 2.0f;
 +  encodeBiasCode1K<<<dim3((unsigned)((rowsTotal + 3) / 4), 24u), 128, 0, STREAM>>>(bp, n, tc.stride, tc.stride8, fl90::pvOvfPtr(), e4Shift);
 +}
@@ -90,7 +96,7 @@ index 02183425..72ccb111 100644
  inline void prepareTransformer(const float* pairCond, int n, bool* megaBiasSetup = nullptr) {
    const std::string T = "diffusion.transformer";
    int C = (int)M.meta(T + ".channels"), Cc = (int)M.meta(T + ".condChannels"), Cz = (int)M.meta(T + ".pairChannels");
-@@ -4235,7 +4245,10 @@ inline void prepareTransformer(const float* pairCond, int n, bool* megaBiasSetup
+@@ -4235,7 +4250,10 @@ inline void prepareTransformer(const float* pairCond, int n, bool* megaBiasSetup
          if (streamAll && mg::WORLD == 1 && sh::DLO < 0) releaseScratchStream({ "dt.pn16" });
          else releaseScratch({ "dt.pn16" });
          tc.pn16 = nullptr;
@@ -102,7 +108,7 @@ index 02183425..72ccb111 100644
        }  // every one kept: the f16 pair given back
        return;
      }
-@@ -4280,7 +4293,10 @@ inline void prepareTransformer(const float* pairCond, int n, bool* megaBiasSetup
+@@ -4280,7 +4298,10 @@ inline void prepareTransformer(const float* pairCond, int n, bool* megaBiasSetup
    }
    tc.perSuper = perSuper; tc.heads = heads; tc.Cz = Cz;
    tc.n = n; tc.ready = true;
@@ -114,7 +120,7 @@ index 02183425..72ccb111 100644
  }
  
  // q and k LayerNormed over each token's whole heads x dimension row, two-pass, scale and offset
-@@ -6663,6 +6679,7 @@ inline DiffusionFold prepareDiffusion(const float* trunkSingle, const float* tru
+@@ -6663,6 +6684,7 @@ inline DiffusionFold prepareDiffusion(const float* trunkSingle, const float* tru
        ENC_TP_GIVEN = nullptr; ENC_TP_ROWS = TokenPairRows{};
        f.dec = prepareDecoder(f.enc);
        prepareAtomToma(f, trunkSingle, tp, nullptr);
@@ -123,7 +129,7 @@ index 02183425..72ccb111 100644
        return f;
      }
 diff --git a/af3/src/flash90.cuh b/af3/src/flash90.cuh
-index 16cc5092..d0262e74 100644
+index 16cc5092ef14..d0262e7478bd 100644
 --- a/af3/src/flash90.cuh
 +++ b/af3/src/flash90.cuh
 @@ -9,6 +9,7 @@
@@ -230,7 +236,7 @@ index 16cc5092..d0262e74 100644
                      ++SPARSE_CALLS; ++SPARSE_PLAIN_CALLS; spRan8 = true;
                    }
 diff --git a/af3/src/pairtrack.cuh b/af3/src/pairtrack.cuh
-index b21851a0..29cbb212 100644
+index b21851a09d9b..29cbb212027f 100644
 --- a/af3/src/pairtrack.cuh
 +++ b/af3/src/pairtrack.cuh
 @@ -4,6 +4,7 @@
@@ -251,7 +257,7 @@ index b21851a0..29cbb212 100644
          else flashGrid<half>(qkvgOut, bias, stride, MASK_ALL_ONES ? nullptr : mask, gathered, n, heads, D, r0, rows, tr, scale);
          if (gout90::FUSE_GIN.want) {
 diff --git a/af3/src/sampler.cuh b/af3/src/sampler.cuh
-index 124e8f8d..96e35dbd 100644
+index 124e8f8d8b34..96e35dbd1dec 100644
 --- a/af3/src/sampler.cuh
 +++ b/af3/src/sampler.cuh
 @@ -11,6 +11,7 @@
@@ -293,56 +299,12 @@ index 124e8f8d..96e35dbd 100644
      lfmath::DIFF_LATE_1A = isLate(step);
      lfmath::DTRIM_LATE = step >= trimCut;
      lfmath::DIFF_QKVG8_WIN = isQkWin(step);
-diff --git a/af3/src/steer_hooks.h b/af3/src/steer_hooks.h
+diff --git b/af3/src/steer_hooks.cu b/af3/src/steer_hooks.cu
 new file mode 100644
-index 00000000..43619db0
---- /dev/null
-+++ b/af3/src/steer_hooks.h
-@@ -0,0 +1,38 @@
-+#pragma once
-+#include <cuda_fp16.h>
-+#include <cuda_runtime.h>
-+#include <stdint.h>
-+
-+extern "C" {
-+void steer_init_fold(int n, const int* asymId, const int* isLigand, const int* residueIndex,
-+                     uint64_t seed, cudaStream_t stream);
-+void steer_set_recycle(int passIdx, int totalPasses, uint64_t seed, cudaStream_t stream);
-+void steer_set_batch_seed(uint64_t seed);
-+void steer_finish_fold(cudaStream_t stream);
-+
-+int steer_sp_rand_seed(void);
-+int steer_sp_audit_enabled(void);
-+int steer_trunk_enabled(void);
-+int steer_diff_enabled(void);
-+int steer_diff_anneal_step(void);
-+int steer_wants_per_seed_batch(void);
-+
-+void steer_randomize_sp_masks(uint32_t* spBuf, int n, int heads, int itemKind,
-+                              int spDiag, uint32_t shKey, uint32_t shAll,
-+                              int spSlot, cudaStream_t stream);
-+
-+void steer_audit_sp_mass(const void* qPtr, const void* kPtr,
-+                         const half* rawBias, int biasD0, int biasD1, bool biasT,
-+                         int qLayout, int kStrideInfo, const uint32_t* spBuf,
-+                         int n, int heads, float scale, bool is8, bool isReuse,
-+                         cudaStream_t stream);
-+
-+void steer_trunk_triattn_bias(half* bias, int heads, int n, int stride, bool biasIsTrans,
-+                              const char* pre, bool tr, cudaStream_t stream);
-+
-+void steer_prepare_diffusion_bias(half* const* biasHalf, int nblocks, int heads, int n,
-+                                  int stride, cudaStream_t stream);
-+
-+void steer_restore_clean_diffusion_bias(half* const* biasHalf, int nblocks, int heads, int n,
-+                                        int stride, cudaStream_t stream);
-+}
-diff --git a/af3/src/steer_hooks.cu b/af3/src/steer_hooks.cu
-new file mode 100644
-index 00000000..62d63101
+index 000000000000..16846d8528f2
 --- /dev/null
 +++ b/af3/src/steer_hooks.cu
-@@ -0,0 +1,1248 @@
+@@ -0,0 +1,1363 @@
 +// Training-free conformational & small-molecule alt-pose steering hooks
 +// + GENIE matched-popcount random-mask control + KITE per-query omitted-mass audit.
 +// Compiled as standalone side .cu via scripts/fast_cu_relink.py (0 spills, 0 C751x).
@@ -390,7 +352,7 @@ index 00000000..62d63101
 +  int ppGlobalTemp = 0;       // 1 = apply ppTemp globally; 2 = apply ppTemp to ppXor while ppRepel hits ppResB
 +  float llTemp = 1.0f;        // > 1.0 divides cross-ligand (asym_i != asym_j) bias by llTemp
 +  float llRepel = 0.0f;       // natural-log penalty subtracted from cross-ligand bias
-+  int diffMaxStep = 0;        // 0 or >=200 = no annealing; 1..199 = restore clean TCACHE at step+1
++  int diffMaxStep = 0;        // 0 = no annealing; >0 = restore clean TCACHE at step+1 (when < steps)
 +  int cleanConf = 1;          // 1 = never steer confidence.* blocks
 +  int verbose = 0;
 +
@@ -467,9 +429,9 @@ index 00000000..62d63101
 +static bool hasAnyPlOp(const SteerCfg& c) {
 +  return (!c.maskResSpec.empty() && c.repel != 0.0f) ||
 +         (!c.attractResSpec.empty() && c.attract != 0.0f) ||
-+         (fabsf(c.plTemp - 1.0f) > 1e-5f) ||
++         (c.plTemp > 0.0f && fabsf(c.plTemp - 1.0f) > 1e-5f) ||
 +         (c.plDrop > 0.0f) ||
-+         (c.plTopSuppress > 0.0f);
++         (c.plTopSuppress > 0.0f && c.plTopSuppress < 1.0f);
 +}
 +
 +static bool hasAnyPpOp(const SteerCfg& c) {
@@ -521,6 +483,8 @@ index 00000000..62d63101
 +  std::vector<int> hAsym;
 +  std::vector<int> hResIdx;
 +  std::vector<int> hResPos;     // asym * 65536 + resIdx (same-chain |pos_i - pos_j| == |res_i - res_j|)
++  std::vector<uint8_t> hAuto;   // persistent host staging for async dAutoMask H2D
++  int hPassRing[64] = {};       // persistent host ring for async dPassIdx H2D
 +
 +  uint8_t* dRole = nullptr;
 +  int* dResPos = nullptr;
@@ -545,6 +509,51 @@ index 00000000..62d63101
 +};
 +
 +static SteerState g_st;
++
++static bool checkCuda(cudaError_t err, const char* what) {
++  if (err == cudaSuccess) return true;
++  fprintf(stderr, "[STEER_CUDA_ERR] %s: %s\n", what, cudaGetErrorString(err));
++  return false;
++}
++
++
++// One serial host submitter and device per steering state. Never recycle a
++// host source until its own copy has completed, even on a different stream.
++struct StageOwner {
++  cudaEvent_t done = nullptr;
++  void release() {
++    if (!done) return;
++    if (!checkCuda(cudaEventSynchronize(done), "stage wait")) steer_stage_fatal();
++    if (!checkCuda(cudaEventDestroy(done), "stage destroy")) steer_stage_fatal();
++    done = nullptr;
++  }
++  void send(void* dst, const void* src, size_t bytes, cudaStream_t stream) {
++    if (done) steer_stage_fatal();
++    cudaStreamCaptureStatus status;
++    if (!checkCuda(cudaStreamIsCapturing(stream, &status), "stage capture query") ||
++        status != cudaStreamCaptureStatusNone) {
++      std::fprintf(stderr, "steering staging requires a noncapturing stream\n");
++      steer_stage_fatal();
++    }
++    if (!checkCuda(cudaEventCreateWithFlags(&done, cudaEventDisableTiming), "stage create"))
++      steer_stage_fatal();
++    if (!checkCuda(cudaMemcpyAsync(dst, src, bytes, cudaMemcpyHostToDevice, stream), "stage copy"))
++      steer_stage_fatal();
++    if (!checkCuda(cudaEventRecord(done, stream), "stage record")) {
++      // A submitted copy without a recorded event still owns its source.
++      if (!checkCuda(cudaStreamSynchronize(stream), "stage fallback")) steer_stage_fatal();
++      if (!checkCuda(cudaEventDestroy(done), "stage fallback destroy")) steer_stage_fatal();
++      done = nullptr;
++    }
++  }
++};
++static StageOwner passOwner[64], roleOwner, positionOwner, maskOwner;
++static void drainStaging() {
++  for (auto& owner : passOwner) owner.release();
++  roleOwner.release();
++  positionOwner.release();
++  maskOwner.release();
++}
 +
 +struct ResRange {
 +  int asym; // 0 = any polymer chain, >= 1 = specific 1-based asymId
@@ -696,6 +705,7 @@ index 00000000..62d63101
 +  const int lane = tid & 31;
 +  const int g8 = (int)blockIdx.x;
 +  const int h = (int)blockIdx.y;
++  if (8 * g8 >= n || h >= heads) return;
 +  const int tiles = (n + 63) / 64;
 +  const int nLiveHf = (8 * g8 + 4 < n) ? 2 : 1;
 +  const uint32_t fullM = (tiles >= 32) ? 0xffffffffu : ((1u << tiles) - 1u);
@@ -760,6 +770,7 @@ index 00000000..62d63101
 +      else if (it == nTrip - 1) { qt0 = (nTrip - 1) * 4; nq = 2; isP8 = true; }
 +      else { qt0 = tiles - 3; nq = 3; }
 +    }
++    if (nq <= 0 || qt0 < 0 || qt0 >= tiles) continue;
 +
 +    uint32_t fBase = shKey, qBits = 0u;
 +    for (int q = qt0; q < qt0 + nq && q < tiles; ++q) {
@@ -1217,17 +1228,20 @@ index 00000000..62d63101
 +
 +static void ensurePassIdxDev(cudaStream_t stream) {
 +  if (!g_st.dPassIdx) {
-+    cudaMalloc(&g_st.dPassIdx, sizeof(int));
-+    int zero = 0;
-+    cudaMemcpyAsync(g_st.dPassIdx, &zero, sizeof(int), cudaMemcpyHostToDevice, stream);
++    int* ptr = nullptr;
++    if (!checkCuda(cudaMalloc(&ptr, sizeof(int)), "cudaMalloc(dPassIdx)")) return;
++    g_st.dPassIdx = ptr;
 +  }
++  checkCuda(cudaMemsetAsync(g_st.dPassIdx, 0, sizeof(int), stream), "cudaMemsetAsync(dPassIdx)");
 +}
 +
 +static void ensureAuditDev(cudaStream_t stream) {
 +  if (!g_st.dAudit) {
-+    cudaMalloc(&g_st.dAudit, sizeof(AuditDeviceBuf));
++    AuditDeviceBuf* ptr = nullptr;
++    if (!checkCuda(cudaMalloc(&ptr, sizeof(AuditDeviceBuf)), "cudaMalloc(dAudit)")) return;
++    g_st.dAudit = ptr;
 +  }
-+  cudaMemsetAsync(g_st.dAudit, 0, sizeof(AuditDeviceBuf), stream);
++  checkCuda(cudaMemsetAsync(g_st.dAudit, 0, sizeof(AuditDeviceBuf), stream), "cudaMemsetAsync(dAudit)");
 +}
 +
 +} // namespace
@@ -1259,7 +1273,7 @@ index 00000000..62d63101
 +int steer_diff_anneal_step(void) {
 +  const auto& c = cfg();
 +  if (!steer_diff_enabled()) return 0;
-+  return (c.diffMaxStep > 0 && c.diffMaxStep < 200) ? c.diffMaxStep : 0;
++  return (c.diffMaxStep > 0) ? c.diffMaxStep : 0;
 +}
 +
 +int steer_wants_per_seed_batch(void) {
@@ -1270,7 +1284,8 @@ index 00000000..62d63101
 +void steer_init_fold(int n, const int* asymId, const int* isLigand, const int* residueIndex,
 +                     uint64_t seed, cudaStream_t stream) {
 +  const auto& c = cfg();
-+  g_st.n = n;
++  drainStaging();
++  g_st.n = 0;
 +  g_st.foldSeed = seed;
 +  g_st.batchSeed = seed;
 +  g_st.passIdx = 0;
@@ -1283,7 +1298,7 @@ index 00000000..62d63101
 +  if (c.spRandSeed != 0 || steer_trunk_enabled()) ensurePassIdxDev(stream);
 +  if (c.spAudit > 0) ensureAuditDev(stream);
 +
-+  if (!steer_trunk_enabled() && !steer_diff_enabled()) return;
++  if (n <= 0 || (!steer_trunk_enabled() && !steer_diff_enabled())) return;
 +
 +  const auto maskRanges = parseResSpec(c.maskResSpec);
 +  const auto attractRanges = parseResSpec(c.attractResSpec);
@@ -1338,15 +1353,23 @@ index 00000000..62d63101
 +    }
 +  }
 +
-+  if (n > g_st.dRoleCap) {
-+    if (g_st.dRole) cudaFree(g_st.dRole);
-+    if (g_st.dResPos) cudaFree(g_st.dResPos);
-+    cudaMalloc(&g_st.dRole, (size_t)n * sizeof(uint8_t));
-+    cudaMalloc(&g_st.dResPos, (size_t)n * sizeof(int));
++  if (!g_st.dRole || !g_st.dResPos || n > g_st.dRoleCap) {
++    uint8_t* roles = nullptr;
++    int* positions = nullptr;
++    if (!checkCuda(cudaMalloc(&roles, n * sizeof(*roles)), "cudaMalloc(dRole)")) return;
++    if (!checkCuda(cudaMalloc(&positions, n * sizeof(*positions)), "cudaMalloc(dResPos)")) {
++      checkCuda(cudaFree(roles), "cudaFree(roles)");
++      return;
++    }
++    if (g_st.dRole) checkCuda(cudaFree(g_st.dRole), "cudaFree(dRole)");
++    if (g_st.dResPos) checkCuda(cudaFree(g_st.dResPos), "cudaFree(dResPos)");
++    g_st.dRole = roles;
++    g_st.dResPos = positions;
 +    g_st.dRoleCap = n;
 +  }
-+  cudaMemcpyAsync(g_st.dRole, g_st.hRole.data(), (size_t)n * sizeof(uint8_t), cudaMemcpyHostToDevice, stream);
-+  cudaMemcpyAsync(g_st.dResPos, g_st.hResPos.data(), (size_t)n * sizeof(int), cudaMemcpyHostToDevice, stream);
++  roleOwner.send(g_st.dRole, g_st.hRole.data(), n * sizeof(uint8_t), stream);
++  positionOwner.send(g_st.dResPos, g_st.hResPos.data(), n * sizeof(int), stream);
++  g_st.n = n;
 +
 +  fprintf(stderr,
 +          "[STEER_INIT] n=%d prot=%d lig=%d/%d masked=%d attract=%d ppRes=%d ppResB=%d where=%d ppWhere=%d repel=%.2f plTemp=%.2f llTemp=%.2f llRepel=%.2f ppTemp=%.2f ppRepel=%.2f ppMinSep=%d ppXor=%d drop=%.2f top=%.2f maxStep=%d seed=%llu\n",
@@ -1360,7 +1383,10 @@ index 00000000..62d63101
 +  g_st.passIdx = passIdx;
 +  g_st.foldSeed = seed;
 +  if (g_st.dPassIdx) {
-+    cudaMemcpyAsync(g_st.dPassIdx, &passIdx, sizeof(int), cudaMemcpyHostToDevice, stream);
++    const int slot = passIdx & 63;
++    passOwner[slot].release();
++    g_st.hPassRing[slot] = passIdx;
++    passOwner[slot].send(g_st.dPassIdx, &g_st.hPassRing[slot], sizeof(int), stream);
 +  }
 +}
 +
@@ -1372,7 +1398,7 @@ index 00000000..62d63101
 +                              int spDiag, uint32_t shKey, uint32_t shAll,
 +                              int spSlot, cudaStream_t stream) {
 +  const int rSeed = cfg().spRandSeed;
-+  if (rSeed == 0 || !spBuf || n <= 0 || heads <= 0) return;
++  if (rSeed == 0 || !spBuf || n <= 0 || n > 2048 || heads <= 0) return;
 +  const int g8Cnt = (n + 7) / 8;
 +  const uint32_t seedMix = (uint32_t)rSeed * 0x9e3779b1u ^ (uint32_t)(g_st.foldSeed & 0xffffffffull);
 +  steerRandSpMasksK<<<dim3((unsigned)g8Cnt, (unsigned)heads), 256, 0, stream>>>(
@@ -1386,7 +1412,7 @@ index 00000000..62d63101
 +                         int n, int heads, float scale, bool is8, bool isReuse,
 +                         cudaStream_t stream) {
 +  const auto& c = cfg();
-+  if (c.spAudit <= 0 || !g_st.dAudit || !qPtr || !kPtr || !spBuf || n <= 0 || heads <= 0) return;
++  if (c.spAudit <= 0 || !g_st.dAudit || !qPtr || !kPtr || !spBuf || n <= 0 || n > 2048 || heads != 4) return;
 +  const int kT = kStrideInfo >> 4;
 +  const int kvRg4 = ((n + 3) & ~3) >> 2;
 +  const int rgStep = c.spAuditRgStep;
@@ -1449,63 +1475,110 @@ index 00000000..62d63101
 +  const size_t totElems = (size_t)nblocks * blkElems;
 +
 +  // Save clean unperturbed TCACHE.biasHalf if annealing restore is requested
++  g_st.cleanSaved = false;
 +  if (steer_diff_anneal_step() > 0) {
-+    if (totElems > g_st.dCleanBiasCap) {
-+      if (g_st.dCleanBiasHalf) cudaFree(g_st.dCleanBiasHalf);
-+      cudaMalloc(&g_st.dCleanBiasHalf, totElems * sizeof(half));
-+      g_st.dCleanBiasCap = totElems;
++    bool allocOk = (g_st.dCleanBiasHalf != nullptr && totElems <= g_st.dCleanBiasCap);
++    if (!allocOk) {
++      if (g_st.dCleanBiasHalf) {
++        checkCuda(cudaFree(g_st.dCleanBiasHalf), "cudaFree(dCleanBiasHalf)");
++        g_st.dCleanBiasHalf = nullptr;
++        g_st.dCleanBiasCap = 0;
++      }
++      half* ptr = nullptr;
++      if (checkCuda(cudaMalloc(&ptr, totElems * sizeof(half)), "cudaMalloc(dCleanBiasHalf)")) {
++        g_st.dCleanBiasHalf = ptr;
++        g_st.dCleanBiasCap = totElems;
++        allocOk = true;
++      }
 +    }
-+    for (int b = 0; b < nblocks; ++b) {
-+      if (!biasHalf[b]) continue;
-+      cudaMemcpyAsync(g_st.dCleanBiasHalf + (size_t)b * blkElems, biasHalf[b],
-+                      blkElems * sizeof(half), cudaMemcpyDeviceToDevice, stream);
++    if (allocOk) {
++      bool copyOk = true;
++      for (int b = 0; b < nblocks; ++b) {
++        if (!biasHalf[b]) continue;
++        if (!checkCuda(cudaMemcpyAsync(g_st.dCleanBiasHalf + (size_t)b * blkElems, biasHalf[b],
++                                       blkElems * sizeof(half), cudaMemcpyDeviceToDevice, stream),
++                       "cudaMemcpyAsync(saveCleanBias)")) {
++          copyOk = false;
++          break;
++        }
++      }
++      g_st.cleanSaved = copyOk;
 +    }
-+    g_st.cleanSaved = true;
 +  }
 +
 +  // Optional Mode 2b: Auto-detect top-bias protein residues across all blocks in TCACHE
 +  float topCapValLog2 = 0.0f;
 +  const uint8_t* autoMaskDev = nullptr;
 +  if (plActive && c.plTopSuppress > 0.0f && c.plTopSuppress < 1.0f && g_st.nProt > 0) {
-+    if (n > g_st.dResScoresCap) {
-+      if (g_st.dResScores) cudaFree(g_st.dResScores);
-+      if (g_st.dAutoMask) cudaFree(g_st.dAutoMask);
-+      cudaMalloc(&g_st.dResScores, (size_t)n * sizeof(float));
-+      cudaMalloc(&g_st.dAutoMask, (size_t)n * sizeof(uint8_t));
-+      g_st.dResScoresCap = n;
-+      g_st.dAutoMaskCap = n;
++    bool scoresOk = (g_st.dResScores != nullptr && n <= g_st.dResScoresCap);
++    if (!scoresOk) {
++      if (g_st.dResScores) {
++        checkCuda(cudaFree(g_st.dResScores), "cudaFree(dResScores)");
++        g_st.dResScores = nullptr;
++        g_st.dResScoresCap = 0;
++      }
++      float* ptr = nullptr;
++      if (checkCuda(cudaMalloc(&ptr, (size_t)n * sizeof(float)), "cudaMalloc(dResScores)")) {
++        g_st.dResScores = ptr;
++        g_st.dResScoresCap = n;
++        scoresOk = true;
++      }
 +    }
-+    cudaMemsetAsync(g_st.dResScores, 0, (size_t)n * sizeof(float), stream);
-+    for (int b = 0; b < nblocks; ++b) {
-+      if (!biasHalf[b]) continue;
-+      steerScoreProtResiduesK<<<(unsigned)n, 256, 0, stream>>>(
-+          biasHalf[b], g_st.dRole, g_st.dResScores, heads, n, stride);
++    bool maskOk = (g_st.dAutoMask != nullptr && n <= g_st.dAutoMaskCap);
++    if (scoresOk && !maskOk) {
++      if (g_st.dAutoMask) {
++        checkCuda(cudaFree(g_st.dAutoMask), "cudaFree(dAutoMask)");
++        g_st.dAutoMask = nullptr;
++        g_st.dAutoMaskCap = 0;
++      }
++      uint8_t* ptr = nullptr;
++      if (checkCuda(cudaMalloc(&ptr, (size_t)n * sizeof(uint8_t)), "cudaMalloc(dAutoMask)")) {
++        g_st.dAutoMask = ptr;
++        g_st.dAutoMaskCap = n;
++        maskOk = true;
++      }
 +    }
-+    std::vector<float> hScores(n, 0.0f);
-+    cudaStreamSynchronize(stream);
-+    cudaMemcpy(hScores.data(), g_st.dResScores, (size_t)n * sizeof(float), cudaMemcpyDeviceToHost);
-+
-+    std::vector<std::pair<float, int>> protList;
-+    protList.reserve(g_st.nProt);
-+    for (int i = 0; i < n; ++i) {
-+      if ((g_st.hRole[i] & 16u) == 0u) protList.push_back({hScores[i] / (float)nblocks, i});
++    if (scoresOk && maskOk && checkCuda(cudaMemsetAsync(g_st.dResScores, 0, (size_t)n * sizeof(float), stream),
++                                        "cudaMemsetAsync(dResScores)")) {
++      int activeBlocks = 0;
++      for (int b = 0; b < nblocks; ++b) {
++        if (!biasHalf[b]) continue;
++        ++activeBlocks;
++        steerScoreProtResiduesK<<<(unsigned)n, 256, 0, stream>>>(
++            biasHalf[b], g_st.dRole, g_st.dResScores, heads, n, stride);
++      }
++      if (activeBlocks > 0 &&
++          checkCuda(cudaStreamSynchronize(stream), "cudaStreamSynchronize(resScores)")) {
++        std::vector<float> hScores(n, 0.0f);
++        if (checkCuda(cudaMemcpy(hScores.data(), g_st.dResScores, (size_t)n * sizeof(float),
++                                 cudaMemcpyDeviceToHost), "cudaMemcpy(dResScores)")) {
++          std::vector<std::pair<float, int>> protList;
++          protList.reserve(g_st.nProt);
++          for (int i = 0; i < n; ++i) {
++            if ((g_st.hRole[i] & 16u) == 0u) protList.push_back({hScores[i] / (float)activeBlocks, i});
++          }
++          if (!protList.empty()) {
++            std::sort(protList.begin(), protList.end(),
++                      [](const auto& a, const auto& b) { return a.first > b.first; });
++            const int kTop = std::max(1, std::min((int)protList.size(),
++                                                  (int)ceilf(c.plTopSuppress * (float)protList.size())));
++            topCapValLog2 = (kTop < (int)protList.size()) ? protList[kTop].first : protList.back().first;
++            maskOwner.release();
++            g_st.hAuto.assign(n, 0);
++            for (int k = 0; k < kTop; ++k) g_st.hAuto[protList[k].second] = 1;
++            maskOwner.send(g_st.dAutoMask, g_st.hAuto.data(), n * sizeof(uint8_t), stream);
++            autoMaskDev = g_st.dAutoMask;
++            fprintf(stderr, "[STEER_TOP_SUPPRESS] seed=%llu top_k=%d/%zu q_cut_log2=%.3f top5_res=",
++                    (unsigned long long)g_st.batchSeed, kTop, protList.size(), topCapValLog2);
++            for (int k = 0; k < std::min(5, kTop); ++k) {
++              int tok = protList[k].second;
++              fprintf(stderr, "%s%d(%.2f)", k ? "," : "", g_st.hResIdx[tok], protList[k].first);
++            }
++            fprintf(stderr, "\n");
++          }
++        }
++      }
 +    }
-+    std::sort(protList.begin(), protList.end(),
-+              [](const auto& a, const auto& b) { return a.first > b.first; });
-+    const int kTop = std::max(1, std::min((int)protList.size(), (int)ceilf(c.plTopSuppress * (float)protList.size())));
-+    topCapValLog2 = (kTop < (int)protList.size()) ? protList[kTop].first : protList.back().first;
-+    std::vector<uint8_t> hAuto(n, 0);
-+    for (int k = 0; k < kTop; ++k) hAuto[protList[k].second] = 1;
-+    cudaMemcpyAsync(g_st.dAutoMask, hAuto.data(), (size_t)n * sizeof(uint8_t), cudaMemcpyHostToDevice, stream);
-+    autoMaskDev = g_st.dAutoMask;
-+
-+    fprintf(stderr, "[STEER_TOP_SUPPRESS] seed=%llu top_k=%d/%zu q_cut_log2=%.3f top5_res=",
-+            (unsigned long long)g_st.batchSeed, kTop, protList.size(), topCapValLog2);
-+    for (int k = 0; k < std::min(5, kTop); ++k) {
-+      int tok = protList[k].second;
-+      fprintf(stderr, "%s%d(%.2f)", k ? "," : "", g_st.hResIdx[tok], protList[k].first);
-+    }
-+    fprintf(stderr, "\n");
 +  }
 +
 +  const size_t total = (size_t)heads * (size_t)n * (size_t)n;
@@ -1535,18 +1608,22 @@ index 00000000..62d63101
 +
 +void steer_restore_clean_diffusion_bias(half* const* biasHalf, int nblocks, int heads, int n,
 +                                        int stride, cudaStream_t stream) {
-+  if (!g_st.cleanSaved || !g_st.dCleanBiasHalf || !biasHalf || nblocks <= 0) return;
++  if (!g_st.cleanSaved || !g_st.dCleanBiasHalf || !biasHalf ||
++      nblocks <= 0 || heads <= 0 || n <= 0 || stride <= 0) return;
 +  const size_t blkElems = (size_t)heads * (size_t)n * (size_t)stride;
 +  if ((size_t)nblocks * blkElems > g_st.dCleanBiasCap) return;
 +  for (int b = 0; b < nblocks; ++b) {
 +    if (!biasHalf[b]) continue;
-+    cudaMemcpyAsync(biasHalf[b], g_st.dCleanBiasHalf + (size_t)b * blkElems,
-+                    blkElems * sizeof(half), cudaMemcpyDeviceToDevice, stream);
++    checkCuda(cudaMemcpyAsync(biasHalf[b], g_st.dCleanBiasHalf + (size_t)b * blkElems,
++                              blkElems * sizeof(half), cudaMemcpyDeviceToDevice, stream),
++              "cudaMemcpyAsync(restoreCleanBias)");
 +  }
 +  ++g_st.diffRestoreCalls;
 +}
 +
-+void steer_finish_fold(cudaStream_t stream) {
++void steer_finish_fold(cudaStream_t stream, bool overflow) {
++  drainStaging();
++  if (overflow) return;
 +  const auto& c = cfg();
 +  if (c.spAudit > 0 && g_st.dAudit) {
 +    AuditDeviceBuf hBuf{};
@@ -1591,3 +1668,48 @@ index 00000000..62d63101
 +}
 +
 +} // extern "C"
+diff --git b/af3/src/steer_hooks.h b/af3/src/steer_hooks.h
+new file mode 100644
+index 000000000000..dfa8e719e40a
+--- /dev/null
++++ b/af3/src/steer_hooks.h
+@@ -0,0 +1,39 @@
++#pragma once
++#include <cuda_fp16.h>
++#include <cuda_runtime.h>
++#include <stdint.h>
++
++extern "C" {
++void steer_stage_fatal(void);
++void steer_init_fold(int n, const int* asymId, const int* isLigand, const int* residueIndex,
++                     uint64_t seed, cudaStream_t stream);
++void steer_set_recycle(int passIdx, int totalPasses, uint64_t seed, cudaStream_t stream);
++void steer_set_batch_seed(uint64_t seed);
++void steer_finish_fold(cudaStream_t stream, bool overflow);
++
++int steer_sp_rand_seed(void);
++int steer_sp_audit_enabled(void);
++int steer_trunk_enabled(void);
++int steer_diff_enabled(void);
++int steer_diff_anneal_step(void);
++int steer_wants_per_seed_batch(void);
++
++void steer_randomize_sp_masks(uint32_t* spBuf, int n, int heads, int itemKind,
++                              int spDiag, uint32_t shKey, uint32_t shAll,
++                              int spSlot, cudaStream_t stream);
++
++void steer_audit_sp_mass(const void* qPtr, const void* kPtr,
++                         const half* rawBias, int biasD0, int biasD1, bool biasT,
++                         int qLayout, int kStrideInfo, const uint32_t* spBuf,
++                         int n, int heads, float scale, bool is8, bool isReuse,
++                         cudaStream_t stream);
++
++void steer_trunk_triattn_bias(half* bias, int heads, int n, int stride, bool biasIsTrans,
++                              const char* pre, bool tr, cudaStream_t stream);
++
++void steer_prepare_diffusion_bias(half* const* biasHalf, int nblocks, int heads, int n,
++                                  int stride, cudaStream_t stream);
++
++void steer_restore_clean_diffusion_bias(half* const* biasHalf, int nblocks, int heads, int n,
++                                        int stride, cudaStream_t stream);
++}
