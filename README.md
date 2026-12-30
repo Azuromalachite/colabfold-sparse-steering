@@ -77,6 +77,24 @@ This behavior is not an OpenBind-0 quirk. Running the exact same compiled attent
 
 ---
 
+## 5. Multi-Ligand Mechanisms, State Switches & Antibody–Antigen Steering
+
+Three lightweight, opt-in extensions to the same compiled hooks — per-ligand targeting, cross-ligand pair softening, and bipartite protein–protein steering (all zero-diff when off) — extend training-free steering across complex multi-entity drug mechanisms and antibody–antigen docking:
+
+- **Direct affinity competition & dual-ligand stacking**: On **HSP90α**, unsteered folding memorizes 20 µM ADP and ejects 10,000×-tighter 1.7 nM Luminespib (0/30); steering ADP alone snaps Luminespib onto the crystal pose 30/30 (0.43 Å, pLDDT 71.1 → 94.0, 0% ligand clash). On **DHFR**, steering reversibly toggles the exact same pocket 30/30 (0% clash) between 5 pM MTX (0.32 Å) and 180°-flipped 40 nM FOL (0.23 Å) while leaving native NADPH untouched. On **ABL1**, two drugs dock simultaneously into pockets 28 Å apart (Nilotinib + Asciminib, 0% clash) while cleanly rejecting counterfactual swaps; on **PPARγ**, providing true 2:1 stoichiometry cracks Stage 8's 0/30 single-ligand negative by stacking both copies of T2384 together inside the Y-shaped pocket (0.67 Å, 0% ligand clash).
+
+![Figure 7: PyMOL 3D multi-ligand competition, dual-pocket pharmacology, and cooperative stacking](figures/fig_pymol_stage9_competition.png)
+
+*Figure 7. Multi-ligand steering across direct affinity competition and dual-ligand mechanisms: (**a**) HSP90α Luminespib vs ADP (6LTI/1BYQ, 30/30 rescue), (**b**) DHFR reversible MTX vs 180°-flipped FOL toggle (1U72/2W3M, 30/30 clean), (**c**) ABL1 simultaneous ATP + myristoyl dual-pocket docking (5MO4), and (**d**) PPARγ cooperative 2× T2384 stacking in one pocket (3K8S).*
+
+- **2026 state switches, molecular glues, wedges & blind antibody–antigen rescue**: On Dec 2026 **EGFR** (36JV), surgical αC-helix softening swings the helix from closed αC-in into αC-out (0.88 Å, 30/30 switched) and boosts clean A1DJT docking 14× (1/30 → 14/30, 0.95 Å). Gentle interface steering unlocks High CAPRI quality on the Nov 2026 **KRAS Q61H–CypA–A1AOL** neomorphic molecular glue (36JM, DockQ 0.815, 0% clash) and sharpens **Brefeldin A** wedging at the **Arf1–Sec7–GDP** interface (1S9D, 0.78 Å). Finally, on the FoldBench failure **KRas G12V + Nanobody 84** (8BE3), 100% blind cross-chain softening (zero epitope labels) rescues Nanobody 84 from a 60 Å decoy lock (DockQ 0.009) straight onto the Switch-I crystal epitope at Medium CAPRI quality (DockQ 0.541), while honestly separating hidden-basin rescue from genuinely absent epitope basins (8UP2, 9S9E Site 2).
+
+![Figure 8: PyMOL 3D 2026 EGFR state switch, blind KRas-Nb84 rescue, molecular glue, and interfacial wedge](figures/fig_pymol_stage9_switches_ab.png)
+
+*Figure 8. State switching, antibody–antigen rescue, and ternary drug mechanisms: (**a**) EGFR αC-in to αC-out switch + A1DJT (36JV, Dec 2026, 14× clean boost), (**b**) KRas G12V + Nanobody 84 100% blind rescue (8BE3, DockQ 0.541), (**c**) KRAS Q61H + CypA + A1AOL neomorphic molecular glue (36JM, Nov 2026, DockQ 0.815), and (**d**) Arf1–Sec7–GDP + Brefeldin A interfacial wedge (1S9D, 0.78 Å).*
+
+---
+
 ## Dive Deeper
 
 All full benchmark tables, statistical controls, PoseBusters chemistry checks, blind ranking analyses, post-cutoff validations, speed-vs-accuracy limit maps, CUDA patches, and showcase structures live in separate documents:
@@ -86,5 +104,6 @@ All full benchmark tables, statistical controls, PoseBusters chemistry checks, b
 - **Sparse attention speed-vs-accuracy limit map**: [`docs/03_SPARSE_ATTENTION_LIMIT_MAP.md`](docs/03_SPARSE_ATTENTION_LIMIT_MAP.md) · [`Figure S2`](figures/fig2_sparse_limit_map.png)
 - **Small-molecule steering methods, holdout tables, PoseBusters, specificity & post-cutoff tests**: [`docs/04_SMALL_MOLECULE_STEERING.md`](docs/04_SMALL_MOLECULE_STEERING.md) · [`Figure S3`](figures/fig3_before_after_pocket_discovery.png) · [`steering/results/`](steering/results/)
 - **SI — Steering vs. brute-force sampling (N=100), MSA subsampling & high diffusion noise**: [`docs/05_BASELINES_SI.md`](docs/05_BASELINES_SI.md) · [`Figure S4`](figures/fig_si_baselines.png)
+- **Multi-ligand competition, state switches, glues, wedges & antibody–antigen steering (23 targets, 107 arms)**: [`docs/06_STAGE9_DRUG_MECHANISMS_AND_ANTIBODIES.md`](docs/06_STAGE9_DRUG_MECHANISMS_AND_ANTIBODIES.md) · [`stage9_drugmech_summary.json`](steering/results/stage9_drugmech_summary.json)
 - **CUDA patch, PyMOL & plotting scripts, and showcase `.cif` structures**: [`steering/patch/`](steering/patch/) · [`steering/scripts/`](steering/scripts/) · [`scripts/`](scripts/) · [`steering/showcase_structures/`](steering/showcase_structures/)
 - **Full credits, challenge contributors, team & PDB citations**: [`docs/CREDITS.md`](docs/CREDITS.md)

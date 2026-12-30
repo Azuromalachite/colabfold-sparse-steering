@@ -339,10 +339,10 @@ index 00000000..43619db0
 +}
 diff --git a/af3/src/steer_hooks.cu b/af3/src/steer_hooks.cu
 new file mode 100644
-index 00000000..38acfabd
+index 00000000..62d63101
 --- /dev/null
 +++ b/af3/src/steer_hooks.cu
-@@ -0,0 +1,1130 @@
+@@ -0,0 +1,1248 @@
 +// Training-free conformational & small-molecule alt-pose steering hooks
 +// + GENIE matched-popcount random-mask control + KITE per-query omitted-mass audit.
 +// Compiled as standalone side .cu via scripts/fast_cu_relink.py (0 spills, 0 C751x).
@@ -387,7 +387,9 @@ index 00000000..38acfabd
 +  int ppMinSep = 12;          // minimum |res_i - res_j| for intra-chain protein <-> protein steering
 +  float ppRepel = 0.0f;       // natural-log penalty for long-range protein <-> protein contacts touching ppResSpec
 +  int ppXor = 1;              // 1 = cross-boundary (inPp_i != inPp_j); 0 = (inPp_i || inPp_j)
-+  int ppGlobalTemp = 0;       // 1 = apply ppTemp globally even when ppResSpec is set
++  int ppGlobalTemp = 0;       // 1 = apply ppTemp globally; 2 = apply ppTemp to ppXor while ppRepel hits ppResB
++  float llTemp = 1.0f;        // > 1.0 divides cross-ligand (asym_i != asym_j) bias by llTemp
++  float llRepel = 0.0f;       // natural-log penalty subtracted from cross-ligand bias
 +  int diffMaxStep = 0;        // 0 or >=200 = no annealing; 1..199 = restore clean TCACHE at step+1
 +  int cleanConf = 1;          // 1 = never steer confidence.* blocks
 +  int verbose = 0;
@@ -395,6 +397,8 @@ index 00000000..38acfabd
 +  std::string maskResSpec;
 +  std::string attractResSpec;
 +  std::string ppResSpec;
++  std::string ppResBSpec;
++  std::string ligAsymSpec;
 +};
 +
 +static SteerCfg g_cfg;
@@ -429,6 +433,9 @@ index 00000000..38acfabd
 +    if (const char* s = getenv("AF3_STEER_MASK_RES")) g_cfg.maskResSpec = s;
 +    if (const char* s = getenv("AF3_STEER_ATTRACT_RES")) g_cfg.attractResSpec = s;
 +    if (const char* s = getenv("AF3_STEER_PP_RES")) g_cfg.ppResSpec = s;
++    if (const char* s = getenv("AF3_STEER_PP_RES_B")) g_cfg.ppResBSpec = s;
++    else if (const char* s = getenv("AF3_STEER_PP_MASK_B")) g_cfg.ppResBSpec = s;
++    if (const char* s = getenv("AF3_STEER_LIG_ASYM")) g_cfg.ligAsymSpec = s;
 +    if (const char* s = getenv("AF3_STEER_REPEL")) g_cfg.repel = (float)atof(s);
 +    else if (const char* s = getenv("AF3_STEER_PENALTY")) g_cfg.repel = (float)atof(s);
 +    if (const char* s = getenv("AF3_STEER_ATTRACT")) g_cfg.attract = (float)atof(s);
@@ -447,6 +454,8 @@ index 00000000..38acfabd
 +    if (const char* s = getenv("AF3_STEER_PP_REPEL")) g_cfg.ppRepel = (float)atof(s);
 +    if (const char* s = getenv("AF3_STEER_PP_XOR")) g_cfg.ppXor = atoi(s);
 +    if (const char* s = getenv("AF3_STEER_PP_GLOBAL_TEMP")) g_cfg.ppGlobalTemp = atoi(s);
++    if (const char* s = getenv("AF3_STEER_LL_TEMP")) g_cfg.llTemp = (float)atof(s);
++    if (const char* s = getenv("AF3_STEER_LL_REPEL")) g_cfg.llRepel = (float)atof(s);
 +    if (const char* s = getenv("AF3_STEER_DIFF_MAXSTEP")) g_cfg.diffMaxStep = atoi(s);
 +    else if (const char* s = getenv("AF3_STEER_END_STEP")) g_cfg.diffMaxStep = atoi(s);
 +    if (const char* s = getenv("AF3_STEER_CLEAN_CONF")) g_cfg.cleanConf = atoi(s);
@@ -466,6 +475,10 @@ index 00000000..38acfabd
 +static bool hasAnyPpOp(const SteerCfg& c) {
 +  return (fabsf(c.ppTemp - 1.0f) > 1e-5f) ||
 +         (!c.ppResSpec.empty() && c.ppRepel != 0.0f);
++}
++
++static bool hasAnyLlOp(const SteerCfg& c) {
++  return (fabsf(c.llTemp - 1.0f) > 1e-5f) || (c.llRepel != 0.0f);
 +}
 +
 +// ---------------------------------------------------------------------------
@@ -499,10 +512,12 @@ index 00000000..38acfabd
 +  int nMasked = 0;
 +  int nAttract = 0;
 +  int nPpRes = 0;
++  int nPpResB = 0;
 +  int nLigand = 0;
++  int nAnyLigand = 0;
 +  int nProt = 0;
 +
-+  std::vector<uint8_t> hRole;   // bits 0..1: 0=prot, 1=masked_prot, 2=ligand, 3=attract_prot; bit 2 (4): pp_res
++  std::vector<uint8_t> hRole;   // bits 0..1: 0=prot/unsteered_lig, 1=masked_prot, 2=steered_lig, 3=attract_prot; bit 2 (4): pp_res; bit 3 (8): pp_res_b; bit 4 (16): any_ligand
 +  std::vector<int> hAsym;
 +  std::vector<int> hResIdx;
 +  std::vector<int> hResPos;     // asym * 65536 + resIdx (same-chain |pos_i - pos_j| == |res_i - res_j|)
@@ -565,6 +580,14 @@ index 00000000..38acfabd
 +        int v = atoi(cs.c_str());
 +        asym = (v <= 0) ? 1 : v;
 +      }
++      if (tok.empty() || tok == "*") {
++        out.push_back({asym, 0, 1000000000});
++        continue;
++      }
++    } else if (tok.size() == 1 && std::isalpha((unsigned char)tok[0])) {
++      char ch = (char)std::toupper((unsigned char)tok[0]);
++      out.push_back({(ch - 'A') + 1, 0, 1000000000});
++      continue;
 +    }
 +    size_t dash = tok.find('-');
 +    int lo = 0, hi = 0;
@@ -578,6 +601,36 @@ index 00000000..38acfabd
 +    out.push_back({asym, lo, hi});
 +  }
 +  return out;
++}
++
++static std::vector<int> parseAsymSet(const std::string& spec) {
++  std::vector<int> out;
++  if (spec.empty()) return out;
++  size_t pos = 0;
++  while (pos < spec.size()) {
++    size_t comma = spec.find(',', pos);
++    if (comma == std::string::npos) comma = spec.size();
++    std::string tok = spec.substr(pos, comma - pos);
++    pos = comma + 1;
++    size_t a = 0, b = tok.size();
++    while (a < b && std::isspace((unsigned char)tok[a])) ++a;
++    while (b > a && std::isspace((unsigned char)tok[b - 1])) --b;
++    tok = tok.substr(a, b - a);
++    if (tok.empty()) continue;
++    int asym = 0;
++    if (tok.size() == 1 && std::isalpha((unsigned char)tok[0])) {
++      asym = (std::toupper((unsigned char)tok[0]) - 'A') + 1;
++    } else {
++      asym = atoi(tok.c_str());
++    }
++    if (asym > 0) out.push_back(asym);
++  }
++  return out;
++}
++
++static bool matchAsymSet(const std::vector<int>& set, int asym) {
++  for (int v : set) if (v == asym) return true;
++  return false;
 +}
 +
 +static bool matchRanges(const std::vector<ResRange>& rs, int asym, int resIdx) {
@@ -916,8 +969,9 @@ index 00000000..38acfabd
 +    int heads, int n, int stride, int biasIsTrans,
 +    int plActive, float repelLog2, float attractLog2, float invTemp,
 +    float dropProb, float dropPenLog2, int patchSize,
++    int llActive, float llInvTemp, float llRepelLog2,
 +    int ppActive, float ppInvTemp, float ppRepelLog2,
-+    int ppMinSep, int ppXor, int ppApplyGlobalTemp,
++    int ppMinSep, int ppXor, int ppApplyGlobalTemp, int hasPpResB,
 +    uint32_t seedHash, uint32_t blockHash) {
 +  const size_t total = (size_t)heads * (size_t)n * (size_t)n;
 +  const size_t idx = (size_t)blockIdx.x * blockDim.x + threadIdx.x;
@@ -935,11 +989,13 @@ index 00000000..38acfabd
 +  const uint8_t riBase = ri & 3u;
 +  const uint8_t rjBase = rj & 3u;
 +
++  const bool iAnyLig = (ri & 16u) != 0u;
++  const bool jAnyLig = (rj & 16u) != 0u;
 +  const bool iLig = (riBase == 2u);
 +  const bool jLig = (rjBase == 2u);
 +
-+  if (iLig != jLig) {
-+    if (!plActive) return;
++  if (iAnyLig != jAnyLig) {
++    if (!plActive || (!iLig && !jLig)) return;
 +    const size_t off = ((size_t)h * (size_t)n + (size_t)r) * (size_t)stride + (size_t)c;
 +    float v = __half2float(bias[off]);
 +    if (!isfinite(v)) return;
@@ -966,14 +1022,33 @@ index 00000000..38acfabd
 +    return;
 +  }
 +
-+  if (!iLig && ppActive) {
++  if (iAnyLig) {
++    if (!llActive || (!iLig && !jLig)) return;
++    if ((resPos[qi] >> 16) == (resPos[kj] >> 16)) return;
++    const size_t off = ((size_t)h * (size_t)n + (size_t)r) * (size_t)stride + (size_t)c;
++    float v = __half2float(bias[off]);
++    if (!isfinite(v)) return;
++    if (llInvTemp != 1.0f) v *= llInvTemp;
++    if (llRepelLog2 != 0.0f) v -= llRepelLog2;
++    if (v < -kClampBiasLog2) v = -kClampBiasLog2;
++    if (v >  kClampBiasLog2) v =  kClampBiasLog2;
++    bias[off] = __float2half(v);
++    return;
++  }
++
++  if (ppActive) {
 +    const int sep = resPos[qi] - resPos[kj];
 +    if ((sep < 0 ? -sep : sep) < ppMinSep) return; // keep 100% of local secondary-structure contacts untouched!
 +
 +    const bool iPp = (ri & 4u) != 0u;
 +    const bool jPp = (rj & 4u) != 0u;
-+    const bool hitPpRes = ppXor ? (iPp != jPp) : (iPp || jPp);
-+    const bool doTemp = (ppInvTemp != 1.0f) && (ppApplyGlobalTemp || hitPpRes);
++    const bool hitXor = ppXor ? (iPp != jPp) : (iPp || jPp);
++    const bool hitPpRes = hasPpResB
++        ? ((iPp && ((rj & 8u) != 0u)) || (jPp && ((ri & 8u) != 0u)))
++        : hitXor;
++    const bool doTemp = (ppInvTemp != 1.0f) && (hasPpResB
++        ? (ppApplyGlobalTemp == 2 || (ppApplyGlobalTemp == 1 ? hitXor : hitPpRes))
++        : (ppApplyGlobalTemp != 0 || hitPpRes));
 +    const bool doRepel = (ppRepelLog2 != 0.0f) && hitPpRes;
 +    if (!doTemp && !doRepel) return;
 +
@@ -997,7 +1072,7 @@ index 00000000..38acfabd
 +    float* __restrict__ outScores,
 +    int heads, int n, int stride) {
 +  const int prot = (int)blockIdx.x;
-+  if (prot >= n || (role[prot] & 3u) == 2u) return;
++  if (prot >= n || (role[prot] & 16u) != 0u) return;
 +  const int tid = (int)threadIdx.x;
 +  float sum = 0.0f;
 +  int cnt = 0;
@@ -1040,8 +1115,9 @@ index 00000000..38acfabd
 +    int plActive, float repelLog2, float attractLog2, float invTemp,
 +    float dropProb, float dropPenLog2, int dropPerBlock, int patchSize,
 +    int topCapMode, float topCapValLog2, float topPenLog2,
++    int llActive, float llInvTemp, float llRepelLog2,
 +    int ppActive, float ppInvTemp, float ppRepelLog2,
-+    int ppMinSep, int ppXor, int ppApplyGlobalTemp,
++    int ppMinSep, int ppXor, int ppApplyGlobalTemp, int hasPpResB,
 +    uint32_t seedHash) {
 +  const size_t total = (size_t)heads * (size_t)n * (size_t)n;
 +  const size_t idx = (size_t)blockIdx.x * blockDim.x + threadIdx.x;
@@ -1056,11 +1132,13 @@ index 00000000..38acfabd
 +  const uint8_t rj = role[j];
 +  const uint8_t riBase = ri & 3u;
 +  const uint8_t rjBase = rj & 3u;
++  const bool iAnyLig = (ri & 16u) != 0u;
++  const bool jAnyLig = (rj & 16u) != 0u;
 +  const bool iLig = (riBase == 2u);
 +  const bool jLig = (rjBase == 2u);
 +
-+  if (iLig != jLig) {
-+    if (!plActive) return;
++  if (iAnyLig != jAnyLig) {
++    if (!plActive || (!iLig && !jLig)) return;
 +    const size_t off = ((size_t)h * (size_t)n + (size_t)i) * (size_t)stride + (size_t)j;
 +    float v = __half2float(bh[off]);
 +    if (!isfinite(v)) return;
@@ -1096,14 +1174,33 @@ index 00000000..38acfabd
 +    return;
 +  }
 +
-+  if (!iLig && ppActive) {
++  if (iAnyLig) {
++    if (!llActive || (!iLig && !jLig)) return;
++    if ((resPos[i] >> 16) == (resPos[j] >> 16)) return;
++    const size_t off = ((size_t)h * (size_t)n + (size_t)i) * (size_t)stride + (size_t)j;
++    float v = __half2float(bh[off]);
++    if (!isfinite(v)) return;
++    if (llInvTemp != 1.0f) v *= llInvTemp;
++    if (llRepelLog2 != 0.0f) v -= llRepelLog2;
++    if (v < -kClampBiasLog2) v = -kClampBiasLog2;
++    if (v >  kClampBiasLog2) v =  kClampBiasLog2;
++    bh[off] = __float2half(v);
++    return;
++  }
++
++  if (ppActive) {
 +    const int sep = resPos[i] - resPos[j];
 +    if ((sep < 0 ? -sep : sep) < ppMinSep) return; // keep 100% of local secondary-structure contacts untouched!
 +
 +    const bool iPp = (ri & 4u) != 0u;
 +    const bool jPp = (rj & 4u) != 0u;
-+    const bool hitPpRes = ppXor ? (iPp != jPp) : (iPp || jPp);
-+    const bool doTemp = (ppInvTemp != 1.0f) && (ppApplyGlobalTemp || hitPpRes);
++    const bool hitXor = ppXor ? (iPp != jPp) : (iPp || jPp);
++    const bool hitPpRes = hasPpResB
++        ? ((iPp && ((rj & 8u) != 0u)) || (jPp && ((ri & 8u) != 0u)))
++        : hitXor;
++    const bool doTemp = (ppInvTemp != 1.0f) && (hasPpResB
++        ? (ppApplyGlobalTemp == 2 || (ppApplyGlobalTemp == 1 ? hitXor : hitPpRes))
++        : (ppApplyGlobalTemp != 0 || hitPpRes));
 +    const bool doRepel = (ppRepelLog2 != 0.0f) && hitPpRes;
 +    if (!doTemp && !doRepel) return;
 +
@@ -1146,15 +1243,17 @@ index 00000000..38acfabd
 +int steer_trunk_enabled(void) {
 +  const auto& c = cfg();
 +  const bool plOn = ((c.where & 1) != 0 && hasAnyPlOp(c));
++  const bool llOn = ((c.where & 1) != 0 && hasAnyLlOp(c));
 +  const bool ppOn = ((effectivePpWhere(c) & 1) != 0 && hasAnyPpOp(c));
-+  return (plOn || ppOn) ? 1 : 0;
++  return (plOn || llOn || ppOn) ? 1 : 0;
 +}
 +
 +int steer_diff_enabled(void) {
 +  const auto& c = cfg();
 +  const bool plOn = ((c.where & 2) != 0 && hasAnyPlOp(c));
++  const bool llOn = ((c.where & 2) != 0 && hasAnyLlOp(c));
 +  const bool ppOn = ((effectivePpWhere(c) & 2) != 0 && hasAnyPpOp(c));
-+  return (plOn || ppOn) ? 1 : 0;
++  return (plOn || llOn || ppOn) ? 1 : 0;
 +}
 +
 +int steer_diff_anneal_step(void) {
@@ -1189,6 +1288,8 @@ index 00000000..38acfabd
 +  const auto maskRanges = parseResSpec(c.maskResSpec);
 +  const auto attractRanges = parseResSpec(c.attractResSpec);
 +  const auto ppRanges = parseResSpec(c.ppResSpec);
++  const auto ppRangesB = parseResSpec(c.ppResBSpec);
++  const auto ligAsyms = parseAsymSet(c.ligAsymSpec);
 +
 +  g_st.hRole.assign(n, 0);
 +  g_st.hAsym.assign(n, 1);
@@ -1197,19 +1298,24 @@ index 00000000..38acfabd
 +  g_st.nMasked = 0;
 +  g_st.nAttract = 0;
 +  g_st.nPpRes = 0;
++  g_st.nPpResB = 0;
 +  g_st.nLigand = 0;
++  g_st.nAnyLigand = 0;
 +  g_st.nProt = 0;
 +
 +  for (int i = 0; i < n; ++i) {
 +    const int asy = asymId ? asymId[i] : 1;
 +    const int res = residueIndex ? residueIndex[i] : (i + 1);
++    const int resClamped = std::max(0, std::min(65535, res));
 +    const bool lig = (isLigand && isLigand[i] != 0);
 +    g_st.hAsym[i] = asy;
 +    g_st.hResIdx[i] = res;
-+    g_st.hResPos[i] = asy * 65536 + res;
++    g_st.hResPos[i] = asy * 65536 + resClamped;
 +    if (lig) {
-+      g_st.hRole[i] = 2;
-+      ++g_st.nLigand;
++      ++g_st.nAnyLigand;
++      const bool steered = c.ligAsymSpec.empty() || matchAsymSet(ligAsyms, asy);
++      g_st.hRole[i] = steered ? (uint8_t)(2u | 16u) : (uint8_t)16u;
++      if (steered) ++g_st.nLigand;
 +    } else {
 +      ++g_st.nProt;
 +      uint8_t rcode = 0;
@@ -1223,6 +1329,10 @@ index 00000000..38acfabd
 +      if (!ppRanges.empty() && matchRanges(ppRanges, asy, res)) {
 +        rcode |= 4u;
 +        ++g_st.nPpRes;
++      }
++      if (!ppRangesB.empty() && matchRanges(ppRangesB, asy, res)) {
++        rcode |= 8u;
++        ++g_st.nPpResB;
 +      }
 +      g_st.hRole[i] = rcode;
 +    }
@@ -1239,9 +1349,9 @@ index 00000000..38acfabd
 +  cudaMemcpyAsync(g_st.dResPos, g_st.hResPos.data(), (size_t)n * sizeof(int), cudaMemcpyHostToDevice, stream);
 +
 +  fprintf(stderr,
-+          "[STEER_INIT] n=%d prot=%d lig=%d masked=%d attract=%d ppRes=%d where=%d ppWhere=%d repel=%.2f plTemp=%.2f ppTemp=%.2f ppRepel=%.2f ppMinSep=%d ppXor=%d drop=%.2f top=%.2f maxStep=%d seed=%llu\n",
-+          n, g_st.nProt, g_st.nLigand, g_st.nMasked, g_st.nAttract, g_st.nPpRes,
-+          c.where, effectivePpWhere(c), c.repel, c.plTemp, c.ppTemp, c.ppRepel, c.ppMinSep, c.ppXor,
++          "[STEER_INIT] n=%d prot=%d lig=%d/%d masked=%d attract=%d ppRes=%d ppResB=%d where=%d ppWhere=%d repel=%.2f plTemp=%.2f llTemp=%.2f llRepel=%.2f ppTemp=%.2f ppRepel=%.2f ppMinSep=%d ppXor=%d drop=%.2f top=%.2f maxStep=%d seed=%llu\n",
++          n, g_st.nProt, g_st.nLigand, g_st.nAnyLigand, g_st.nMasked, g_st.nAttract, g_st.nPpRes, g_st.nPpResB,
++          c.where, effectivePpWhere(c), c.repel, c.plTemp, c.llTemp, c.llRepel, c.ppTemp, c.ppRepel, c.ppMinSep, c.ppXor,
 +          c.plDrop, c.plTopSuppress, c.diffMaxStep,
 +          (unsigned long long)seed);
 +}
@@ -1299,14 +1409,17 @@ index 00000000..38acfabd
 +  if (c.cleanConf && pre && strncmp(pre, "confidence.", 11) == 0) return;
 +
 +  const bool plActive = ((c.where & 1) != 0 && hasAnyPlOp(c) && g_st.nLigand > 0);
++  const bool llActive = ((c.where & 1) != 0 && hasAnyLlOp(c) && g_st.nLigand > 0 && g_st.nAnyLigand > 1);
 +  const bool ppActive = ((effectivePpWhere(c) & 1) != 0 && hasAnyPpOp(c) && g_st.nProt > 0);
-+  if (!plActive && !ppActive) return;
++  if (!plActive && !llActive && !ppActive) return;
 +
 +  const size_t total = (size_t)heads * (size_t)n * (size_t)n;
 +  const unsigned grid = (unsigned)((total + 255u) / 256u);
 +  const float invTemp = (fabsf(c.plTemp - 1.0f) > 1e-5f && c.plTemp > 0.0f) ? (1.0f / c.plTemp) : 1.0f;
++  const float llInvTemp = (fabsf(c.llTemp - 1.0f) > 1e-5f && c.llTemp > 0.0f) ? (1.0f / c.llTemp) : 1.0f;
 +  const float ppInvTemp = (fabsf(c.ppTemp - 1.0f) > 1e-5f && c.ppTemp > 0.0f) ? (1.0f / c.ppTemp) : 1.0f;
-+  const int ppApplyGlobalTemp = (c.ppResSpec.empty() || c.ppGlobalTemp != 0) ? 1 : 0;
++  const int ppApplyGlobalTemp = c.ppResSpec.empty() ? 1 : c.ppGlobalTemp;
++  const int hasPpResB = c.ppResBSpec.empty() ? 0 : 1;
 +  const uint32_t seedHash = (uint32_t)(g_st.foldSeed ^ (g_st.foldSeed >> 32) ^ 0x517cc1b7u);
 +  const uint32_t blockHash = fnv1a32(pre) ^ (tr ? 0xa5a55a5au : 0u);
 +
@@ -1315,8 +1428,9 @@ index 00000000..38acfabd
 +      heads, n, stride, biasIsTrans ? 1 : 0,
 +      plActive ? 1 : 0, c.repel * kLog2E, c.attract * kLog2E, invTemp,
 +      c.plDrop, c.plDropPen * kLog2E, c.patchSize,
++      llActive ? 1 : 0, llInvTemp, c.llRepel * kLog2E,
 +      ppActive ? 1 : 0, ppInvTemp, c.ppRepel * kLog2E,
-+      c.ppMinSep, c.ppXor, ppApplyGlobalTemp,
++      c.ppMinSep, c.ppXor, ppApplyGlobalTemp, hasPpResB,
 +      seedHash, blockHash);
 +  ++g_st.trunkCalls;
 +}
@@ -1327,8 +1441,9 @@ index 00000000..38acfabd
 +  if (!steer_diff_enabled() || !biasHalf || !g_st.dRole || !g_st.dResPos || n != g_st.n || nblocks <= 0) return;
 +
 +  const bool plActive = ((c.where & 2) != 0 && hasAnyPlOp(c) && g_st.nLigand > 0);
++  const bool llActive = ((c.where & 2) != 0 && hasAnyLlOp(c) && g_st.nLigand > 0 && g_st.nAnyLigand > 1);
 +  const bool ppActive = ((effectivePpWhere(c) & 2) != 0 && hasAnyPpOp(c) && g_st.nProt > 0);
-+  if (!plActive && !ppActive) return;
++  if (!plActive && !llActive && !ppActive) return;
 +
 +  const size_t blkElems = (size_t)heads * (size_t)n * (size_t)stride;
 +  const size_t totElems = (size_t)nblocks * blkElems;
@@ -1373,7 +1488,7 @@ index 00000000..38acfabd
 +    std::vector<std::pair<float, int>> protList;
 +    protList.reserve(g_st.nProt);
 +    for (int i = 0; i < n; ++i) {
-+      if ((g_st.hRole[i] & 3u) != 2u) protList.push_back({hScores[i] / (float)nblocks, i});
++      if ((g_st.hRole[i] & 16u) == 0u) protList.push_back({hScores[i] / (float)nblocks, i});
 +    }
 +    std::sort(protList.begin(), protList.end(),
 +              [](const auto& a, const auto& b) { return a.first > b.first; });
@@ -1396,8 +1511,10 @@ index 00000000..38acfabd
 +  const size_t total = (size_t)heads * (size_t)n * (size_t)n;
 +  const unsigned grid = (unsigned)((total + 255u) / 256u);
 +  const float invTemp = (fabsf(c.plTemp - 1.0f) > 1e-5f && c.plTemp > 0.0f) ? (1.0f / c.plTemp) : 1.0f;
++  const float llInvTemp = (fabsf(c.llTemp - 1.0f) > 1e-5f && c.llTemp > 0.0f) ? (1.0f / c.llTemp) : 1.0f;
 +  const float ppInvTemp = (fabsf(c.ppTemp - 1.0f) > 1e-5f && c.ppTemp > 0.0f) ? (1.0f / c.ppTemp) : 1.0f;
-+  const int ppApplyGlobalTemp = (c.ppResSpec.empty() || c.ppGlobalTemp != 0) ? 1 : 0;
++  const int ppApplyGlobalTemp = c.ppResSpec.empty() ? 1 : c.ppGlobalTemp;
++  const int hasPpResB = c.ppResBSpec.empty() ? 0 : 1;
 +  const uint32_t seedHash = (uint32_t)(g_st.batchSeed ^ (g_st.batchSeed >> 32) ^ 0x6c8e9cf5u);
 +
 +  for (int b = 0; b < nblocks; ++b) {
@@ -1408,8 +1525,9 @@ index 00000000..38acfabd
 +        plActive ? 1 : 0, c.repel * kLog2E, c.attract * kLog2E, invTemp,
 +        c.plDrop, c.plDropPen * kLog2E, c.dropPerBlock, c.patchSize,
 +        c.plTopCap, topCapValLog2, c.plTopPen * kLog2E,
++        llActive ? 1 : 0, llInvTemp, c.llRepel * kLog2E,
 +        ppActive ? 1 : 0, ppInvTemp, c.ppRepel * kLog2E,
-+        c.ppMinSep, c.ppXor, ppApplyGlobalTemp,
++        c.ppMinSep, c.ppXor, ppApplyGlobalTemp, hasPpResB,
 +        seedHash);
 +  }
 +  ++g_st.diffPrepCalls;
