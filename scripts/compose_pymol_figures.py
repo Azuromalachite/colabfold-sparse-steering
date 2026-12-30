@@ -22,10 +22,12 @@ plt.rcParams.update({
     "axes.linewidth": 0.0,
 })
 
-C_TEAL = "#2A8C82"
+C_TEAL = "#1F8A80"
 C_TERRA = "#D96B38"
+C_PURPLE = "#8B3EA8"
 C_STEEL = "#4E79A7"
-C_SLATE = "#6B7B8C"
+C_SLATE = "#5B6B7C"
+C_CHAR = "#4A5568"
 C_BORDER = "#D0D9E2"
 C_SUB = "#52606D"
 
@@ -119,80 +121,84 @@ def make_pockets_2x2():
     fig.patch.set_facecolor("white")
     plt.subplots_adjust(left=0.03, right=0.97, top=0.92, bottom=0.07, wspace=0.08, hspace=0.26)
 
-    # Panel a: 1PZO Cryptic Pocket Opening (Mode 2 Blind)
+    # Panel a: 1PZO Cryptic Pocket Opening (Attention Softening — single run, no masks)
     style_card(
         axes[0, 0],
         os.path.join(RAW, "panel_1pzo.png"),
         letter="a",
         title="TEM-1 + CBT (cryptic pocket opening)",
-        subtitle="Blind Mode 2 · closed apo core pries open without masks",
+        subtitle="Attention softening (single run, no masks) · closed core pries open",
         callouts=[
             ((0.46, 0.73), (0.22, 0.88), "Closed apo H11–H12", C_SLATE, "center"),
-            ((0.64, 0.65), (0.78, 0.87), "Opened H11–H12", C_TEAL, "center"),
-            ((0.52, 0.54), (0.78, 0.42), "Steered CBT + crystal", C_TERRA, "center"),
+            ((0.64, 0.65), (0.79, 0.88), "Opened H11–H12", C_TEAL, "center"),
+            ((0.52, 0.54), (0.80, 0.42), "Steered CBT", C_TERRA, "center"),
+            ((0.46, 0.56), (0.20, 0.55), "Crystal pose", C_PURPLE, "center"),
             ((0.28, 0.32), (0.23, 0.14), "Unsteered (outside)", C_SLATE, "center"),
         ],
         legend_items=[
             (C_TERRA, "Steered ligand"),
-            (C_STEEL, "Crystal pose"),
-            (C_TEAL, "Opened cryptic core"),
+            (C_PURPLE, "Crystal pose"),
+            (C_TEAL, "Opened helix"),
         ],
     )
 
-    # Panel b: 2BXE 3-Pocket Walk (Mode 1-Auto)
+    # Panel b: 2BXE 3-Pocket Walk (Iterative Pocket Blocking)
     style_card(
         axes[0, 1],
         os.path.join(RAW, "panel_2bxe.png"),
         letter="b",
-        title="HSA + Diflunisal (3-pocket walk)",
-        subtitle="Mode 1-Auto · zero-label sequential pocket discovery",
+        title="HSA + Diflunisal (3-pocket discovery)",
+        subtitle="Iterative pocket blocking · mask found pocket(s) and re-run",
         callouts=[
-            ((0.37, 0.41), (0.18, 0.31), "Round 1 · Sudlow II", C_STEEL, "center"),
-            ((0.59, 0.46), (0.81, 0.60), "Round 2 · Sudlow I", C_TEAL, "center"),
-            ((0.55, 0.32), (0.80, 0.18), "Round 3 · Site FA6", C_TERRA, "center"),
+            ((0.37, 0.41), (0.21, 0.25), "1st run (unsteered)\nSudlow II", C_STEEL, "center"),
+            ((0.59, 0.46), (0.78, 0.64), "2nd run (mask site 1)\nSudlow I", C_TEAL, "center"),
+            ((0.55, 0.32), (0.77, 0.18), "3rd run (mask 1+2)\nSite FA6", C_TERRA, "center"),
         ],
         legend_items=[
-            (C_STEEL, "R1 baseline"),
-            (C_TEAL, "R2 Trunk-only"),
-            (C_TERRA, "R3 annealed"),
+            (C_STEEL, "1st run (site 1)"),
+            (C_TEAL, "2nd run (site 2)"),
+            (C_TERRA, "3rd run (site 3)"),
         ],
     )
 
-    # Panel c: 2OTY Same-Cavity Dipole Flip (Mode 2 @ step 145)
+    # Panel c: 2OTY Same-Cavity Dipole Flip (Attention Softening — single run, no masks)
     style_card(
         axes[1, 0],
         os.path.join(RAW, "panel_2oty.png"),
         letter="c",
         title="T4 Lysozyme + 1,2-DCB (same-cavity flip)",
-        subtitle="Blind Mode 2 (step 145) · rotational Cl dipole flip, zero clashes",
+        subtitle="Attention softening (single run, no masks) · flips Cl dipole, zero clashes",
         callouts=[
-            ((0.49, 0.64), (0.21, 0.85), "Unsteered · altLoc A", C_STEEL, "center"),
-            ((0.61, 0.56), (0.80, 0.83), "Blind Mode 2 · altLoc C", C_TERRA, "center"),
-            ((0.20, 0.36), (0.22, 0.13), "L99A cavity wall", C_TEAL, "center"),
+            ((0.49, 0.64), (0.22, 0.85), "Unsteered · altLoc A", C_STEEL, "center"),
+            ((0.61, 0.56), (0.79, 0.83), "Steered flip · altLoc C", C_TERRA, "center"),
+            ((0.20, 0.36), (0.25, 0.13), "Pocket-lining sidechains", C_TEAL, "center"),
         ],
         legend_items=[
-            (C_TERRA, "Flipped altLoc C"),
-            (C_STEEL, "Baseline altLoc A"),
-            (C_TEAL, "Cavity residues"),
+            (C_TERRA, "Steered altLoc C"),
+            (C_STEEL, "Unsteered altLoc A"),
+            (C_TEAL, "Pocket sidechains"),
         ],
     )
 
-    # Panel d: 1VRT HIV-1 RT Cryptic NNRTI (Mode 3 Coupled)
+    # Panel d: 1VRT HIV-1 RT Cryptic NNRTI (Coupled Protein + Ligand Steering)
     style_card(
         axes[1, 1],
         os.path.join(RAW, "panel_1vrt.png"),
         letter="d",
-        title="HIV-1 RT + Nevirapine (cryptic NNRTI)",
-        subtitle="Mode 3 coupled switch · sub-angstrom match to crystal",
+        title="HIV-1 RT + Nevirapine (cryptic pocket)",
+        subtitle="Coupled protein + ligand steering · opens deep NNRTI cavity",
         callouts=[
-            ((0.48, 0.76), (0.23, 0.86), "Unsteered (displaced)", C_SLATE, "center"),
-            ((0.49, 0.51), (0.22, 0.46), "Mode 3 NVP + crystal", C_TERRA, "center"),
-            ((0.64, 0.39), (0.78, 0.15), "Cryptic NNRTI pocket", C_TEAL, "center"),
+            ((0.48, 0.76), (0.23, 0.87), "Unsteered (displaced)", C_SLATE, "center"),
+            ((0.47, 0.52), (0.20, 0.52), "Steered NVP", C_TERRA, "center"),
+            ((0.52, 0.45), (0.81, 0.50), "Crystal pose", C_PURPLE, "center"),
+            ((0.57, 0.58), (0.80, 0.80), "Cryptic pocket cavity", C_TEAL, "center"),
+            ((0.64, 0.39), (0.78, 0.14), "Pocket sidechains", C_CHAR, "center"),
         ],
         legend_items=[
-            (C_TERRA, "Mode 3 steered"),
-            (C_STEEL, "Crystal 1VRT"),
-            (C_TEAL, "Pocket sidechains"),
+            (C_TERRA, "Steered NVP"),
+            (C_PURPLE, "Crystal 1VRT"),
+            (C_TEAL, "Cryptic cavity"),
+            (C_CHAR, "Sidechains"),
         ],
     )
 

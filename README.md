@@ -26,13 +26,13 @@ On the **SERCA Ca²⁺ pump**, tightening Pairformer sparsity acts as a smooth d
 
 ## 2. It Finds Hidden Drug Pockets and Closed-Core Cryptic Pockets
 
-Extending this idea directly to cross-entity protein–ligand attention — and restoring unmodified weights before final denoising refinement — lets a single frozen model uncover alternative binding modes across distinct regimes:
+Extending this idea directly to protein–ligand attention — and restoring unmodified weights before final denoising refinement — gives three simple, training-free ways to uncover alternative binding modes:
 
-- **Blind cryptic pocket opening (Mode 2)**: Gently softening protein–ligand attention during high-noise diffusion spontaneously pries open the closed apo core of **TEM-1 β-lactamase**, separating helices H11 and H12 and docking its allosteric inhibitor directly inside with zero clashes and zero pocket labels.
-- **Zero-label sequential pocket discovery (Mode 1-Auto)**: Masking contacts around each discovered site walks **Human Serum Albumin** sequentially across all three crystal pockets of Diflunisal (Sudlow II → Sudlow I → Site FA6) and generalizes to unseen post-cutoff multi-pocket targets (including the 2024 VHR phosphatase complex `8TK3`).
-- **Same-cavity flips and coupled conformational switches (Mode 2 late annealing & Mode 3)**: Annealing later in diffusion resolves subtle rotational dipole flips inside an enclosed cavity (**T4 Lysozyme + 1,2-DCB**), while pairing protein softening with ligand steering opens deep cryptic drug sites (**HIV-1 RT + Nevirapine**, **CDK2**, **T4 Lysozyme + *n*-butylbenzene**) without hallucinating false pockets on rigid single-site controls.
+- **Attention softening (single run, no masks)**: Soften protein–ligand attention early in denoising so the ligand stops locking onto its first decoy site, then restore full native weights to refine cleanly. On **TEM-1 β-lactamase**, a single unmasked run spontaneously pries open the closed apo core, separating helices H11 and H12 and docking its inhibitor inside with zero clashes. Extending softening slightly later into denoising even resolves subtle rotational dipole flips inside an enclosed cavity (**T4 Lysozyme + 1,2-DCB**).
+- **Iterative pocket blocking (mask and re-run)**: Run normal folding, automatically mask the protein residues touching the first found pose, and re-run. On **Human Serum Albumin**, repeating this loop walks Diflunisal sequentially across all three of its crystal pockets (1st run: Sudlow II → 2nd run: Sudlow I → 3rd run: Site FA6).
+- **Coupled protein + ligand steering**: Soften both intra-protein co-evolutionary lock-in and protein–ligand attention together so a rigid protein can rearrange to open a deep cryptic pocket (**HIV-1 RT + Nevirapine**, **CDK2**, **T4 Lysozyme + *n*-butylbenzene**).
 
-![PyMOL 3D before-and-after pocket discovery across steering modes](figures/fig_pymol_pockets.png)
+![PyMOL 3D before-and-after pocket discovery across steering strategies](figures/fig_pymol_pockets.png)
 
 ![Before and after locked holdout discovery rates across all 8 systems](figures/fig4_steering_benchmark_summary.png)
 
