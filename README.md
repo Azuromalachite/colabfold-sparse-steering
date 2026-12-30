@@ -38,6 +38,16 @@ Extending this idea directly to cross-entity protein–ligand attention — and 
 
 ---
 
+## 3. It Generalizes Beyond the Training Cutoff — Without False Positives
+
+A fair skepticism of any training-free steering method is that it might simply be surfacing pockets memorized during training, or hallucinating fake binding sites on rigid complexes.
+
+Testing on crystal structures released years after OpenBind-0's training cutoff closes both concerns. Across rigid single-pocket complexes from 2024, blind steering stayed inside the true crystal site every single time with zero off-pocket false positives. And on the unseen August 2024 VHR phosphatase complex (8TK3), zero-label sequential steering unlocked the second novel allosteric pocket cleanly on top of the crystal pose — demonstrating real physical pocket discovery rather than pure memorization.
+
+![Post-cutoff 2024 generalization on 8TK3 and zero false positives on rigid controls](figures/fig_pymol_postcutoff.png)
+
+---
+
 ## Dive Deeper
 
 All full benchmark tables, statistical controls, PoseBusters chemistry checks, blind ranking analyses, post-cutoff validations, speed-vs-accuracy limit maps, CUDA patches, PyMOL `.pse` sessions, and showcase structures live in separate documents:
