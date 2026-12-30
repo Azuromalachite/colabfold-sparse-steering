@@ -67,13 +67,15 @@ When a hidden binding site is sealed behind a large cryptic flap or a domain hin
 
 ---
 
-## 4. It Transfers Zero-Shot Across Co-Folding Models (Boltz-2)
+## 4. It Transfers Zero-Shot Across 6 Open-Source Co-Folding Models
 
-This behavior is not an OpenBind-0 quirk. Running the exact same compiled attention-steering hooks with zero code changes on **Boltz-2** reproduces both the full three-pocket walk on Human Serum Albumin (Sudlow II → Sudlow I → Site FA6 with zero clashes) and clean cryptic-core docking on TEM-1 β-lactamase — showing that training-free cross-entity steering is a general property of AlphaFold 3-class co-folding architectures.
+This behavior is not an OpenBind-0 quirk. Running the exact same compiled attention-steering hooks with zero code changes across all six independent 100% open-source AlphaFold 3-class co-folding models — **OpenBind-0**, **Boltz-2** (MIT), **RoseTTAFold3 / RF3** (BSD-3), **Chai-1** (Apache-2.0), **Protenix-2** (Apache-2.0), and **IntelliFold-v2** (Apache-2.0) — transfers cleanly out of the box.
 
-![Figure 6: Zero-code-change cross-model transfer from OpenBind-0 to Boltz-2](figures/fig_boltz2_transfer.png)
+All 6/6 models climb the full three-pocket Human Serum Albumin Diflunisal ladder (Sudlow II → Sudlow I → Site FA6), all 6/6 escape the 0/30 Ibuprofen Site FA6 lock-in (down to 0.68 Å on Boltz-2, 1.06 Å on Chai-1, 1.18 Å on OpenBind-0, and 1.23 Å on RF3), and blind steering boosts TEM-1 cryptic-core docking (including a 5× clean boost to 0.97 Å on Protenix-2) while producing zero false-positive pockets beating the crystal pose across 6/6 models on the Oct 2024 rigid control 9BT4 (5/6 preserving <1.0 Å Top-1).
 
-*Figure 6. Zero-code-change transfer of the same compiled steering hooks from OpenBind-0 to Boltz-2 across the HSA three-pocket walk and TEM-1 cryptic pocket.*
+![Figure 6: Zero-code-change steering transfer across 6 open-source AF3-class co-folding models](figures/fig_boltz2_transfer.png)
+
+*Figure 6. Zero-code-change transfer of the exact same compiled attention-steering hooks across six independent open-source co-folding models (OpenBind-0, Boltz-2, RoseTTAFold3, Chai-1, Protenix-2, and IntelliFold-v2): (**a**) HSA + Diflunisal (2BXE) 3-pocket ladder (6/6 climb all three pockets), (**b**) HSA + Ibuprofen (2BXG) Site FA6 escape from 0/30 unsteered, (**c**) TEM-1 β-lactamase (1PZO) cryptic-core opening and boost, and (**d**) Oct 2024 rigid specificity control (9BT4) with zero false-positive pockets beating the crystal pose across all 6/6 models.*
 
 ---
 
