@@ -180,4 +180,29 @@ Running the exact same steering hooks without code modification on **Boltz-2** (
 
 - **`PDB 9HFH` (Human TRF1 TRFH + `A1ITZ`, released `2025-11-26`, 2 copies `16.65 Å` apart)**: Unsteered `29/30` Site A, `0/30` Site B (`17.23 Å`). Attention Softening (`m2_temp400_b145`) hits **`1.40 Å` clean** (`7/30 < 5 Å`); Iterative Blocking hits **`0.83 Å` clean (`4/30` clean, `13/30 = 43.3% < 5 Å`, `pLDDT 91.4`)**!
 - **`PDB 9RED` (PKA + `A1JEV`, released `2025-12-31`, 2 copies `29.82 Å` apart)**: Unsteered `22/30` Site B, `0/30` Site A (`12.41 Å`). All four steered arms discover Site A (`12.41 -> 3.59–3.72 Å`, `2–4/30 < 5 Å`, `3.3%` clash).
-- **Large Flap / Hinge Boundaries (`9PRE` `2026-03-25` & `9MJU` `2026-01-14`)**: On `9PRE`, coupled `shallow-16 + sparse + attention softening` rescues canonical `siteB_groove` to **`1.54 Å` clean (`0.0%` clash)** vs `0/30` full-MSA unsteered, while `9PRE`'s `6.4 Å` cryptic flap and `9MJU`'s `17.1 Å` inter-lobe domain hinge stay in their apo backbone states across all arms — cleanly demarcating the boundary where dedicated backbone conformational steering is needed.
+- **Large Flap / Hinge Boundaries (`9PRE` `2026-03-25` & `9MJU` `2026-01-14`)**: On `9PRE`, coupled `shallow-16 + sparse + attention softening` rescues canonical `siteB_groove` to **`1.54 Å` clean (`0.0%` clash)** vs `0/30` full-MSA unsteered, while `9PRE`'s `6.4 Å` cryptic flap and `9MJU`'s `17.1 Å` inter-lobe domain hinge stay in their apo backbone states across all ligand-only arms — cleanly demarcating the boundary addressed by Stage 8 targeted backbone steering below.
+
+---
+
+## 10. Stage 8: Targeted Backbone + Ligand Steering Cracks 2026 Large-Conformational-Change Boundaries (`stage8_backbone_steering.json`)
+
+To overcome the `6.4 Å` cryptic flap (`9PRE`, Mar 2026) and `17.1 Å` inter-lobe domain hinge (`9MJU`, Jan 2026) that ligand-only steering could not open, we extended `steer_hooks.cu` (`steering/patch/colabfold_cuda_steering.patch`, bit-exact `OFF` parity verified via SHA-256) with **selective long-range protein–protein attention softening**:
+- **Blind long-range softening (`AF3_STEER_PP_TEMP`, `|i-j| >= 12`)**: Softens only long-range tertiary protein–protein attention biases while keeping all local secondary-structure contacts (`|i-j| < 12`) at 100% native strength, restoring unmodified weights at `step 80` (`steps 81..200` native refinement).
+- **Surgical cross-boundary softening (`AF3_STEER_PP_RES`, `AF3_STEER_PP_XOR=1`)**: Restricts softening strictly to pairs crossing a specified mobile boundary (e.g., cryptic flap `160-178` vs core, or N-lobe `1-233` vs C-lobe `234-443`), keeping 100% of intra-domain contacts native.
+
+### 10.1 Stage 8A vs 8B Ablation Summary (`30` Folds per Arm)
+
+| Target (`PDB`, Release, Challenge) | Arm | Strategy | Prot `pLDDT` | P–L Clash (`<2 Å`) | Backbone Motion (`holo Cα` / Flap / Lobes) | Target Pose (`min global` / `pocket` BiSyRMSD) | Blind `Top-1` | Max `lDDT-PLI` | Hits (`<2 Å` / `<5 Å`) |
+| :--- | :--- | :--- | :---: | :---: | :--- | :---: | :---: | :---: | :---: |
+| **`9PRE`** (`2026-03-25`, DsbA + `A1CJH`, `6.4 Å` cryptic flap) | `ref_full_unsteered` | Unsteered baseline (full MSA) | `97.7` | `0.0%` | `holo 0.92 Å`; flap `1/30` open | `11.65 / 11.69 Å` | `13.17 Å` | `0.109` | `0 / 0` |
+| **`9PRE`** | `8A_sh16_sp128_f60_t105_m1auto_b145` | Stage 8A sparse (`MINN=128`) + ligand | `96.3` | `40.0%` | `holo 1.60 Å`; flap `0/30` open (`208t` below `385t` stream threshold) | `8.65 / 8.55 Å` | `14.30 Å` | `0.218` | `0 / 0` |
+| **`9PRE`** | **`8B_blind_full_ppT175_b80_m1auto`** | **100% Blind `PP_TEMP=1.75` (`|i-j|>=12`), full MSA, `b80`** | **`96.0`** | **`0.0%`** | **`holo 1.04 Å`; flap `10/30` open (`min 0.77 Å`)** | **`1.12 / 1.10 Å`** | **`1.12 Å` (`rank #1/30`, `ipTM 0.900`)** | **`0.821`** | **`1 / 7`** |
+| **`9PRE`** | `8B_surg_sh16_flap_ppR4_b80_m1auto` | Surgical flap (`PP_RES=160-178, XOR=1`) + `sh16` | `94.7` | `0.0%` | `holo 1.68 Å` (winner `seed53_s3`) | **`0.98 / 1.09 Å`** | `rank #3/30` (`ipTM 0.910`) | `0.790` | `1 / 15` |
+| **`9MJU`** (`2026-01-14`, WRN + `A1BL1`, `17.1 Å` N/C-lobe hinge) | `ref_full_unsteered` | Unsteered baseline (full MSA) | `86.0` | `0.0%` | `holo 16.03 Å` (`min 15.26 Å`); `N=1.02, C=1.37 Å` | `5.31 / 1.21 Å` | `6.15 Å` | `0.821` | `0 / 0` |
+| **`9MJU`** | `8A_sh16_sp128_f60_t105_m2_t250_b80` | Stage 8A sparse (`MINN=128`, `avgKeep 0.819`) + ligand | `85.1` | `53.3%` | `holo 17.54 Å` (`min 16.37 Å`) — sparse alone fails to swing hinge | `6.62 / 1.83 Å` | `7.43 Å` | `0.722` | `0 / 0` |
+| **`9MJU`** | **`8B_surg_full_lobe_ppT40_b80_plNat`** | **Inter-lobe boundary `PP_RES=1-233, XOR=1, PP_TEMP=4.0`, zero ligand steering** | **`84.2`** | **`0.0%`** | **`holo 13.84 Å` (`min 5.12 Å`, `~12 Å` swing); lobes intact `N=1.01, C=1.55 Å`** | **`0.97 / 0.61 Å`** | `6.34 Å` (`winner ipTM 0.980`) | **`0.851`** | **`2 / 7`** |
+| **`9MJU`** | `8B_surg_full_lobe_ppR20_b80_plNat` | Inter-lobe repulsion (`PP_REPEL=20, XOR=1`), zero ligand steering | `84.1` | `23.3%` | `holo 16.03 Å` (`min 4.53 Å`); lobes intact `N=1.08, C=1.54 Å` | **`1.59 / 0.57 Å`** | `5.40 Å` | `0.843` | `1 / 4` |
+
+### 10.2 Honest Negative & Mechanistic Insight on `PPARγ + T2384` (`PDB 3K8S`)
+
+Across all Stage 8B blind and surgical Ω-loop arms on `3K8S` (`stage8_backbone_steering.json`), single-ligand steering remained **`0/30` on `siteB_omega`** (`min 8.09–9.71 Å`, while `siteA_u_pose` remained `0.89–1.05 Å` with `11–26/30 < 2 Å`). Inspection of the `3K8S` Chain B crystal structure explains why: `3K8S` Chain B is a **cooperative two-ligand stacked pocket** where `siteA_s_flip` and `siteB_omega` occupy the cavity simultaneously and stabilize each other's geometry. Modeling a single copy of `Z27` lacks the cooperative partner needed to hold the Ω-loop open — directly motivating **multi-ligand stoichiometric steering** as the natural next step.

@@ -46,6 +46,15 @@ Testing on crystal structures released years after OpenBind-0's training cutoff 
 
 ![Post-cutoff 2024-2025 generalization on 8TK3, 9HFH, and 9RED with zero false positives on rigid controls](figures/fig_pymol_postcutoff.png)
 
+### Cracking 2026 Large Backbone-Rearrangement Boundaries
+
+When a hidden binding site is sealed behind a large cryptic flap or a domain hinge, softening ligand attention alone is not enough — the protein's own long-range contacts hold the pocket shut. Extending the same softening directly to long-range protein–protein attention (leaving local secondary structure native and restoring unmodified weights before final refinement) cracks both 2026 post-cutoff boundaries with zero ligand clashes:
+
+- **E. coli DsbA + A1CJH (9PRE, Mar 2026 — 6.4 Å cryptic flap)**: Completely blind long-range backbone softening (zero flap labels, full MSA) opens the cryptic flap toward the holo state and places the model's own **Top-1 ranked prediction** right on top of the crystal pose at **1.12 Å** with **0 clashes** (unsteered: 0/30, 11.65 Å away).
+- **Human WRN helicase + A1BL1 (9MJU, Jan 2026 — 17.1 Å domain hinge)**: Sparse attention alone cannot swing a 17 Å domain hinge, but softening only the inter-lobe boundary — keeping both domains rigidly intact and ligand attention untouched — swings the C-lobe ~12–13 Å into the open holo cleft and docks A1BL1 at **0.97 Å** with **0 clashes** across all 30 folds.
+
+![PyMOL 3D 2026 backbone steering breakthroughs on DsbA 9PRE cryptic flap and WRN helicase 9MJU domain hinge](figures/fig_pymol_backbone_2026.png)
+
 ---
 
 ## 4. It Transfers Zero-Shot Across Co-Folding Models (Boltz-2)

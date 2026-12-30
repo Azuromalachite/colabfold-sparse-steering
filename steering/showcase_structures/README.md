@@ -18,3 +18,5 @@ Representative top-accuracy `.cif` structures from our sparse-attention conforma
 | `8tk3_post2024_allo1.cif` | **VHR + I2X (`8TK3`, Aug 2024)** unseen post-cutoff allosteric Pocket 1 (iterative blocking) | `1.06 A` BiSyRMSD | — | `0` | `94.0` |
 | `9hfh_post2025_siteB.cif` | **Human TRF1 + A1ITZ (`9HFH`, Nov 2025)** unseen post-cutoff Site B (`17 A` from Site A) | `0.83 A` BiSyRMSD | — | `0` | `90.2` |
 | `9red_post2025_siteA.cif` | **PKA + A1JEV (`9RED`, Dec 2025)** unseen post-cutoff Site A (`~29 A` from Site B) | `3.70 A` BiSyRMSD | — | `0` | `94.9` |
+| `9pre_2026_blind_top1.cif` | **E. coli DsbA + A1CJH (`9PRE`, Mar 2026)** 100% blind cryptic flap opening (`Top-1/30`, `ipTM=0.900`) | `1.12 A` BiSyRMSD | `0.821` | `0` | `95.2` |
+| `9mju_2026_hinge_097A.cif` | **Human WRN Helicase + A1BL1 (`9MJU`, Jan 2026)** inter-lobe hinge swing (`~12-13 A`, `ipTM=0.980`) | `0.97 A` BiSyRMSD | `0.836` | `0` | `83.2` |
